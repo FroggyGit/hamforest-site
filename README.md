@@ -18,6 +18,8 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 
 - **Add a download:** put the file in `downloads/files/` and add a table row in `downloads.html`. Files over 25 MB go in a GitHub Release instead.
 - **Add a project repo:** create a public repo on GitHub. It appears on the Projects page automatically.
+- **Add a new page:** copy an existing page, give it its own `<title>`, description, canonical and `og:` tags in the `<head>`, and add its URL to `sitemap.xml`.
+- **Search engines:** `sitemap.xml` and `robots.txt` tell Google and Bing what to index. The share image for links is `assets/img/social-preview.png` (1200×630).
 - **YouTube videos:** `videos.html` shows the latest uploads of @HamForest automatically.
 
 ## Preview locally
