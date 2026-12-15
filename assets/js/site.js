@@ -12,7 +12,7 @@ document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new D
 // List public GitHub repositories on the Projects page.
 // Any public repo you create on GitHub shows up here automatically.
 const GITHUB_USER = 'FroggyGit';
-const HIDE_REPOS = ['hamforest-site']; // repos you don't want listed
+const HIDE_REPOS = ['hamforest-site', 'hamforest-weather-data']; // repos you don't want listed
 
 async function loadRepos() {
   const box = document.getElementById('repo-list');
