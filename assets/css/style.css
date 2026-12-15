@@ -121,3 +121,32 @@ tr:last-child td { border-bottom: 0; }
 #bands td.good { background: #dff3e3; color: #1e6b34; }
 #bands td.fair { background: #fff1c9; color: #7a5d00; }
 #bands td.poor { background: #fbe1dc; color: #a3271c; }
+
+/* Project write-ups */
+.post { padding: 32px 0 16px; }
+.post .wrap { max-width: 820px; }
+.post h2 { margin: 48px 0 12px; scroll-margin-top: 80px; }
+.post h3 { margin: 28px 0 8px; }
+.post-meta { color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
+.crumb { margin: 0 0 6px !important; font-size: .9rem; }
+.crumb a { color: var(--accent); text-decoration: none; }
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--cream); }
+.photo figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.photo.wide { margin: 0 0 24px; }
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 20px 0; }
+.gallery .photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.gallery.two .photo img { aspect-ratio: 3 / 4; }
+.toc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 20px; margin: 0 0 8px; }
+.toc ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+@media (max-width: 560px) { .toc ol { columns: 1; } }
+.post pre { background: #13201a; color: #e4efe7; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: .85rem; line-height: 1.5; margin: 12px 0 16px; }
+.post code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+.post :not(pre) > code { background: #ebe5d6; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.post table { margin: 8px 0 12px; font-size: .95rem; }
+.post .steps li, .post .lessons li { margin-bottom: 10px; }
+.post .steps pre { margin-top: 8px; }
+.post .notice { margin: 20px 0; }
+.download-note { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.card .thumb { margin: -22px -22px 8px; border-radius: var(--radius) var(--radius) 0 0; aspect-ratio: 16 / 9; object-fit: cover; width: calc(100% + 44px); max-width: none; }

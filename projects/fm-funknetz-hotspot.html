@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FM-Funknetz hotspot with a Yaesu FTM-150, Digirig and Raspberry Pi · HamForest</title>
+  <meta name="description" content="Build guide: link a 2 m simplex frequency to FM-Funknetz with a Yaesu FTM-150, a Digirig Mobile and a Raspberry Pi running SvxLink. Wiring, config, level setting, noise squelch and every problem I hit.">
+  <link rel="canonical" href="https://hamforest.com/projects/fm-funknetz-hotspot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HamForest">
+  <meta property="og:title" content="FM-Funknetz hotspot with a Yaesu FTM-150 · HamForest">
+  <meta property="og:description" content="Yaesu FTM-150 + Digirig Mobile + Raspberry Pi + SvxLink: a no-solder gateway from 2 m FM to FM-Funknetz, with the full build and lessons learned.">
+  <meta property="og:url" content="https://hamforest.com/projects/fm-funknetz-hotspot.html">
+  <meta property="og:image" content="https://hamforest.com/assets/img/projects/funknetz-bridge/setup-overview.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="826">
+  <meta property="og:image:alt" content="Yaesu FTM-150 with its display lit, connected to a Digirig Mobile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3b2f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script data-goatcounter="https://hamforest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/index.html"><img src="/assets/img/logo-mark.svg" alt=""><span>Ham<b>Forest</b></span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav"><a href="/index.html">Home</a><a href="/weather.html">Weather station</a><a href="/projects.html" aria-current="page">DIY projects</a><a href="/videos.html">Videos</a><a href="/downloads.html">Downloads</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><div class="wrap"><p class="crumb"><a href="/projects.html">DIY projects</a></p><h1>FM-Funknetz hotspot with a Yaesu FTM-150</h1><p>A 2 m simplex gateway with a Digirig Mobile and a Raspberry Pi running SvxLink. No soldering.</p></div></div>
+
+    <article class="post">
+      <div class="wrap">
+        <p class="post-meta"><span class="tag">SvxLink</span><span class="tag">Raspberry Pi</span><span class="tag">2 m FM</span> DO1OAH · December 2026</p>
+
+        <figure class="photo wide">
+          <img src="/assets/img/projects/funknetz-bridge/setup-overview.jpg" width="1600" height="826" alt="Yaesu FTM-150 with its orange display lit, the Digirig Mobile and cables beside it">
+          <figcaption>The finished gateway: FTM-150 on the left band, Digirig Mobile on the right, Raspberry Pi behind.</figcaption>
+        </figure>
+
+        <nav class="toc" aria-label="Contents">
+          <b>On this page</b>
+          <ol>
+            <li><a href="#goal">The goal</a></li>
+            <li><a href="#parts">Parts list</a></li>
+            <li><a href="#wiring">How it's wired</a></li>
+            <li><a href="#config">Software and configuration</a></li>
+            <li><a href="#build">Step-by-step build</a></li>
+            <li><a href="#problems">Problems and fixes</a></li>
+            <li><a href="#learned">What I learned</a></li>
+            <li><a href="#links">Credits and links</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="goal">The goal</h2>
+        <p>I wanted my local 2 m OV frequency (144.5125 MHz simplex) linked to the <a href="https://fm-funknetz.de/">FM-Funknetz</a>, so that anyone in range with an ordinary FM handheld can talk into talkgroup 262618 and hear everything said there. The node logs in as the hotspot <b>DO1OAH-HS</b>.</p>
+        <p>The classic way to do this is a SHARI: a cheap, plug-and-play USB radio module. I already had one, but I wanted the gateway on a proper mobile rig with more power and a better antenna. So the plan was a Yaesu FTM-150 connected through a Digirig Mobile to a Raspberry Pi running SvxLink.</p>
+        <p>My first attempt, the day before this build, produced nothing but white noise from the radio into the Digirig. This write-up is the fresh start that worked, including every wrong turn along the way.</p>
+        <p class="notice"><b>A note on licensing.</b> I hold a German Class E licence and I'm studying for Class A. An unattended gateway on an OV frequency may count as an automatic or remotely controlled station. Check the rules for your licence class with your OV or the Bundesnetzagentur before running one permanently.</p>
+
+        <h2 id="parts">Parts list</h2>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Part</th><th>What I used</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Radio</td><td>Yaesu FTM-150 (2 m / 70 cm mobile)</td><td>Gateway uses the left band (A) on 144.5125 MHz</td></tr>
+            <tr><td>Radio interface</td><td>Digirig Mobile, logic-level model</td><td>USB sound card plus a CP2102N USB-serial chip in one small box</td></tr>
+            <tr><td>Interface cable</td><td>Digirig "Yaesu MiniDin10 9600-baud Data and CAT" cable</td><td>10-pin Mini-DIN into the radio's rear DATA jack. Only the black audio/PTT plug is used</td></tr>
+            <tr><td>Computer</td><td>Raspberry Pi 3 Model B+</td><td>A Pi 5 was the first plan. I stayed with the known-good Pi 3 to keep the unknowns down</td></tr>
+            <tr><td>Storage</td><td>A fresh microSD card</td><td>I kept my existing SHARI card untouched so I can swap back</td></tr>
+            <tr><td>Pi power supply</td><td>Official Raspberry Pi micro-USB supply</td><td>Undervoltage on a Pi 3 causes USB audio dropouts, so don't skimp here</td></tr>
+            <tr><td>USB cable</td><td>USB-A to USB-C</td><td>From the Pi to the Digirig</td></tr>
+            <tr><td>Radio power and antenna</td><td>13.8 V shack supply, 2 m antenna</td><td>The antenna decides the gateway's range more than anything else</td></tr>
+            <tr><td>Test radio</td><td>A second FM handheld</td><td>Essential. You can't test receive by keying the gateway radio itself</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="gallery">
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/ftm150-front.jpg" width="1600" height="1200" loading="lazy" alt="Yaesu FTM-150 front panel with the DTMF microphone"><figcaption>Yaesu FTM-150</figcaption></figure>
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/digirig-mobile.jpg" width="1600" height="1200" loading="lazy" alt="Digirig Mobile next to a pen for scale"><figcaption>Digirig Mobile, pen for scale</figcaption></figure>
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/digirig-cable.jpg" width="1600" height="1200" loading="lazy" alt="Digirig Yaesu 10-pin Mini-DIN cable with a black and a green 3.5 mm plug"><figcaption>Mini-DIN 10 cable: black plug for audio and PTT, green plug for CAT (not used)</figcaption></figure>
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/raspberry-pi.jpg" width="1600" height="1200" loading="lazy" alt="Raspberry Pi 3 Model B+ in a black case with a clear lid"><figcaption>Raspberry Pi 3 Model B+</figcaption></figure>
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/pi-power-supply.jpg" width="1200" height="1600" loading="lazy" alt="Raspberry Pi micro-USB power supply"><figcaption>Pi power supply</figcaption></figure>
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/usb-cable.jpg" width="1600" height="1200" loading="lazy" alt="Grey USB-A to USB-C cable"><figcaption>USB-A to USB-C cable</figcaption></figure>
+        </div>
+
+        <h3>Software</h3>
+        <ul>
+          <li><b>DC9VQ "SHARI Image" v1.31a</b> for the Raspberry Pi (Debian Bookworm, SvxLink 26.05.1). Take v1.31a, not v1.31: the "a" release fixes the MQTT install that Bookworm updates broke.</li>
+          <li><b>DL3EL SVXLink-Dash</b> web dashboard (v5.36 on my node), which comes preinstalled in the DC9VQ image.</li>
+          <li><b>Raspberry Pi Imager 1.9.6</b> for flashing. DC9VQ recommends this older version because Imager 2.0 can't add Wi-Fi to custom images.</li>
+          <li>An <b>FM-Funknetz hotspot login</b> (callsign with suffix, plus auth key).</li>
+        </ul>
+
+        <h2 id="wiring">How it's wired</h2>
+        <p>The whole chain is three boxes and two cables:</p>
+<pre><code>Handheld ))) FTM-150 [DATA jack] --Mini-DIN 10 cable--> Digirig Mobile --USB--> Raspberry Pi 3 --network--> FM-Funknetz (TG 262618)</code></pre>
+        <p>Audio flows both ways over that one path. Received audio leaves the radio on the DATA jack and enters the Digirig's sound card input. Network audio leaves the Digirig's sound card output and goes into the radio's data input, and the Digirig keys the radio's PTT line at the same time.</p>
+
+        <div class="gallery two">
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/rear-connections.jpg" width="1600" height="1200" loading="lazy" alt="Back of the FTM-150: antenna connector, cooling fan, 13.8 V DC lead and the Mini-DIN data cable"><figcaption>Rear of the FTM-150: antenna, 13.8 V DC, and the data cable with its ferrite</figcaption></figure>
+          <figure class="photo"><img src="/assets/img/projects/funknetz-bridge/signal-chain.jpg" width="1200" height="1600" loading="lazy" alt="Cable from the FTM-150 to the Digirig, then a USB cable to the Raspberry Pi"><figcaption>Radio → Digirig → Pi. The green CAT plug stays unplugged</figcaption></figure>
+        </div>
+
+        <h3>The FTM-150 DATA jack</h3>
+        <p>The 10-pin Mini-DIN DATA jack is on the back of the radio. The pins that matter, from the FTM-150 manual:</p>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Pin</th><th>Signal</th><th>Used here?</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>PKD, packet data input (audio into the radio)</td><td>Yes, Digirig audio out</td></tr>
+            <tr><td>2</td><td>GND</td><td>Yes</td></tr>
+            <tr><td>3</td><td>PKS, PTT</td><td>Yes, keyed by the Digirig</td></tr>
+            <tr><td>4</td><td>RX 9600, 9600 bps data output (flat receiver audio)</td><td>Yes, Digirig audio in</td></tr>
+            <tr><td>5</td><td>RX 1200, 1200 bps data output</td><td>No</td></tr>
+            <tr><td>6</td><td>PK SQL, squelch control</td><td>No (see below)</td></tr>
+            <tr><td>7–10</td><td>TXD, RXD, CTS, RTS (serial/CAT)</td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Two facts from the manual shaped the whole build. First, the DATA jack follows the <b>DATA BAND</b> menu, not the band you're looking at; mine was set to the right-hand band (B-BAND FIX). Second, the receive outputs ignore the radio's volume and squelch knobs, so they carry raw receiver noise whenever no one is transmitting.</p>
+
+        <h3>The Digirig side</h3>
+        <p>The Digirig cable ends in two 3.5 mm plugs. Only the <b>black</b> one (audio and PTT) is plugged in. I left the <b>green</b> serial/CAT plug out: Digirig says the serial part of this cable needs a Digirig in RS-232 configuration, and mine is the logic-level version. SvxLink doesn't need CAT anyway.</p>
+        <p>On the Pi, the Digirig shows up as two devices:</p>
+        <ul>
+          <li>a USB sound card named <code>Device</code> (ALSA card 1; card 0 is the image's Loopback device, which the dashboard's RX Monitor uses), and</li>
+          <li>a CP2102N serial port, <code>/dev/ttyUSB0</code>, whose <b>RTS</b> line keys the radio's PTT.</li>
+        </ul>
+        <p>In the config I refer to both by <b>name</b> (<code>CARD=Device</code> and the <code>/dev/serial/by-id/…</code> path) rather than by number. Card numbers and ttyUSB numbers can swap after a reboot or on a different Pi; the names don't.</p>
+
+        <h3>There is no squelch wire</h3>
+        <p>The Digirig has no input for a COS/squelch signal. Rather than solder pin 6 (PK SQL) to a Pi GPIO pin, as the FM-Funknetz Yaesu guide does, I let SvxLink detect signals from the audio itself (noise squelch). More on that below.</p>
+
+        <h2 id="config">Software and configuration</h2>
+        <p>Everything below lives in <code>/etc/svxlink/svxlink.conf</code> unless noted. The DL3EL dashboard edits it under <b>Expert → SVXLink</b>. One rule saves a lot of grief: <b>edit the existing line, never add a second copy of a key.</b> In SvxLink the last copy wins (even a commented-out one, per DL3EL's notes), and in PHP's config.php the first <code>define</code> wins.</p>
+        <p class="download-note">All snippets on this page in one file: <a class="btn small" href="/downloads/files/ftm150-digirig-svxlink-snippets.txt" download>Download config snippets</a></p>
+
+        <h3>FM-Funknetz login: <code>[ReflectorLogic]</code></h3>
+<pre><code>[ReflectorLogic]
+TYPE=ReflectorV2
+DNS_DOMAIN=reflector-network.eu
+CALLSIGN="DO1OAH-HS"
+AUTH_KEY="&lt;YOUR_AUTH_KEY&gt;"
+DEFAULT_TG=262618
+MONITOR_TGS=262618</code></pre>
+        <ul>
+          <li>My original credentials said <code>reflector-network.de</code>, but the current FM-Funknetz wiki gives <code>.eu</code>, and DL3EL's notes say the new DNS names were required from 1 January 2026.</li>
+          <li>Only one monitored TG. The image ships with a long monitor list; on a gateway that would pour several talkgroups onto the OV frequency.</li>
+          <li>Put the same block into the dashboard's <b>Ref1.conf</b> and <b>Ref2.conf</b> profile files. Clicking a profile button overwrites <code>[ReflectorLogic]</code> with that file, and the templates contain TG 20 and placeholder login data.</li>
+        </ul>
+        <p>In <code>[SimplexLogic]</code>, <code>CALLSIGN=DO1OAH</code> (no suffix) is used for the voice ident. I also removed ModuleEchoLink from <code>MODULES</code>, because it was loaded with placeholder login data and logged "INVALID CALLSIGN" errors.</p>
+
+        <h3>Receiver: <code>[Rx1]</code></h3>
+        <p>The image is set up for a SHARI, whose squelch and PTT run over <code>/dev/cm108gpio</code>. With the Digirig I switched to noise squelch. The lines I changed:</p>
+<pre><code>[Rx1]
+TYPE = Local
+AUDIO_DEV = alsa:plughw:CARD=Device,DEV=0
+AUDIO_CHANNEL = 0
+SQL_DET = SIGLEV
+SIGLEV_DET = NOISE
+SIGLEV_SLOPE = 21.01
+SIGLEV_OFFSET = -3.82
+SQL_SIGLEV_OPEN_THRESH = 30
+SQL_SIGLEV_CLOSE_THRESH = 10
+#HID_DEVICE = /dev/cm108gpio
+#HID_SQL_PIN = VOL_DN
+SQL_HANGTIME = 200
+DEEMPHASIS = 1
+#PEAK_METER = 1</code></pre>
+        <ul>
+          <li><code>SLOPE</code> and <code>OFFSET</code> come from the <code>siglevdetcal</code> calibration and are specific to my radio and capture level. Yours will differ.</li>
+          <li>SvxLink 26.05 renamed <code>SIGLEV_OPEN_THRESH</code> / <code>SIGLEV_CLOSE_THRESH</code> to the <code>SQL_</code> names; it warns if you use the old ones.</li>
+          <li><code>DEEMPHASIS = 1</code> is needed because the 9600 output is flat, unprocessed audio.</li>
+        </ul>
+
+        <h3>Transmitter: <code>[Tx1]</code></h3>
+<pre><code>[Tx1]
+TYPE = Local
+AUDIO_DEV = alsa:plughw:CARD=Device,DEV=0
+AUDIO_CHANNEL = 0
+PTT_TYPE = SerialPin
+PTT_PORT = /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_&lt;SERIAL&gt;-if00-port0
+PTT_PIN = RTS
+#HID_DEVICE = /dev/cm108gpio
+#HID_PTT_PIN = GPIO3
+TX_DELAY = 600
+PREEMPHASIS = 1</code></pre>
+        <p>Replace the old <code>PTT_PORT = /dev/ttyS0</code> and <code>PTT_PIN = DTRRTS</code> lines; don't leave them alongside. Optional extras: <code>TIMEOUT = 300</code> releases PTT after 5 minutes as a second guard next to the radio's own TOT, and <code>MASTER_GAIN = &lt;dB&gt;</code> raises the TX level in software.</p>
+
+        <h3>Sound card levels (ALSA)</h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Control</th><th>Setting</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Mic capture</td><td>50% (dashboard shows RX 49)</td><td>Level from the radio into the Pi</td></tr>
+            <tr><td>Auto Gain Control</td><td>off</td><td></td></tr>
+            <tr><td>Mic playback</td><td>0%, muted</td><td>Internal monitor loop, not needed</td></tr>
+            <tr><td>Speaker playback</td><td>Around 57% as a starting point</td><td>Level from the Pi into the radio. Set it by ear with the Parrot (step 11)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Set them with <code>alsamixer -c Device</code> or the dashboard's AMixer page, then make them survive a reboot with <code>sudo alsactl store</code>. The dashboard's "Set for 65 / Set for 25" hints are generic SHARI values; ignore them.</p>
+
+        <h3>Dashboard settings (config.php and friends)</h3>
+<pre><code>define("DL3EL_RADIO", "SC (Digirig, 144.5125MHz)");
+define("DL3EL_MQTT", "yes");</code></pre>
+        <p>The <code>SC </code> prefix tells the dashboard there's a sound card, which enables the AMixer menu. <code>DL3EL_MQTT</code> must appear <b>once</b> and be <code>"yes"</code> (see problem 6). In <b>aprs.conf</b>, the position must be in degrees and decimal minutes (<code>DDMM.mmN</code> / <code>DDDMM.mmE</code>, not decimal degrees), the login should carry an SSID (I used <code>DO1OAH-14</code>), and <code>aprs_msg_call = "DO1OAH*"</code> catches messages for all SSIDs. Round the position to something you're happy to publish.</p>
+
+        <h3>FTM-150 menu settings</h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Menu</th><th>Setting</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>45 DATA BAND</td><td>A-BAND FIX</td><td>DATA jack follows the left band, where 144.5125 is tuned</td></tr>
+            <tr><td>46 DATA SPEED</td><td>9600 bps</td><td>Matches the 9600 cable and pin 4</td></tr>
+            <tr><td>28 APO</td><td>OFF</td><td>Otherwise the radio switches itself off</td></tr>
+            <tr><td>21 RPT ARS</td><td>OFF</td><td>No automatic repeater shift</td></tr>
+            <tr><td>33 SQL TYPE</td><td>OFF (or TONE ENC if your OV uses CTCSS)</td><td></td></tr>
+            <tr><td>11 TOT</td><td>3 min</td><td>Hardware backup if PTT ever sticks</td></tr>
+            <tr><td>12 FM BANDWIDTH</td><td>WIDE (match your OV)</td><td>NARROW halves your modulation</td></tr>
+            <tr><td>7 TX POWER</td><td>LOW for testing</td><td>RF power only, not audio level</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The manual has no level setting for audio coming in on the DATA jack. MIC GAIN (menu 8) only affects the microphone.</p>
+
+        <h2 id="build">Step-by-step build</h2>
+        <ol class="steps">
+          <li><b>Flash the image.</b> Download DC9VQ SHARI Image v1.31a and flash it with Raspberry Pi Imager 1.9.6. Don't set a hostname, user or SSH in Imager. On first boot the image expands to fill the card and may need a restart after 2–3 minutes. Without Wi-Fi configured it opens a fallback access point ("SHARIFallback") where you can add your network.</li>
+          <li><b>Log in and secure it.</b> Open the dashboard in a browser and SSH in as <code>svxlink</code>. Change the default password straight away with <code>passwd</code>: every copy of this image ships with the same one. Then update with <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y &amp;&amp; sudo reboot</code>, and run <b>Power → Dashboard Update</b> in the dashboard.</li>
+          <li><b>Connect to FM-Funknetz.</b> Set <code>[ReflectorLogic]</code> as shown above, copy it into Ref1.conf and Ref2.conf, fill in <b>NodeInfo</b> (location, locator, frequency, default TG) and fix <code>DL3EL_RADIO</code> and the APRS position. The status panel should show <code>reflector-network.eu: Connected</code> with TG 262618.</li>
+          <li><b>Turn on MQTT live data.</b> Check the Perl module with <code>perl -MNet::MQTT::Simple -e 'print "ok\n"'</code> (install <code>libnet-mqtt-simple-perl</code> if missing), make sure <code>DL3EL_MQTT</code> appears once in config.php set to <code>"yes"</code>, then <b>Power → restart MQTT</b>. <code>ps aux | grep mqtt</code> should show one <code>perl … fmn-mqtt.pl</code> process.</li>
+          <li><b>Identify the Digirig.</b> Plug it in by USB only and run <code>aplay -l</code>, <code>arecord -l</code> and <code>ls -l /dev/serial/by-id/</code>. Note the card name (<code>Device</code>) and the CP2102N by-id path.</li>
+          <li><b>Set up the radio.</b> Apply the FTM-150 menu settings from the table, tune 144.5125 on the left band, and plug in only the black Digirig plug.</li>
+          <li><b>Test PTT.</b> Make sure <code>svxlink</code> is in the <code>dialout</code> and <code>audio</code> groups (<code>groups svxlink</code>). Stop SvxLink and pulse RTS for two seconds; the radio should transmit:
+<pre><code>sudo systemctl stop svxlink
+python3 -c "import serial,time; s=serial.Serial('/dev/serial/by-id/&lt;your-digirig&gt;'); s.rts=True; time.sleep(2); s.rts=False"</code></pre></li>
+          <li><b>Edit <code>[Rx1]</code> and <code>[Tx1]</code></b> as above, save <b>without</b> restarting, and keep SvxLink stopped. With uncalibrated squelch values the node could pour noise into the talkgroup.</li>
+          <li><b>Set the receive level with a second radio.</b> Set Mic capture to 0% to start. Measure the input with this one-liner, once with nothing on frequency and once with the handheld keyed:
+<pre><code>arecord -D plughw:CARD=Device,DEV=0 -f S16_LE -r 48000 -c 1 -d 3 -t raw 2&gt;/dev/null | python3 -c "import sys,array,math;a=array.array('h',sys.stdin.buffer.read());print('RMS',int(math.sqrt(sum(x*x for x in a)/len(a))),'Peak',max(abs(x) for x in a))"</code></pre>
+            A working receiver output drops sharply with a carrier (mine: RMS 835 on noise, 38 with a carrier). Then raise capture until normal speech peaks between about 8,000 and 25,000. Mine landed at 50% capture with a peak of 22,181. Record a 10-second WAV with <code>arecord</code> and listen to it to be sure, then <code>sudo alsactl store</code>.</li>
+          <li><b>Calibrate the noise squelch.</b> Run <code>siglevdetcal /etc/svxlink/svxlink.conf Rx1</code>: first measurement with the handheld keyed but silent, second with nothing. My carrier read about 4.9 and the noise about 0.2, which gave <code>SLOPE = 21.01</code> and <code>OFFSET = -3.82</code>. Put the values into <code>[Rx1]</code>.</li>
+          <li><b>Go live.</b> <code>sudo systemctl start svxlink</code> and <code>sudo tail -f /var/log/svxlink</code>. Watch for 30 seconds with no signal (no "squelch is OPEN" lines should appear), then key the handheld. I got <code>squelch is OPEN (88)</code>, <code>Selecting TG #262618</code>, a clean close, and SvxLink keying the radio for its roger beep.</li>
+          <li><b>Set the transmit level with the Parrot.</b> On the dashboard's AMixer page, click <b>Parrot 9990</b>, talk into the handheld for a few seconds, and listen to the playback through the FTM-150. Adjust the TX (Speaker) level until it's clean and at normal volume, then save with <b>Save SoundCard Settings</b> and <code>sudo alsactl store</code>.</li>
+          <li><b>Lock it in.</b> Reboot and check that the dashboard reconnects, the levels survived and the squelch still opens. Download a backup from <b>Backup/Restore</b>. Then ask someone in the OV to call in and check that they show up under DO1OAH-HS in TG 262618.</li>
+        </ol>
+
+        <h2 id="problems">Problems I hit and how I solved them</h2>
+
+        <h3>1. Nothing but white noise (the first attempt)</h3>
+        <p><b>Symptom:</b> only hiss reached the Digirig. <b>Cause:</b> three things at once. The DATA jack was following the right-hand band (DATA BAND set to B-BAND FIX) while the frequency was on the left. The DATA output carries noise permanently and the Digirig has no squelch input, so SvxLink had no way to tell signal from noise. And the input was massively overdriven (next item). <b>Fix:</b> A-BAND FIX, noise squelch with <code>SQL_DET = SIGLEV</code> / <code>SIGLEV_DET = NOISE</code>, and a proper capture level.</p>
+
+        <h3>2. "Distortion detected!" and a nonsense calibration</h3>
+        <p><b>Symptom:</b> with <code>PEAK_METER = 1</code>, <code>siglevdetcal</code> printed endless "Distortion detected" lines. A later run gave identical numbers for carrier and noise, and a slope of -3184. <b>Cause:</b> at 66% capture the input sat at RMS ~20,000 with peaks of 32,768, the 16-bit maximum. Everything was clipped flat. <b>Diagnosis:</b> at 0% capture the level fell to RMS ~900, and with the radio cable unplugged to RMS 1. That proved the Digirig was clean and the FTM-150's 9600 output is simply hot. <b>Fix:</b> start from 0% and raise capture while measuring real speech. 50% turned out right.</p>
+
+        <h3>3. Testing receive with the wrong radio</h3>
+        <p><b>Symptom:</b> the hiss changed when I pressed PTT, but my voice never came through. <b>Cause:</b> I was pressing the FTM-150's own microphone PTT. The radio was transmitting, its receiver was muted, and the DATA jack only ever carries what the radio receives. <b>Fix:</b> a second station. Once I used a handheld at low power a few metres away, the first test passed immediately.</p>
+
+        <h3>4. A recording that "still only hissed"</h3>
+        <p><b>Symptom:</b> the level numbers clearly changed with voice, but the WAV file I copied over sounded like pure hiss. <b>Cause:</b> I was playing an older <code>test.wav</code>. <b>Fix:</b> use a fresh filename for every recording, and analyse it on the Pi with a short Python script that prints RMS per half second.</p>
+
+        <h3>5. "Device or resource busy"</h3>
+        <p><b>Cause:</b> after a reboot SvxLink had restarted and held the sound card. <b>Fix:</b> <code>sudo systemctl stop svxlink</code> before any <code>arecord</code> or <code>siglevdetcal</code>. If it's still busy, <code>sudo fuser -v /dev/snd/*</code> shows the culprit.</p>
+
+        <h3>6. Dashboard stuck on TG 20, and my own calls missing</h3>
+        <p><b>Symptom:</b> the live panel showed TG 20 with an old timestamp, and later the TG call list didn't include DO1OAH-HS or my phone app. <b>Cause:</b> the MQTT task never started. <code>DL3EL_MQTT</code> was defined twice in config.php: the image's <code>"no"</code> on line 78 and my <code>"yes"</code> on line 109. In PHP the first <code>define</code> wins. (A process named <code>svxlink_mqtt_controller.py</code> was running, but that's the SvxCube controller, not the dashboard's feed.) <b>Fix:</b> change line 78 to <code>"yes"</code>, delete the duplicate, restart MQTT. The list immediately showed both my hotspot and app. I had been guessing that the panel hid my own callsign; it didn't.</p>
+
+        <h3>7. EchoLink "INVALID CALLSIGN" in the log</h3>
+        <p><b>Cause:</b> the image loads ModuleEchoLink with placeholder data. <b>Fix:</b> remove it from <code>MODULES</code> in <code>[SimplexLogic]</code>.</p>
+
+        <h3>8. The handheld worked next to the radio but not from 1 km</h3>
+        <p><b>Likely cause:</b> the squelch was calibrated with a very strong nearby signal, which maps to about 100. A weaker but perfectly readable distant signal can land below the open threshold of 30. Antenna and handheld power matter just as much. Moving the gateway to 445 MHz was not an option: in Germany the 70 cm band ends at 440 MHz, and a band change wouldn't improve sensitivity anyway. <b>What to try:</b> lower the thresholds (for example 15 / 8, still well above the noise readings of 0–6), check that no squelch opens on noise alone, and read the level from the "squelch is OPEN (xx)" log line during a distant test.</p>
+
+        <h3>9. Live Activity showing zero (nine days in)</h3>
+        <p><b>Symptom:</b> the "FM-Funknetz Live Activity" panel showed Logins: 0 and stayed empty. <b>Cause:</b> <code>/var/www/html/svx2mqtt/mqtt.data</code> had grown to <b>4 GB</b> (the backup copy was 660 MB and three weeks old), and two <code>fmn-mqtt.pl</code> processes were running and writing every message twice. The panel only reads the last 3,000 lines, and the file was too big to process.</p>
+        <p><b>Why it grew:</b> the dashboard rotates the file at 100 KB in a daily cleanup. That cleanup did run, but on a 32-bit Pi image PHP's <code>filesize()</code> misreads files over 2 GB, so the size check failed forever once the file passed that mark. The cleanup also only runs when someone loads the dashboard. <b>Fix:</b> kill both processes, delete the file, restart MQTT so exactly one process runs. Live messages appeared within minutes. As a safety net, a root cron job can truncate the file above 5 MB:</p>
+<pre><code>30 3 * * * f=/var/www/html/svx2mqtt/mqtt.data; [ $(stat -c%s $f) -gt 5000000 ] &amp;&amp; truncate -s 0 $f</code></pre>
+
+        <h3>10. Transmit audio a bit quiet</h3>
+        <p><b>Symptom:</b> everything worked, but the network audio going out over the FTM-150 could be stronger. <b>Options, in order:</b> raise the Digirig's <b>Speaker</b> level a few percent at a time (<code>amixer -c Device sset Speaker 5%+</code>, then <code>sudo alsactl store</code>); if that isn't enough, add <code>MASTER_GAIN</code> (in dB) to <code>[Tx1]</code>; and check FTM-150 menu 12 FM BANDWIDTH is WIDE, since NARROW halves the modulation. TX POWER changes RF power, not loudness. Go in small steps; too much audio means overdeviation.</p>
+
+        <h2 id="learned">What I learned</h2>
+        <ul class="lessons">
+          <li><b>Measure, don't guess.</b> A one-line <code>arecord | python3</code> level meter told me more in a minute than an afternoon of listening to hiss. Peak 32,768 means clipping, full stop.</li>
+          <li><b>Start audio levels from zero.</b> A data port's output can be much hotter than a microphone input expects. Turn capture all the way down, then bring it up against real speech.</li>
+          <li><b>Unplug things to isolate faults.</b> Measuring with the radio cable pulled (RMS 1) proved the Digirig was fine and put the problem squarely on the level.</li>
+          <li><b>A gateway radio can't hear itself.</b> Testing receive needs a second station. Obvious in hindsight, invisible at the time.</li>
+          <li><b>Read the radio manual's data-port pages.</b> DATA BAND and the always-on receive outputs explained most of my first failed attempt.</li>
+          <li><b>No squelch wire? Use noise squelch.</b> SvxLink's <code>siglevdetcal</code> works well, as long as the carrier and noise readings are clearly apart (mine: 4.9 vs 0.2). Recalibrate whenever you change the capture level.</li>
+          <li><b>Duplicate config keys are silent killers.</b> SvxLink takes the last copy, PHP's <code>define</code> takes the first. Always edit the existing line.</li>
+          <li><b>Refer to hardware by name.</b> <code>CARD=Device</code> and <code>/dev/serial/by-id/…</code> survive reboots, USB port changes and Pi swaps.</li>
+          <li><b>Unattended boxes need housekeeping.</b> A log file quietly grew to 4 GB because of a 32-bit size limit. A small cron safety net beats relying on someone opening a web page.</li>
+          <li><b>Change one thing at a time.</b> Using the known-good Pi 3 instead of the untested Pi 5 kept the number of unknowns down while debugging.</li>
+        </ul>
+
+        <h2 id="links">Credits and links</h2>
+        <ul>
+          <li><a href="https://dc9vq.de/shari-image-v1-31-fuer-das-fm-funknetz-svxlink/">DC9VQ SHARI Image v1.31</a></li>
+          <li><a href="https://github.com/DL3EL/SVXLink-Dash-V2">DL3EL SVXLink-Dash-V2</a> and the <a href="http://relais.dl3el.de/FM-Funknetz/hilfe.html">dashboard help page</a></li>
+          <li><a href="https://wiki.fm-funknetz.de/doku.php?id=reflectorlogic_setup">FM-Funknetz wiki: ReflectorLogic setup</a></li>
+          <li><a href="https://fm-funknetz.de/svxlink-bauanleitungen/svxlink-mit-yaesu-ft-7800-8000-9k6-version-raspberry-pi-old-version/">FM-Funknetz guide: SvxLink with Yaesu FT-7800/8000 9k6</a></li>
+          <li><a href="https://digirig.net/product/yaesu-minidin10-9600-cat/">Digirig Yaesu MiniDin10 9600-baud cable</a></li>
+          <li>SvxLink by Tobias Blomberg, SM0SVX</li>
+          <li>Yaesu FTM-150R/E operating manual (DATA jack pin-out, menus 45 and 46)</li>
+        </ul>
+        <p><a class="btn" href="/projects.html">← All DIY projects</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year></span> HamForest · DO1OAH / PD1AH · Taunus, Germany</span>
+      <span><a href="https://www.youtube.com/@HamForest">YouTube</a> · <a href="https://github.com/FroggyGit">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>
