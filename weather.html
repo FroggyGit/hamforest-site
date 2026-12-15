@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather station · Ham Forest</title>
+  <meta name="description" content="Live readings and build notes from the Ham Forest weather station.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="">Ham Forest</a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav"><a href="/">Home</a><a href="/weather.html" aria-current="page">Weather station</a><a href="/projects.html">DIY projects</a><a href="/videos.html">Videos</a><a href="/downloads.html">Downloads</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><div class="wrap"><h1>Weather station</h1><p>Live readings and the build behind them.</p></div></div>
+    <section>
+      <div class="wrap">
+        <h2>Current conditions</h2>
+        <p class="notice">Live data is coming soon. Once the station is connected, these tiles will show real readings.</p>
+        <br>
+        <div class="stats">
+          <div class="stat"><div class="label">Temperature</div><div class="value">-- °C</div></div>
+          <div class="stat"><div class="label">Humidity</div><div class="value">-- %</div></div>
+          <div class="stat"><div class="label">Pressure</div><div class="value">-- hPa</div></div>
+          <div class="stat"><div class="label">Wind</div><div class="value">-- km/h</div></div>
+          <div class="stat"><div class="label">Rain today</div><div class="value">-- mm</div></div>
+        </div>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2>About the station</h2>
+        <div class="grid">
+          <article class="card"><h3>Hardware</h3><p>Sensors, enclosure and mounting. Add a parts list and photos here.</p></article>
+          <article class="card"><h3>Software</h3><p>How readings are collected and published. Link the code repo here.</p></article>
+          <article class="card"><h3>Build log</h3><p>Progress notes and lessons learned along the way.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year></span> Ham Forest · hamforest.com</span>
+      <span><a href="https://www.youtube.com/">YouTube</a> · <a href="https://github.com/FroggyGit">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>
