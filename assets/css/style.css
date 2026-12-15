@@ -100,3 +100,24 @@ tr:last-child td { border-bottom: 0; }
 .hero .calls { color: #cfd8cf; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 26px; }
 .page-title h1 { color: var(--cream); }
 @media (max-width: 760px) { .hero-logo { display: none; } }
+
+/* Weather page */
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.stat .sub { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--card); }
+.seg button { border: 0; background: none; padding: 6px 14px; font: inherit; font-size: .9rem; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--cream); }
+.charts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 12px; }
+.chart { position: relative; margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 14px 6px; }
+.chart figcaption { font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
+.chart figcaption b { color: var(--text); font-size: 1rem; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.chart .axis text { font-size: 11px; fill: var(--muted); }
+.chart .grid line { stroke: var(--border); }
+.chart .tip { position: absolute; pointer-events: none; background: var(--text); color: #fff; font-size: .8rem; padding: 4px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); display: none; }
+.table-scroll { overflow-x: auto; }
+#bands td.good { background: #dff3e3; color: #1e6b34; }
+#bands td.fair { background: #fff1c9; color: #7a5d00; }
+#bands td.poor { background: #fbe1dc; color: #a3271c; }
