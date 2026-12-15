@@ -1,4 +1,4 @@
-// Ham Forest — small helpers shared by every page.
+// HamForest — small helpers shared by every page.
 
 // Mobile menu toggle
 document.addEventListener('click', (e) => {

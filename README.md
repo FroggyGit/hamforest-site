@@ -1,6 +1,6 @@
-# hamforest.com
+# hamforest.com (HamForest)
 
-Website for Ham Forest: weather station, DIY projects, YouTube videos and downloads.
+Website for HamForest: weather station, DIY projects, YouTube videos and downloads.
 Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, commit, and the site updates within a minute or two.
 
 ## Where things live
@@ -18,7 +18,7 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 
 - **Add a download:** put the file in `downloads/files/` and add a table row in `downloads.html`. Files over 25 MB go in a GitHub Release instead.
 - **Add a project repo:** create a public repo on GitHub. It appears on the Projects page automatically.
-- **Show YouTube videos:** in `videos.html`, replace `CHANNEL_UPLOADS_ID` with the channel ID, starting with `UU` instead of `UC`.
+- **YouTube videos:** `videos.html` shows the latest uploads of @HamForest automatically.
 
 ## Preview locally
 
