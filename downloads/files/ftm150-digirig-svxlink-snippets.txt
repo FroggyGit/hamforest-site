@@ -1,0 +1,63 @@
+# FM-Funknetz hotspot: Yaesu FTM-150 + Digirig Mobile + Raspberry Pi (SvxLink 26.05)
+# Config snippets from https://hamforest.com/projects/fm-funknetz-hotspot.html
+#
+# These go into /etc/svxlink/svxlink.conf. EDIT THE EXISTING LINES, don't add
+# a second copy of a key: SvxLink uses the last copy it finds.
+# Replace everything in <angle brackets> with your own values.
+# SIGLEV_SLOPE / SIGLEV_OFFSET are from MY radio: run siglevdetcal for yours.
+
+[ReflectorLogic]
+TYPE=ReflectorV2
+DNS_DOMAIN=reflector-network.eu
+CALLSIGN="<YOURCALL>-HS"
+AUTH_KEY="<YOUR_AUTH_KEY>"
+DEFAULT_TG=262618
+MONITOR_TGS=262618
+
+[Rx1]
+TYPE = Local
+AUDIO_DEV = alsa:plughw:CARD=Device,DEV=0
+AUDIO_CHANNEL = 0
+SQL_DET = SIGLEV
+SIGLEV_DET = NOISE
+SIGLEV_SLOPE = 21.01
+SIGLEV_OFFSET = -3.82
+SQL_SIGLEV_OPEN_THRESH = 30
+SQL_SIGLEV_CLOSE_THRESH = 10
+#HID_DEVICE = /dev/cm108gpio
+#HID_SQL_PIN = VOL_DN
+SQL_HANGTIME = 200
+DEEMPHASIS = 1
+#PEAK_METER = 1
+
+[Tx1]
+TYPE = Local
+AUDIO_DEV = alsa:plughw:CARD=Device,DEV=0
+AUDIO_CHANNEL = 0
+PTT_TYPE = SerialPin
+PTT_PORT = /dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_<SERIAL>-if00-port0
+PTT_PIN = RTS
+#HID_DEVICE = /dev/cm108gpio
+#HID_PTT_PIN = GPIO3
+TX_DELAY = 600
+PREEMPHASIS = 1
+
+# --- Helpers (run on the Pi) -------------------------------------------------
+
+# Stop SvxLink before any arecord / siglevdetcal, or the sound card is busy:
+#   sudo systemctl stop svxlink
+
+# PTT test: the radio should transmit for 2 seconds
+#   python3 -c "import serial,time; s=serial.Serial('/dev/serial/by-id/<your-digirig>'); s.rts=True; time.sleep(2); s.rts=False"
+
+# Input level meter (3 s): clipping if Peak hits 32768
+#   arecord -D plughw:CARD=Device,DEV=0 -f S16_LE -r 48000 -c 1 -d 3 -t raw 2>/dev/null | python3 -c "import sys,array,math;a=array.array('h',sys.stdin.buffer.read());print('RMS',int(math.sqrt(sum(x*x for x in a)/len(a))),'Peak',max(abs(x) for x in a))"
+
+# Noise squelch calibration
+#   siglevdetcal /etc/svxlink/svxlink.conf Rx1
+
+# Keep mixer levels across reboots
+#   sudo alsactl store
+
+# Root crontab safety net for the DL3EL dashboard's MQTT log
+#   30 3 * * * f=/var/www/html/svx2mqtt/mqtt.data; [ $(stat -c%s $f) -gt 5000000 ] && truncate -s 0 $f
