@@ -25,4 +25,4 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 ```
 python3 -m http.server 8000
 ```
-Then open http://localhost:8000.
+Then open http://localhost:8000, or just double-click `index.html` (all links are relative, so it works as a local file too).
