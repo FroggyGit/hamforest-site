@@ -73,7 +73,8 @@
             <tr><td>Storage</td><td>A fresh microSD card</td><td>I kept my existing SHARI card untouched so I can swap back</td></tr>
             <tr><td>Pi power supply</td><td>Official Raspberry Pi micro-USB supply</td><td>Undervoltage on a Pi 3 causes USB audio dropouts, so don't skimp here</td></tr>
             <tr><td>USB cable</td><td>USB-A to USB-C</td><td>From the Pi to the Digirig</td></tr>
-            <tr><td>Radio power and antenna</td><td>13.8 V shack supply, 2 m antenna</td><td>The antenna decides the gateway's range more than anything else</td></tr>
+            <tr><td>Radio power</td><td>13.8 V shack supply</td><td>The FTM-150 runs the gateway at 50 W</td></tr>
+            <tr><td>Antenna</td><td>Diamond X300 dual-band vertical, fed with coax</td><td>The antenna decides the gateway's range more than anything else</td></tr>
             <tr><td>Test radio</td><td>A second FM handheld</td><td>Essential. You can't test receive by keying the gateway radio itself</td></tr>
           </tbody>
         </table>
@@ -153,7 +154,7 @@ MONITOR_TGS=262618</code></pre>
           <li>Only one monitored TG. The image ships with a long monitor list; on a gateway that would pour several talkgroups onto the OV frequency.</li>
           <li>Put the same block into the dashboard's <b>Ref1.conf</b> and <b>Ref2.conf</b> profile files. Clicking a profile button overwrites <code>[ReflectorLogic]</code> with that file, and the templates contain TG 20 and placeholder login data.</li>
         </ul>
-        <p>In <code>[SimplexLogic]</code>, <code>CALLSIGN=DO1OAH</code> (no suffix) is used for the voice ident. I also removed ModuleEchoLink from <code>MODULES</code>, because it was loaded with placeholder login data and logged "INVALID CALLSIGN" errors.</p>
+        <p>In <code>[SimplexLogic]</code>, <code>CALLSIGN=DO1OAH</code> (no suffix) is used for the voice ident. I also removed ModuleEchoLink from <code>MODULES</code>, because it was loaded with placeholder login data and logged "INVALID CALLSIGN" errors. That leaves <code>MODULES = ModuleHelp,ModuleParrot</code>.</p>
 
         <h3>Receiver: <code>[Rx1]</code></h3>
         <p>The image is set up for a SHARI, whose squelch and PTT run over <code>/dev/cm108gpio</code>. With the Digirig I switched to noise squelch. The lines I changed:</p>
@@ -165,8 +166,8 @@ SQL_DET = SIGLEV
 SIGLEV_DET = NOISE
 SIGLEV_SLOPE = 21.01
 SIGLEV_OFFSET = -3.82
-SQL_SIGLEV_OPEN_THRESH = 30
-SQL_SIGLEV_CLOSE_THRESH = 10
+SQL_SIGLEV_OPEN_THRESH = 15
+SQL_SIGLEV_CLOSE_THRESH = 8
 #HID_DEVICE = /dev/cm108gpio
 #HID_SQL_PIN = VOL_DN
 SQL_HANGTIME = 200
@@ -175,6 +176,7 @@ DEEMPHASIS = 1
         <ul>
           <li><code>SLOPE</code> and <code>OFFSET</code> come from the <code>siglevdetcal</code> calibration and are specific to my radio and capture level. Yours will differ.</li>
           <li>SvxLink 26.05 renamed <code>SIGLEV_OPEN_THRESH</code> / <code>SIGLEV_CLOSE_THRESH</code> to the <code>SQL_</code> names; it warns if you use the old ones.</li>
+          <li>I started with thresholds of 30 / 10 and lowered them to 15 / 8 so weaker, distant stations open the squelch too (see problem 8).</li>
           <li><code>DEEMPHASIS = 1</code> is needed because the 9600 output is flat, unprocessed audio.</li>
         </ul>
 
@@ -189,8 +191,9 @@ PTT_PIN = RTS
 #HID_DEVICE = /dev/cm108gpio
 #HID_PTT_PIN = GPIO3
 TX_DELAY = 600
-PREEMPHASIS = 1</code></pre>
-        <p>Replace the old <code>PTT_PORT = /dev/ttyS0</code> and <code>PTT_PIN = DTRRTS</code> lines; don't leave them alongside. Optional extras: <code>TIMEOUT = 300</code> releases PTT after 5 minutes as a second guard next to the radio's own TOT, and <code>MASTER_GAIN = &lt;dB&gt;</code> raises the TX level in software.</p>
+PREEMPHASIS = 1
+TIMEOUT = 300</code></pre>
+        <p>Replace the old <code>PTT_PORT = /dev/ttyS0</code> and <code>PTT_PIN = DTRRTS</code> lines; don't leave them alongside. Optional extras: <code>TIMEOUT = 300</code> releases PTT after 5 minutes as a second guard next to the radio's own TOT, and <code>MASTER_GAIN = &lt;dB&gt;</code> raises the TX level in software. I use <code>TIMEOUT = 300</code>; I didn't need <code>MASTER_GAIN</code>.</p>
 
         <h3>Sound card levels (ALSA)</h3>
         <div class="table-scroll">
@@ -200,7 +203,7 @@ PREEMPHASIS = 1</code></pre>
             <tr><td>Mic capture</td><td>50% (dashboard shows RX 49)</td><td>Level from the radio into the Pi</td></tr>
             <tr><td>Auto Gain Control</td><td>off</td><td></td></tr>
             <tr><td>Mic playback</td><td>0%, muted</td><td>Internal monitor loop, not needed</td></tr>
-            <tr><td>Speaker playback</td><td>Around 57% as a starting point</td><td>Level from the Pi into the radio. Set it by ear with the Parrot (step 11)</td></tr>
+            <tr><td>Speaker playback</td><td>81% (started at 57%)</td><td>Level from the Pi into the radio. Set it by ear with the Parrot (step 12)</td></tr>
           </tbody>
         </table>
         </div>
@@ -223,7 +226,7 @@ define("DL3EL_MQTT", "yes");</code></pre>
             <tr><td>33 SQL TYPE</td><td>OFF (or TONE ENC if your OV uses CTCSS)</td><td></td></tr>
             <tr><td>11 TOT</td><td>3 min</td><td>Hardware backup if PTT ever sticks</td></tr>
             <tr><td>12 FM BANDWIDTH</td><td>WIDE (match your OV)</td><td>NARROW halves your modulation</td></tr>
-            <tr><td>7 TX POWER</td><td>LOW for testing</td><td>RF power only, not audio level</td></tr>
+            <tr><td>7 TX POWER</td><td>LOW for testing, HIGH (50 W) in use</td><td>RF power only, not audio level</td></tr>
           </tbody>
         </table>
         </div>
@@ -274,7 +277,7 @@ python3 -c "import serial,time; s=serial.Serial('/dev/serial/by-id/&lt;your-digi
         <p><b>Cause:</b> the image loads ModuleEchoLink with placeholder data. <b>Fix:</b> remove it from <code>MODULES</code> in <code>[SimplexLogic]</code>.</p>
 
         <h3>8. The handheld worked next to the radio but not from 1 km</h3>
-        <p><b>Likely cause:</b> the squelch was calibrated with a very strong nearby signal, which maps to about 100. A weaker but perfectly readable distant signal can land below the open threshold of 30. Antenna and handheld power matter just as much. Moving the gateway to 445 MHz was not an option: in Germany the 70 cm band ends at 440 MHz, and a band change wouldn't improve sensitivity anyway. <b>What to try:</b> lower the thresholds (for example 15 / 8, still well above the noise readings of 0–6), check that no squelch opens on noise alone, and read the level from the "squelch is OPEN (xx)" log line during a distant test.</p>
+        <p><b>Likely cause:</b> the squelch was calibrated with a very strong nearby signal, which maps to about 100. A weaker but perfectly readable distant signal can land below the open threshold of 30. Antenna and handheld power matter just as much. Moving the gateway to 445 MHz was not an option: in Germany the 70 cm band ends at 440 MHz, and a band change wouldn't improve sensitivity anyway. <b>Fix:</b> I lowered the thresholds to <code>SQL_SIGLEV_OPEN_THRESH = 15</code> and <code>SQL_SIGLEV_CLOSE_THRESH = 8</code>, still well above the noise readings of 0–6. After a change like this, check that the squelch never opens on noise alone, and read the level from the "squelch is OPEN (xx)" log line during a distant test.</p>
 
         <h3>9. Live Activity showing zero (nine days in)</h3>
         <p><b>Symptom:</b> the "FM-Funknetz Live Activity" panel showed Logins: 0 and stayed empty. <b>Cause:</b> <code>/var/www/html/svx2mqtt/mqtt.data</code> had grown to <b>4 GB</b> (the backup copy was 660 MB and three weeks old), and two <code>fmn-mqtt.pl</code> processes were running and writing every message twice. The panel only reads the last 3,000 lines, and the file was too big to process.</p>
@@ -282,7 +285,7 @@ python3 -c "import serial,time; s=serial.Serial('/dev/serial/by-id/&lt;your-digi
 <pre><code>30 3 * * * f=/var/www/html/svx2mqtt/mqtt.data; [ $(stat -c%s $f) -gt 5000000 ] &amp;&amp; truncate -s 0 $f</code></pre>
 
         <h3>10. Transmit audio a bit quiet</h3>
-        <p><b>Symptom:</b> everything worked, but the network audio going out over the FTM-150 could be stronger. <b>Options, in order:</b> raise the Digirig's <b>Speaker</b> level a few percent at a time (<code>amixer -c Device sset Speaker 5%+</code>, then <code>sudo alsactl store</code>); if that isn't enough, add <code>MASTER_GAIN</code> (in dB) to <code>[Tx1]</code>; and check FTM-150 menu 12 FM BANDWIDTH is WIDE, since NARROW halves the modulation. TX POWER changes RF power, not loudness. Go in small steps; too much audio means overdeviation.</p>
+        <p><b>Symptom:</b> everything worked, but the network audio going out over the FTM-150 could be stronger. <b>Options, in order:</b> raise the Digirig's <b>Speaker</b> level a few percent at a time (<code>amixer -c Device sset Speaker 5%+</code>, then <code>sudo alsactl store</code>); if that isn't enough, add <code>MASTER_GAIN</code> (in dB) to <code>[Tx1]</code>; and check FTM-150 menu 12 FM BANDWIDTH is WIDE, since NARROW halves the modulation. TX POWER changes RF power, not loudness. Go in small steps; too much audio means overdeviation. <b>What I did:</b> raising Speaker from 57% to 81% was enough. No <code>MASTER_GAIN</code> needed.</p>
 
         <h2 id="learned">What I learned</h2>
         <ul class="lessons">
