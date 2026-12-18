@@ -1,0 +1,96 @@
+dxcc,entity,map_id,lat,lon,own_polygon
+1,Canada,124,56,-96,1
+5,Aland Islands,246,60.2,20.0,0
+7,Albania,008,41.1,20.1,1
+15,Asiatic Russia,643,60,90,1
+21,Balearic Islands,724,39.6,3.0,0
+27,Belarus,112,53.7,28,1
+29,Canary Islands,724,28.3,-15.6,0
+32,Ceuta & Melilla,724,35.9,-5.3,0
+40,Crete,300,35.2,24.9,0
+45,Dodecanese,300,36.4,28.0,0
+52,Estonia,233,58.6,25,1
+54,European Russia,643,56,38,1
+61,Franz Josef Land,643,80.6,55.0,0
+63,French Guiana,250,4.0,-53.0,0
+72,Dominican Republic,214,18.7,-70.2,1
+100,Argentina,032,-38,-64,1
+108,Brazil,076,-10,-52,1
+109,Guinea-Bissau,624,12,-15,1
+112,Chile,152,-33,-71,1
+120,Ecuador,218,-1.5,-78,1
+122,Jersey,826,49.2,-2.1,0
+126,Kaliningrad,643,54.7,20.5,0
+130,Kazakhstan,398,48,67,1
+135,Kyrgyzstan,417,41.2,74.8,1
+137,Republic of Korea,410,36.5,127.9,1
+144,Uruguay,858,-32.8,-56,1
+145,Latvia,428,56.9,24.6,1
+146,Lithuania,440,55.2,23.9,1
+149,Azores,620,38.5,-28.0,0
+150,Australia,036,-25,134,1
+202,Puerto Rico,630,18.2,-66.5,1
+206,Austria,040,47.5,14.5,1
+209,Belgium,056,50.6,4.6,1
+212,Bulgaria,100,42.7,25.5,1
+215,Cyprus,196,35.1,33.4,1
+221,Denmark,208,56,10,1
+223,England,826,52.5,-1.5,1
+224,Finland,246,64,26,1
+225,Sardinia,380,40.1,9.0,0
+227,France,250,46.6,2.4,1
+230,Germany,276,51.1,10.4,1
+233,Gibraltar,724,36.14,-5.35,0
+236,Greece,300,39.1,22,1
+239,Hungary,348,47.2,19.5,1
+245,Ireland,372,53.2,-8,1
+248,Italy,380,42.8,12.6,1
+256,Madeira,620,32.7,-17.0,0
+260,Monaco,250,43.74,7.42,0
+263,Netherlands,528,52.2,5.3,1
+265,Northern Ireland,826,54.6,-6.7,1
+266,Norway,578,61,9,1
+269,Poland,616,52,19.4,1
+272,Portugal,620,39.6,-8,1
+275,Romania,642,45.9,25,1
+278,San Marino,380,43.94,12.46,0
+279,Scotland,826,56.8,-4.2,1
+281,Spain,724,40.2,-3.6,1
+284,Sweden,752,62,15,1
+287,Switzerland,756,46.8,8.2,1
+288,Ukraine,804,49,31.4,1
+291,United States,840,39.8,-98.6,1
+294,Wales,826,52.3,-3.7,1
+296,Serbia,688,44,20.9,1
+318,China,156,35,103,1
+327,Indonesia,360,-2.5,118,1
+336,Israel,376,31.4,35,1
+339,Japan,392,36.2,138.3,1
+342,Jordan,400,31.2,36.5,1
+348,Kuwait,414,29.3,47.6,1
+354,Lebanon,422,33.9,35.9,1
+370,Oman,512,21,57,1
+376,Qatar,634,25.3,51.2,1
+378,Saudi Arabia,682,24,45,1
+390,Asiatic Turkey,792,39,35,1
+391,United Arab Emirates,784,24,54,1
+401,Angola,024,-12,17.5,1
+406,Equatorial Guinea,226,1.6,10.3,1
+408,Central African Republic,140,6.6,20.9,1
+409,Cape Verde,132,16.0,-24.0,0
+410,Chad,148,15.5,18.7,1
+412,Republic of the Congo,178,-0.7,15.2,1
+414,Dem. Rep. of the Congo,180,-2.9,23.6,1
+430,Kenya,404,0.2,37.9,1
+440,Malawi,454,-13.3,34.3,1
+446,Morocco,504,31.8,-7.1,1
+462,South Africa,710,-30.6,22.9,1
+482,Zambia,894,-13.1,27.8,1
+497,Croatia,191,45.1,15.2,1
+499,Slovenia,705,46.15,14.99,1
+501,Bosnia-Herzegovina,070,44.2,17.7,1
+502,North Macedonia,807,41.6,21.7,1
+503,Czech Republic,203,49.8,15.5,1
+504,Slovak Republic,703,48.7,19.7,1
+514,Montenegro,499,42.7,19.3,1
+522,Kosovo,XKX,42.6,20.9,1
