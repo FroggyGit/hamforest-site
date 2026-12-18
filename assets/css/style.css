@@ -167,3 +167,18 @@ tr:last-child td { border-bottom: 0; }
 .lg-table td { white-space: nowrap; }
 .lg-table .n { text-align: right; }
 .charts + .charts { margin-top: 16px; }
+
+/* Homepage: contests this week (assets/js/contests.js) */
+.contest-days { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 12px; align-items: start; }
+.contest-day { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+.contest-day h3 { margin: 0 0 8px; font-size: 1rem; color: var(--brand); }
+.contest-day ul { list-style: none; margin: 0; padding: 0; }
+.contest-day li { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid var(--border); font-size: .92rem; line-height: 1.35; }
+.contest-day li:first-child { border-top: 0; }
+.contest-day .time { flex: none; width: 104px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contest-day .what a { font-weight: 600; text-decoration: none; }
+.contest-day .what a:hover { text-decoration: underline; }
+.contest-day small { display: block; color: var(--muted); font-size: .8rem; }
+.contest-day li.darc .what::before { content: "DARC"; font-size: .65rem; font-weight: 700; background: var(--accent); color: #1d2420; border-radius: 4px; padding: 1px 5px; margin-right: 6px; vertical-align: 1px; }
+.tag.live { background: #fde7e7; color: #a12a2a; margin-left: 6px; vertical-align: 1px; }
+.contest-note { margin: 10px 0 0; }
