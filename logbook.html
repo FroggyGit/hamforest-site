@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logbook statistics · HamForest</title>
+  <meta name="description" content="Logbook statistics for DO1OAH / PD1AH: DXCC entities worked and confirmed on a world map, QSOs by mode (FT8, SSB), band, continent and month.">
+  <link rel="canonical" href="https://hamforest.com/logbook.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HamForest">
+  <meta property="og:title" content="Logbook statistics · HamForest">
+  <meta property="og:description" content="Logbook statistics for DO1OAH / PD1AH: DXCC entities worked and confirmed on a world map, QSOs by mode (FT8, SSB), band, continent and month.">
+  <meta property="og:url" content="https://hamforest.com/logbook.html">
+  <meta property="og:image" content="https://hamforest.com/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HamForest logo: a pine tree antenna with radio waves">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3b2f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script data-goatcounter="https://hamforest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/logo-mark.svg" alt=""><span>Ham<b>Forest</b></span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav"><a href="index.html">Home</a><a href="weather.html">Weather station</a><a href="logbook.html" aria-current="page">Logbook</a><a href="projects.html">DIY projects</a><a href="videos.html">Videos</a><a href="downloads.html">Downloads</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><div class="wrap"><h1>Logbook</h1><p id="lg-take">Statistics from the DO1OAH / PD1AH log.</p></div></div>
+    <section>
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><div class="label">QSOs logged</div><div class="value" id="k-qsos">--</div><div class="sub">All bands and modes</div></div>
+          <div class="stat"><div class="label">DXCC entities worked</div><div class="value" id="k-ent">--</div><div class="sub">Maritime mobile not counted</div></div>
+          <div class="stat"><div class="label">DXCC entities confirmed</div><div class="value" id="k-conf">--</div><div class="sub">LoTW, paper QSL or eQSL</div></div>
+          <div class="stat"><div class="label">Unique callsigns</div><div class="value" id="k-calls">--</div><div class="sub">Different stations worked</div></div>
+          <div class="stat"><div class="label">Confirmed in LoTW</div><div class="value" id="k-lotw">--</div><div class="sub">QSOs</div></div>
+        </div>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="chart-head">
+          <h2>Where I've worked</h2>
+          <div class="lg-controls">
+            <div class="seg" role="group" aria-label="Map area" id="map-view">
+              <button type="button" data-v="world" aria-pressed="true">World</button>
+              <button type="button" data-v="europe" aria-pressed="false">Europe</button>
+            </div>
+            <div class="seg" role="group" aria-label="Mode" id="map-mode">
+              <button type="button" data-v="all" aria-pressed="true">All</button>
+              <button type="button" data-v="ft8" aria-pressed="false">FT8/FT4</button>
+              <button type="button" data-v="ssb" aria-pressed="false">SSB</button>
+              <button type="button" data-v="other" aria-pressed="false">Other</button>
+            </div>
+          </div>
+        </div>
+        <figure class="chart lg-map" id="map" role="img" aria-label="World map of countries worked, shaded by number of QSOs"></figure>
+        <p class="muted small">Countries are shaded by number of QSOs (darker means more). Dots mark DXCC entities too small to shade, such as the Canaries, Azores or Monaco. Hover or tap for details.</p>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="charts">
+          <figure class="chart" id="modes"><figcaption><b>QSOs by mode</b></figcaption></figure>
+          <figure class="chart" id="conts"><figcaption><b>QSOs by continent</b> · with number of DXCC entities</figcaption></figure>
+        </div>
+        <div class="charts">
+          <figure class="chart" id="bands"><figcaption><b>QSOs by band</b></figcaption><div class="lg-legend"></div></figure>
+          <figure class="chart" id="months"><figcaption><b>Activity per month</b></figcaption><div class="lg-legend"></div></figure>
+        </div>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2>QSOs per DXCC entity</h2>
+        <p class="muted small">Sorted by number of QSOs. "Confirmed" means at least one QSO with that entity is confirmed via LoTW, paper QSL or eQSL.</p>
+        <div class="table-scroll lg-tablewrap">
+          <table class="lg-table">
+            <thead><tr><th>Entity</th><th>Cont.</th><th class="n">QSOs</th><th class="n">FT8/FT4</th><th class="n">SSB</th><th class="n">Other</th><th>Bands</th><th>Confirmed</th><th>First QSO</th></tr></thead>
+            <tbody id="entity-rows"><tr><td colspan="9" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="muted small" id="lg-source">From the RUMlogNG log export.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year></span> HamForest · DO1OAH / PD1AH · Taunus, Germany</span>
+      <span><a href="https://www.youtube.com/@HamForest">YouTube</a> · <a href="https://github.com/FroggyGit">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/vendor/d3-array.min.js"></script>
+  <script src="assets/js/vendor/d3-geo.min.js"></script>
+  <script src="assets/js/vendor/topojson-client.min.js"></script>
+  <script src="assets/js/logbook.js"></script>
+</body>
+</html>
