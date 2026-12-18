@@ -1,0 +1,158 @@
+{
+ "updated": "2026-12-18T22:00Z",
+ "from": "2026-12-18",
+ "to": "2026-12-24",
+ "source": "https://www.darc.de/der-club/referate/conteste/ct-kalender/122026/",
+ "contests": [
+  {
+   "name": "OK DX RTTY Contest",
+   "start": "2026-12-19T00:00Z",
+   "end": "2026-12-20T00:00Z",
+   "mode": "RTTY",
+   "band": "80 - 10m",
+   "vhf": false,
+   "darc": false,
+   "url": "http://okrtty.crk.cz/index.php?page=english"
+  },
+  {
+   "name": "9A DX Contest",
+   "start": "2026-12-19T14:00Z",
+   "end": "2026-12-20T13:59Z",
+   "mode": "CW/SSB",
+   "band": "160-10m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://www.hamradio.hr/9a-dx-contest/"
+  },
+  {
+   "name": "OE Aktivitätstag",
+   "start": "2026-12-20T07:00Z",
+   "end": "2026-12-20T13:00Z",
+   "mode": "all",
+   "band": "50Mhz and up",
+   "vhf": true,
+   "darc": false,
+   "url": "https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/Aktivitaetskontest-Adaption-der-Kontestregeln-ab-2022.pdf"
+  },
+  {
+   "name": "S5 Activity",
+   "start": "2026-12-20T07:00Z",
+   "end": "2026-12-20T12:59Z",
+   "mode": "CW/SSB",
+   "band": "50MHz and up",
+   "vhf": true,
+   "darc": false,
+   "url": "http://zrsmaraton.hamradio.si/ZRS-maraton-2021.pdf"
+  },
+  {
+   "name": "DUR-GHz-Aktivität",
+   "start": "2026-12-20T08:00Z",
+   "end": "2026-12-20T12:00Z",
+   "mode": "CW/SSB/FM",
+   "band": ">1GHz",
+   "vhf": true,
+   "darc": false,
+   "url": "https://dl0tud.tu-dresden.de/wordpress/index.php/dur/"
+  },
+  {
+   "name": "GMA Contest",
+   "start": "2026-12-20T08:00Z",
+   "end": "2026-12-20T12:00Z",
+   "mode": "all",
+   "band": "144MHz",
+   "vhf": true,
+   "darc": false,
+   "url": "https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/GMAC_Rules.pdf"
+  },
+  {
+   "name": "OK Activity Contest",
+   "start": "2026-12-20T08:00Z",
+   "end": "2026-12-20T11:00Z",
+   "mode": "CW/SSB",
+   "band": "144-10G",
+   "vhf": true,
+   "darc": false,
+   "url": "http://www.ok1kpa.com/pa/rules.pdf"
+  },
+  {
+   "name": "Sunday Race",
+   "start": "2026-12-20T15:00Z",
+   "end": "2026-12-20T15:30Z",
+   "mode": "CW",
+   "band": "80m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://nedtest.cz/index_en.html"
+  },
+  {
+   "name": "OK1WC Memorial",
+   "start": "2026-12-21T16:30Z",
+   "end": "2026-12-21T17:29Z",
+   "mode": "CW",
+   "band": "80/40m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://memorial-ok1wc.cz/index.php?page=rules2l"
+  },
+  {
+   "name": "NRAU Activity",
+   "start": "2026-12-22T18:00Z",
+   "end": "2026-12-22T22:00Z",
+   "mode": "all",
+   "band": "µW",
+   "vhf": true,
+   "darc": false,
+   "url": "https://vushf.dk/contest/rules/nac-open/"
+  },
+  {
+   "name": "SP Activity",
+   "start": "2026-12-22T18:00Z",
+   "end": "2026-12-22T22:00Z",
+   "mode": "CW/SSB/FM",
+   "band": "µW",
+   "vhf": true,
+   "darc": false,
+   "url": "https://spac.pk-ukf.pl/docs/SPAC_rules_EN_2018.pdf"
+  },
+  {
+   "name": "RSGB Activity",
+   "start": "2026-12-22T19:30Z",
+   "end": "2026-12-22T22:30Z",
+   "mode": "all",
+   "band": "µW",
+   "vhf": true,
+   "darc": false,
+   "url": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2026&contest=shfukac"
+  },
+  {
+   "name": "TTC-SPCWC",
+   "start": "2026-12-22T19:30Z",
+   "end": "2026-12-22T20:29Z",
+   "mode": "CW",
+   "band": "80/40m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://spcwc.pl/ttc/rules/en"
+  },
+  {
+   "name": "CWT Mini Contest",
+   "start": "2026-12-23T19:00Z",
+   "end": "2026-12-23T20:00Z",
+   "mode": "CW",
+   "band": "160 - 10m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://cwops.org/cwops-tests/"
+  },
+  {
+   "name": "CWT Mini Contest",
+   "start": "2026-12-24T07:00Z",
+   "end": "2026-12-24T08:00Z",
+   "mode": "CW",
+   "band": "160 - 10m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://cwops.org/cwops-tests/"
+  }
+ ]
+}
