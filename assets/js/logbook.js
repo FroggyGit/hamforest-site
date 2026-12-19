@@ -123,6 +123,13 @@
     });
   }
 
+  function projection(view, W, H) {
+    return view === 'world'
+      ? d3.geoNaturalEarth1().fitSize([W, H], { type: 'Sphere' })
+      : d3.geoAzimuthalEqualArea().rotate([-12, -52]).fitExtent([[4, 4], [W - 4, H - 4]],
+        { type: 'MultiPoint', coordinates: [[-24, 35], [42, 35], [-12, 71], [45, 68], [10, 33]] });
+  }
+
   // World / Europe map.
   const mapState = { view: 'world', mode: 'all' };
   const modeLabel = { all: 'QSOs', ft8: 'FT8/FT4 QSOs', ssb: 'SSB QSOs', other: 'other-mode QSOs' };
@@ -145,10 +152,7 @@
     const max = Math.max(1, ...[...byMap.values()].map(val));
     const op = (v) => 0.25 + 0.75 * (Math.log(v) / Math.log(Math.max(2, max)));
 
-    const proj = mapState.view === 'world'
-      ? d3.geoNaturalEarth1().fitSize([W, H], { type: 'Sphere' })
-      : d3.geoAzimuthalEqualArea().rotate([-12, -52]).fitExtent([[4, 4], [W - 4, H - 4]],
-        { type: 'MultiPoint', coordinates: [[-24, 35], [42, 35], [-12, 71], [45, 68], [10, 33]] });
+    const proj = projection(mapState.view, W, H);
     const path = d3.geoPath(proj);
     el('path', { d: path({ type: 'Sphere' }), fill: '#eef3f6', stroke: 'var(--border)' }, svg);
 
@@ -188,6 +192,44 @@
     text(lg, x, 0, modeLabel[mapState.mode]);
   }
 
+  // IOTA groups as dots on a plain map.
+  const iotaState = { view: 'world' };
+  function drawIota(fig, world, rows) {
+    clear(fig);
+    const tip = tooltip(fig);
+    const W = Math.max(280, fig.clientWidth - 28);
+    const H = iotaState.view === 'world' ? Math.round(W * 0.5) : Math.min(620, Math.round(W * 0.75));
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}` });
+    fig.appendChild(svg);
+    const proj = projection(iotaState.view, W, H);
+    const path = d3.geoPath(proj);
+    el('path', { d: path({ type: 'Sphere' }), fill: '#eef3f6', stroke: 'var(--border)' }, svg);
+    const g = el('g', {}, svg);
+    world.features.forEach((f) => { const d = path(f); if (d) el('path', { d, fill: '#dcd6c8', stroke: '#fff', 'stroke-width': 0.5 }, g); });
+    rows.forEach((r) => {
+      const xy = proj(r.dot);
+      if (!xy || xy[0] < 0 || xy[0] > W || xy[1] < 0 || xy[1] > H) return;
+      const c = el('circle', { cx: xy[0], cy: xy[1], r: 4 + 2 * Math.sqrt(r.qsos), fill: r.confirmed ? COL.ft8 : '#fff', stroke: COL.ft8, 'stroke-width': 2 }, svg);
+      hover(c, tip, `${r.ref} ${r.name}`, () => [r.entity, `${fmt(r.qsos)} QSO${r.qsos === 1 ? '' : 's'}`, r.confirmed ? 'Confirmed' : 'Not confirmed yet']);
+    });
+    const lg = el('g', { class: 'axis', transform: `translate(14,${H - 12})` }, svg);
+    el('circle', { cx: 0, cy: -4, r: 5, fill: COL.ft8, stroke: COL.ft8, 'stroke-width': 2 }, lg);
+    const t1 = text(lg, 10, 0, 'Confirmed');
+    const x2 = 26 + t1.getComputedTextLength();
+    el('circle', { cx: x2, cy: -4, r: 5, fill: '#fff', stroke: COL.ft8, 'stroke-width': 2 }, lg);
+    text(lg, x2 + 10, 0, 'Worked');
+  }
+
+  function iotaTable(rows) {
+    const tb = document.getElementById('iota-rows');
+    tb.replaceChildren();
+    rows.forEach((r) => {
+      const tr = tb.insertRow();
+      [[r.ref], [r.name], [r.entity], [fmt(r.qsos), 'n'], [r.confirmed ? 'Yes' : 'No'], [dfmt(r.first)]]
+        .forEach(([v, c]) => { const td = tr.insertCell(); if (c) td.className = c; td.textContent = v; });
+    });
+  }
+
   function table(rows) {
     const tb = document.getElementById('entity-rows');
     tb.replaceChildren();
@@ -198,13 +240,13 @@
     });
   }
 
-  function segs(id, key, redraw) {
+  function segs(id, key, redraw, state = mapState) {
     const box = document.getElementById(id);
     box.addEventListener('click', (ev) => {
       const b = ev.target.closest('button');
       if (!b) return;
       box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      mapState[key] = b.dataset.v;
+      state[key] = b.dataset.v;
       redraw();
     });
   }
@@ -236,7 +278,21 @@
         hbars(document.getElementById('conts'), data.by_cont, (r) => r.name, (r) => `  · ${r.entities} entities`);
         hbars(document.getElementById('bands'), data.by_band, (r) => r.band);
         months(document.getElementById('months'), data.by_month);
+        if (data.by_iota) drawIota(iotaFig, world, data.by_iota);
       };
+      const iotaFig = document.getElementById('iota-map');
+      if (data.iota) {
+        const i = data.iota;
+        document.getElementById('k-iota').textContent = fmt(i.groups);
+        document.getElementById('k-iota-sub').textContent = i.continents.map((c) => `${c.continent} ${c.groups}`).join(' · ');
+        document.getElementById('k-iota-conf').textContent = fmt(i.confirmed);
+        document.getElementById('k-iota-qsos').textContent = fmt(i.qsos);
+        iotaTable(data.by_iota);
+        if (i.skipped) {
+          document.getElementById('iota-note').append(` ${fmt(i.skipped)} more QSOs have an IOTA reference in the log that is left out for now, because it isn't valid or doesn't belong to the station's DXCC entity.`);
+        }
+        segs('iota-view', 'view', () => drawIota(iotaFig, world, data.by_iota), iotaState);
+      }
       segs('map-view', 'view', () => drawMap(mapFig, world, data));
       segs('map-mode', 'mode', () => drawMap(mapFig, world, data));
       drawAll();

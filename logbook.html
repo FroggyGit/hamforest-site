@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Logbook statistics · HamForest</title>
-  <meta name="description" content="Logbook statistics for DO1OAH / PD1AH: DXCC entities worked and confirmed on a world map, QSOs by mode (FT8, SSB), band, continent and month.">
+  <meta name="description" content="Logbook statistics for DO1OAH / PD1AH: DXCC entities worked and confirmed on a world map, QSOs by mode (FT8, SSB), band, continent and month, and IOTA island groups.">
   <link rel="canonical" href="https://hamforest.com/logbook.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HamForest">
   <meta property="og:title" content="Logbook statistics · HamForest">
-  <meta property="og:description" content="Logbook statistics for DO1OAH / PD1AH: DXCC entities worked and confirmed on a world map, QSOs by mode (FT8, SSB), band, continent and month.">
+  <meta property="og:description" content="Logbook statistics for DO1OAH / PD1AH: DXCC entities worked and confirmed on a world map, QSOs by mode (FT8, SSB), band, continent and month, and IOTA island groups.">
   <meta property="og:url" content="https://hamforest.com/logbook.html">
   <meta property="og:image" content="https://hamforest.com/assets/img/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -73,6 +73,31 @@
           <figure class="chart" id="bands"><figcaption><b>QSOs by band</b></figcaption><div class="lg-legend"></div></figure>
           <figure class="chart" id="months"><figcaption><b>Activity per month</b></figcaption><div class="lg-legend"></div></figure>
         </div>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2>Islands On The Air (IOTA)</h2>
+        <div class="stats">
+          <div class="stat"><div class="label">IOTA groups worked</div><div class="value" id="k-iota">--</div><div class="sub" id="k-iota-sub">&nbsp;</div></div>
+          <div class="stat"><div class="label">IOTA groups confirmed</div><div class="value" id="k-iota-conf">--</div><div class="sub">LoTW, paper QSL or eQSL</div></div>
+          <div class="stat"><div class="label">QSOs with an IOTA reference</div><div class="value" id="k-iota-qsos">--</div><div class="sub">Counted below</div></div>
+        </div>
+        <div class="chart-head" style="margin-top:20px">
+          <h3 style="margin:0">IOTA groups on the map</h3>
+          <div class="seg" role="group" aria-label="Map area" id="iota-view">
+            <button type="button" data-v="world" aria-pressed="true">World</button>
+            <button type="button" data-v="europe" aria-pressed="false">Europe</button>
+          </div>
+        </div>
+        <figure class="chart lg-map" id="iota-map" role="img" aria-label="Map of IOTA island groups worked" style="margin-top:12px"></figure>
+        <div class="table-scroll lg-tablewrap" style="margin-top:16px">
+          <table class="lg-table">
+            <thead><tr><th>Ref.</th><th>Island group</th><th>DXCC entity</th><th class="n">QSOs</th><th>Confirmed</th><th>First QSO</th></tr></thead>
+            <tbody id="iota-rows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="muted small" id="iota-note">Group names from the <a href="https://www.iota-world.org/" target="_blank" rel="noopener">IOTA directory</a>.</p>
       </div>
     </section>
     <section style="padding-top:0">

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Build assets/data/logbook.json for the Logbook page.
 
-Input:  a QSO table (CSV, one row per QSO) with the columns
-        date,time_utc,call,band,freq_mhz,mode,dxcc,entity,map_id,continent,
-        lotw_confirmed,qsl_confirmed,my_call
-        and tools/logbook/dxcc_entities.csv (positions for small entities).
+Input:  an ADIF export of the whole log from RUMlogNG, plus two tables here:
+        dxcc_entities.csv (names, map country, positions of small entities)
+        iota_groups.csv   (IOTA group names and DXCC entities, from iota-world.org)
 Output: totals and counts only. No callsigns, times or frequencies of
         individual QSOs are written, so the log itself stays private.
 
-Usage:  python3 tools/logbook/build_logbook.py qsos.csv "18 Dec 2026"
+IOTA references are counted only when the reference is in iota_groups.csv and
+the QSO's DXCC entity belongs to that group. Everything else is listed as
+skipped, so it can be fixed in the log (or a new group added to the table).
+
+Usage:  python3 tools/logbook/build_logbook.py "all log.adif" "18 Dec 2026"
 """
 import csv
 import json
+import re
 import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
@@ -26,9 +30,44 @@ def grp(mode):
     return 'ft8' if mode in ('FT8', 'FT4') else ('ssb' if mode == 'SSB' else 'other')
 
 
-def main(qso_csv, export_label):
-    qsos = list(csv.DictReader(open(qso_csv, newline='', encoding='utf-8')))
-    ents_pos = {r['dxcc']: r for r in csv.DictReader(open(Path(__file__).with_name('dxcc_entities.csv'), encoding='utf-8'))}
+def read_adif(path):
+    text = open(path, encoding='utf-8', errors='replace').read()
+    body = re.split(r'<eoh>', text, flags=re.I)[-1]
+    out = []
+    for rec in re.split(r'<eor>', body, flags=re.I):
+        d = {}
+        for m in re.finditer(r'<([A-Za-z0-9_]+):(\d+)(?::[^>]*)?>', rec):
+            d[m.group(1).upper()] = rec[m.end():m.end() + int(m.group(2))].strip()
+        if d.get('CALL'):
+            out.append(d)
+    return out
+
+
+def table(name):
+    return list(csv.DictReader(open(Path(__file__).with_name(name), encoding='utf-8')))
+
+
+def main(adif_path, export_label):
+    ents_pos = {r['dxcc']: r for r in table('dxcc_entities.csv')}
+    iota_ref = {r['refno']: r for r in table('iota_groups.csv')}
+    qsos, missing = [], set()
+    for a in read_adif(adif_path):
+        dxcc = a.get('DXCC', '')
+        dxcc = '' if dxcc in ('', '0') else str(int(dxcc))
+        if dxcc and dxcc not in ents_pos:
+            missing.add(dxcc)
+        mode = a.get('MODE', '')
+        if a.get('SUBMODE') in ('FT4',):
+            mode = a['SUBMODE']
+        d = a.get('QSO_DATE', '')
+        qsos.append(dict(
+            date=f'{d[:4]}-{d[4:6]}-{d[6:8]}', call=a['CALL'], band=a.get('BAND', '').lower(), mode=mode,
+            dxcc=dxcc, entity=ents_pos.get(dxcc, {}).get('entity', ''), map_id=ents_pos.get(dxcc, {}).get('map_id', ''),
+            continent=a.get('CONT', ''), lotw_confirmed=a.get('LOTW_QSL_RCVD', 'N'),
+            qsl_confirmed='Y' if 'Y' in (a.get('LOTW_QSL_RCVD'), a.get('QSL_RCVD'), a.get('EQSL_QSL_RCVD')) else 'N',
+            iota=a.get('IOTA', '').upper()))
+    if missing:
+        sys.exit('Add these DXCC codes to dxcc_entities.csv first: ' + ', '.join(sorted(missing, key=int)))
 
     by_entity = OrderedDict()
     for q in qsos:
@@ -94,11 +133,34 @@ def main(qso_csv, export_label):
     summary = dict(
         qsos=len(qsos), entities=len(entities), confirmed=sum(e['confirmed'] for e in entities),
         calls=len({q['call'].upper() for q in qsos}), lotw=sum(q['lotw_confirmed'] == 'Y' for q in qsos),
-        continents=len({q['continent'] for q in qsos if q['continent']}),
+        continents=len({q['continent'] for q in qsos if q['continent'] and q['dxcc']}),
         first=dates[0] if dates else '', last=dates[-1] if dates else '',
         ft8_pct=round(ft8 / len(qsos) * 100) if qsos else 0, export=export_label)
 
-    out = dict(summary=summary, by_entity=entities, by_mode=by_mode, by_cont=by_cont, by_band=by_band, by_month=by_month)
+    # IOTA
+    groups, skipped = OrderedDict(), []
+    for q in sorted(qsos, key=lambda q: q['date']):
+        ref = q['iota']
+        if not ref:
+            continue
+        g = iota_ref.get(ref)
+        if not g or q['dxcc'] not in g['dxcc'].split():
+            skipped.append(q)
+            continue
+        e = groups.setdefault(ref, dict(ref=ref, name=g['name'], entity=q['entity'], qsos=0, confirmed=False,
+                                        first=q['date'], dot=[float(g['lon']), float(g['lat'])]))
+        e['qsos'] += 1
+        e['confirmed'] = e['confirmed'] or q['qsl_confirmed'] == 'Y'
+    by_iota = sorted(groups.values(), key=lambda g: g['ref'])
+    iota_conts = Counter(g['ref'][:2] for g in by_iota)
+    iota = dict(groups=len(by_iota), confirmed=sum(g['confirmed'] for g in by_iota),
+                qsos=sum(g['qsos'] for g in by_iota), skipped=len(skipped),
+                continents=[dict(continent=c, name=CONT.get(c, c), groups=n) for c, n in iota_conts.most_common()])
+    for q in skipped:
+        why = 'unknown reference' if q['iota'] not in iota_ref else f"DXCC {q['dxcc'] or '-'} is not in {q['iota']}"
+        print(f"  IOTA skipped: {q['date']} {q['call']} {q['iota']} ({why})")
+
+    out = dict(summary=summary, iota=iota, by_iota=by_iota, by_entity=entities, by_mode=by_mode, by_cont=by_cont, by_band=by_band, by_month=by_month)
     dest = ROOT / 'assets' / 'data' / 'logbook.json'
     dest.write_text(json.dumps(out, separators=(',', ':'), ensure_ascii=False) + '\n', encoding='utf-8')
     print(f"Wrote {dest.relative_to(ROOT)}: {summary['qsos']} QSOs, {summary['entities']} entities, {summary['confirmed']} confirmed")
