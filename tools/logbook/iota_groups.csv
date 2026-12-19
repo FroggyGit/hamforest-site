@@ -1,0 +1,35 @@
+refno,name,dxcc,lat,lon
+AF-004,Canary Islands,29,28.5,-15.8
+AF-014,Madeira Archipelago,256,32.9,-16.8
+AF-020,Bijagos Archipelago,109,11.3,-16.1
+AF-024,Inner Islands (Seychelles),379,-4.8,56.0
+AN-002,Bouvet Island,24,-54.4,3.4
+AS-021,Trucial Coast group,391,25.0,53.8
+AS-076,Shikoku Island,339,33.6,133.4
+AS-078,Hokkaido Island,339,43.5,142.8
+EU-001,Dodecanese,45,36.4,27.9
+EU-002,Aland Islands,5,60.1,20.4
+EU-003,Eastern Azores group,149,37.4,-25.5
+EU-004,Balearic Islands,21,39.3,2.8
+EU-005,Great Britain,223 294 279,54.3,-2.2
+EU-013,Jersey,122,49.2,-2.1
+EU-015,Crete Island,40,35.3,24.9
+EU-016,Dalmatia South group,497,43.0,17.0
+EU-019,Franz Josef Land,61,80.8,54.8
+EU-024,Sardinia Island,225,40.0,9.0
+EU-025,Sicily Island,248,37.5,14.0
+EU-028,Toscana (Tuscany) Region group,248,43.1,10.6
+EU-030,Bornholm Island,221,55.1,15.0
+EU-038,Noord Holland / Friesland / Groningen Province group,263,53.0,5.8
+EU-049,North Aegean Islands,236,38.8,26.0
+EU-067,Kyklades (Cyclades),236,37.1,25.1
+EU-089,Western Azores group,149,39.5,-31.2
+EU-115,Ireland,245 265,53.4,-8.0
+EU-171,Jylland North group,221,57.3,9.5
+EU-175,Central Azores group,149 272,38.6,-27.8
+NA-027,Newfoundland Island,1,49.1,-56.0
+NA-096,Hispaniola,72 78,18.8,-71.4
+NA-099,Puerto Rico,202,18.2,-66.4
+OC-001,Australia,150,-24.9,133.4
+OC-021,Java Island,327,-7.3,109.9
+SA-020,French Guiana group,63,5.0,-52.8
