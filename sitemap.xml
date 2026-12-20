@@ -16,6 +16,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://hamforest.com/dxnews.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://hamforest.com/projects.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>

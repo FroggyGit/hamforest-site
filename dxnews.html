@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DX news · HamForest</title>
+  <meta name="description" content="Latest DX news for radio amateurs: DXpeditions, IOTA activations, special event stations, the DX calendar and QSL routes from the weekly DARC DX Newsletter (DXNL), updated daily.">
+  <link rel="canonical" href="https://hamforest.com/dxnews.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HamForest">
+  <meta property="og:title" content="DX news · HamForest">
+  <meta property="og:description" content="Latest DX news for radio amateurs: DXpeditions, IOTA activations, special event stations, the DX calendar and QSL routes from the weekly DARC DX Newsletter (DXNL), updated daily.">
+  <meta property="og:url" content="https://hamforest.com/dxnews.html">
+  <meta property="og:image" content="https://hamforest.com/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HamForest logo: a pine tree antenna with radio waves">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3b2f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script data-goatcounter="https://hamforest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/logo-mark.svg" alt=""><span>Ham<b>Forest</b></span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav"><a href="index.html">Home</a><a href="weather.html">Weather station</a><a href="logbook.html">Logbook</a><a href="dxnews.html" aria-current="page">DX news</a><a href="projects.html">DIY projects</a><a href="videos.html">Videos</a><a href="downloads.html">Downloads</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><div class="wrap"><h1>DX news</h1><p id="dx-sub">The latest DX Newsletter from the DARC DX committee.</p></div></div>
+    <section class="dx-top">
+      <div class="wrap">
+        <nav class="dx-jump" aria-label="Sections"><a href="#activities">DX activities</a><a href="#iota">IOTA</a><a href="#news">DX news</a><a href="#calendar">Calendar</a><a href="#qsl">QSL routes</a></nav>
+        <p id="dx-status" class="muted">Loading the latest DX news…</p>
+      </div>
+    </section>
+    <section id="activities" class="dx-sec">
+      <div class="wrap"><h2>DX activities</h2><div class="dx-grid"></div></div>
+    </section>
+    <section id="iota" class="dx-sec">
+      <div class="wrap"><h2>IOTA</h2><p class="dx-qrgs muted small"></p><div class="dx-grid"></div></div>
+    </section>
+    <section id="news" class="dx-sec">
+      <div class="wrap"><h2>DX news</h2><div class="dx-grid"></div></div>
+    </section>
+    <section id="calendar" class="dx-sec">
+      <div class="wrap">
+        <div class="chart-head">
+          <h2>DX calendar</h2>
+          <div class="seg" role="group" aria-label="Show calendar entries">
+            <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="new" aria-pressed="false">New this issue</button>
+          </div>
+        </div>
+        <p class="muted small">Dates are day.month (year only when it differs). “Running” means the station is already on the air.</p>
+        <div class="lg-tablewrap"><table class="lg-table dx-cal"><thead><tr><th>Callsign</th><th>From</th><th>Until</th><th class="n">In DXNL</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+    <section id="qsl" class="dx-sec">
+      <div class="wrap">
+        <h2>QSL routes</h2>
+        <label class="dx-search"><span class="muted small">Look up a callsign</span><input type="search" id="qsl-q" placeholder="e.g. 5R8IC" autocomplete="off" spellcheck="false"></label>
+        <div class="lg-tablewrap"><table class="lg-table dx-qsl"><thead><tr><th>Callsign</th><th>QSL via</th></tr></thead><tbody></tbody></table></div>
+        <p class="muted small">(d) direct · (B) bureau · (L) LoTW · (O) OQRS · (C) ClubLog · (e) eQSL · (M) e-mail QSL · (Q) QRZ.com · (A) automatic · H/c homecall</p>
+      </div>
+    </section>
+    <section class="dx-sec">
+      <div class="wrap"><div class="notice dx-credit small" id="dx-credit">News from the <a href="https://www.darc.de/der-club/referate/dx/en/dxnl/">DX Newsletter (DXNL)</a>, a free weekly service of the DARC committee “DX”.</div></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year></span> HamForest · DO1OAH / PD1AH · Taunus, Germany</span>
+      <span><a href="https://www.youtube.com/@HamForest">YouTube</a> · <a href="https://github.com/FroggyGit">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/dxnews.js"></script>
+</body>
+</html>
