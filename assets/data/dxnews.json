@@ -1,4 +1,2263 @@
 {
  "issue": 2541,
- "url": "https://www.darc.de/fileadmin/filemounts/referate/dx/Bulletins/DXNL/dxnl2541.txt"
+ "date": "December 16, 2026",
+ "date_iso": "2026-12-16",
+ "editor": "Andreas Salder, DK5ON",
+ "url": "https://www.darc.de/fileadmin/filemounts/referate/dx/Bulletins/DXNL/dxnl2541.txt",
+ "archive": "https://www.darc.de/der-club/referate/dx/en/dxnl/",
+ "fetched": "2026-12-20T19:49Z",
+ "activities": [
+  {
+   "head": "Sierra Leone",
+   "text": "Stephen, G7BXU, is currently active as 9L1XBU from Freetown. QRV until Dec. 22 with 100W and a G5RV antenna.",
+   "prefix": "9L"
+  },
+  {
+   "head": "Austria",
+   "text": "The amateur radio section of the Austrian broadcaster's ORF Sports Assocation celebrates its 10th anniversary during December with the callsign OE10CARO.",
+   "prefix": "OE"
+  },
+  {
+   "head": "Belgium",
+   "text": "The special event station OR82NUTS commemorates the Battle of the Bulge 82 years ago until the end of 2026. QSL via bureau.",
+   "prefix": "ON"
+  },
+  {
+   "head": "Nederlands",
+   "text": "The following special event stations help celebrate Christmas on the air until Jan. 5: PA26XMAS, PB26XMAS, PD26ELF, PD26HOHOHO, PD26SANTA, PD26XMAS, PD27HNY, PE26XMAS, PI26FROST, PI26SANTA, PI26SNOW, and PI27HNY.",
+   "prefix": "PA"
+  },
+  {
+   "head": "Ukraine",
+   "text": "Ukraine's Amateur Radio League celebrates its 35th anniversary with the callsigns EM35UARL, EN35UARL, and EO35UARL.",
+   "prefix": "UR"
+  },
+  {
+   "head": "Ukraine",
+   "text": "EN100NP draws attention to the violent death of the Ukrainian politician and journalist Symon Petliura 100 years ago.",
+   "prefix": "UR"
+  },
+  {
+   "head": "Ukraine",
+   "text": "The special event station EO210WLP and EM70WWW celebrate the 210th anniversary of the Polytechnic University Lviv and the 70th anniversary of the its radio club.",
+   "prefix": "UR"
+  },
+  {
+   "head": "Ukraine",
+   "text": "Nick, US8AR, celebrates his 50 years on the air with the callsign EM50AR until the end of 2026. EO80F celebrates the 80th anniversary of the child and youth centre (\"palace\") in Ismajil until the end of 2026.",
+   "prefix": "UR"
+  },
+  {
+   "head": "Australia",
+   "text": "Expect Shinji, VK/JM1GDA, on the air from the 17th until the 28th.",
+   "prefix": "VK"
+  }
+ ],
+ "iota": [
+  {
+   "head": "Canary Islands",
+   "text": "EA8/M9WHU (Steve) will be active from Fuerteventura between Dec. 22 and Jan. 3.",
+   "iota": "AF-004",
+   "prefix": "EA8"
+  },
+  {
+   "head": "Madagascar'S Coastal Islands East",
+   "text": "Eric, F6ICX, has returned to the island Sainte-Marie and is active as 5R8IC until Dec. 20 on 40-10m (SSB, FT8) and then from Dec. 21 until Jan. 15 via the QO-100 satellite. QSL via F6ICX (d/B), ClubLog, LoTW.",
+   "iota": "AF-090",
+   "prefix": "5R"
+  },
+  {
+   "head": "Tongatapu Group",
+   "text": "The Rebel DX Group operators are presently operating as A33AA and plan to stay on the air until Jan. 5.",
+   "iota": "OC-049",
+   "prefix": "A3"
+  },
+  {
+   "head": "Falkland Islands",
+   "text": "Gerry, G3WIP, operates from Port Stanley as VP8DPD during spare time hours between Dec. 20 and Jan. 20. QRV on 40-10m (SSB, FT8), maybe also on 80 and 160m. QSO confirmations via ClubLog, LoTW.",
+   "iota": "SA-002",
+   "prefix": "VP8"
+  }
+ ],
+ "news": [
+  {
+   "head": "OE3GEA's trip",
+   "text": "Dec. 17-24: Sri Lanka (4S; callsign not know so far) Dec. 26-Jan. 1: Fiji, Vanua Levi, OC-016, 3D2GE Jan. 2-6: Wallis Island, FW/OE3GEA Jan. 7-9: Fiji, 3D2GE Jan. 11-16: Australia, VK8/OE3GEA Jan. 19-22: Cocos Keeling, VK9/OE3GEA Jan. 23-29: Christmas Island, VK9/OE3GEA. QSLs via homecall."
+  },
+  {
+   "head": "Rarotonga Island",
+   "text": "Andy (W5AND) is currently on Rarotonga, signing E51AND, and reports that the ops residing there are having a hard time presently: A recent storm destroyed the Hex Beams installed at E51JD and E51BQ, who is seriously ill and not expected back on the air. Jim Ditchburn, E51JD, is thrown back to a 20m Dipol and 100W, because his amplifier is out of order. Christian, DK8DV, plans to help him re-install the hex antenna later this week. E51JD often shows up on 14220kHz around 08z. E51WL, Warwick Latham, is still on Penrhyn (North Cook), and uses FT8 only.",
+   "iota": "OC-013",
+   "prefix": "E5"
+  },
+  {
+   "head": "Re-scheduling",
+   "text": "SA-101P; CE0, JUAN FERNANDEZ ARCHIPELAGO: The XR0Z team has re-scheduled their trip now to January in order to avoid scheduling conflicts over the upcoming holidays period. They plan to sail ca Jan. 10-12."
+  },
+  {
+   "head": "\"IOTA-Challenge\"",
+   "text": "The IOTA programme plans to increase activity with a new annual challenge programme in addition to the well-known IOTA programme which they now refer to as \"IOTA-All Time\". For details see: www.iota-world.org"
+  }
+ ],
+ "iota_qrgs": [
+  "CW:  28040 24920 21040 18098 14040 10114 7030 3530 kHz",
+  "SSB: 28560 28460 24950 21260 18128 14260 7055 3760 kHz"
+ ],
+ "calendar": [
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "3Z100LKK",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "18.12.",
+   "end": "20.12.",
+   "call": "4X7X",
+   "dxnl": 2539,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "15.01.27",
+   "call": "5R8IC",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "08.11.",
+   "end": "29.12.",
+   "call": "5X1Q",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "08.11.",
+   "end": "29.12.",
+   "call": "5X7W",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "30.11.",
+   "end": "31.01.",
+   "call": "6Y/DL1SIM",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "2027",
+   "call": "7Q5C",
+   "dxnl": 2493,
+   "new": false
+  },
+  {
+   "start": "22.05.",
+   "end": "29.01.27",
+   "call": "8J70JARE",
+   "dxnl": 2510,
+   "new": false
+  },
+  {
+   "start": "08.12.",
+   "end": "22.12.",
+   "call": "9LBXU",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "12.12.",
+   "end": "05.01.27",
+   "call": "A33AA",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "AX120AAC",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "10.12.",
+   "end": "16.12.",
+   "call": "C21GD",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "28.11.",
+   "end": "31.01.",
+   "call": "C93PA",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "11/26",
+   "end": "12/26",
+   "call": "D44MM",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DA100LH",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DA100TV",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "01.10.",
+   "end": "31.12.",
+   "call": "DA125RH",
+   "dxnl": 2526,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DB100FT",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "01.12.",
+   "end": "31.12.",
+   "call": "DG125WH",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DK100LH",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DL100DM",
+   "dxnl": 2442,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DL100LH",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "DL100TV",
+   "dxnl": 2491,
+   "new": false
+  },
+  {
+   "start": "01.12.",
+   "end": "31.12.",
+   "call": "DM4RLENE",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "12/26",
+   "call": "DP0GVN",
+   "dxnl": 2486,
+   "new": false
+  },
+  {
+   "start": "11/2026",
+   "end": "02/2027",
+   "call": "DP1POL",
+   "dxnl": 2534,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "20.06.27",
+   "call": "EG9MM",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EM35UARL",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EM50AR",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EM70WWW",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EN100NP",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EN35UARL",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EO210WLP",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EO35UARL",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "EO80F",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "01.11.",
+   "end": "31.12.",
+   "call": "EY35D",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "01.11.",
+   "end": "31.12.",
+   "call": "EY35S",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "06.12.",
+   "end": "13.12.",
+   "call": "EY8CW",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "25.10.",
+   "end": "31.01.",
+   "call": "FT4YM/p",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "02/27",
+   "call": "HF0PAS",
+   "dxnl": 2534,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "HF100LKK",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "11.09.",
+   "end": "15.05.27",
+   "call": "HK3JCL",
+   "dxnl": 2528,
+   "new": false
+  },
+  {
+   "start": "23.11.",
+   "end": "15.03.27",
+   "call": "HR5/F2JD",
+   "dxnl": 2537,
+   "new": false
+  },
+  {
+   "start": "01.12.",
+   "end": "31.12.",
+   "call": "II4SLRI",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.03.27",
+   "call": "J79H",
+   "dxnl": 2499,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "03/2027",
+   "call": "KC4/W1WCN",
+   "dxnl": 2534,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "LU1ZA",
+   "dxnl": 2504,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "LZ75HSC",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "01.11.",
+   "end": "31.12.",
+   "call": "LZ936BA",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "18.12.",
+   "end": "18.12.",
+   "call": "OE10CARO",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "11.12.",
+   "end": "31.12.",
+   "call": "OR82NUTS",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "OT26B",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "15.12.",
+   "end": "05.01.",
+   "call": "PA26XMAS..",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "10.12.",
+   "end": "05.01.27",
+   "call": "RI1ANI",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "12/28",
+   "call": "RI1ANY",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "12/28",
+   "call": "RI1ZK",
+   "dxnl": 2517,
+   "new": false
+  },
+  {
+   "start": "28.12.",
+   "end": "08.01.",
+   "call": "S79/OL1T",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "SN100LKK",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "SO100LKK",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "SP100LKK",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "01.12.",
+   "end": "31.12.",
+   "call": "SP1835JK",
+   "dxnl": 2535,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "SQ100LKK",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "SZ40A",
+   "dxnl": 2512,
+   "new": false
+  },
+  {
+   "start": "03.07.",
+   "end": "",
+   "call": "T40FRC",
+   "dxnl": 2518,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "TF80IARU",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "TF80IRA",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "10/23",
+   "end": "10/27",
+   "call": "V73ML",
+   "dxnl": 2374,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "01/30",
+   "call": "V85NPV",
+   "dxnl": 2518,
+   "new": false
+  },
+  {
+   "start": "17.12.",
+   "end": "28.12.",
+   "call": "VK/JM1GDA",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "VK0TBC",
+   "dxnl": 2527,
+   "new": false
+  },
+  {
+   "start": "20.12.",
+   "end": "20.01.27",
+   "call": "VP8DPD",
+   "dxnl": 2541,
+   "new": true
+  },
+  {
+   "start": "10.12.",
+   "end": "16.12.",
+   "call": "VP8THW",
+   "dxnl": 2540,
+   "new": false
+  },
+  {
+   "start": "01.12.",
+   "end": "31.12.",
+   "call": "XJ1M",
+   "dxnl": 2539,
+   "new": false
+  },
+  {
+   "start": "25.11.",
+   "end": "12/26",
+   "call": "XR0Z",
+   "dxnl": 2537,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "XR90RG",
+   "dxnl": 2527,
+   "new": false
+  },
+  {
+   "start": "21.11.",
+   "end": "",
+   "call": "XU7O",
+   "dxnl": 2539,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "YT170TESLA",
+   "dxnl": 2499,
+   "new": false
+  },
+  {
+   "start": "01.12.",
+   "end": "25.01.27",
+   "call": "Z21MT",
+   "dxnl": 2539,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "31.12.",
+   "call": "ZB2FTY",
+   "dxnl": 2536,
+   "new": false
+  },
+  {
+   "start": "14.12.",
+   "end": "01.01.27",
+   "call": "ZD7LC",
+   "dxnl": 2540,
+   "new": false
+  }
+ ],
+ "qsl": [
+  [
+   "3B8/E70A",
+   "E70A, (L)"
+  ],
+  [
+   "3B8/UA3AB",
+   "UA3AB, (L)"
+  ],
+  [
+   "3B8HE",
+   "M0OXO (O)"
+  ],
+  [
+   "3B8HK",
+   "N4GNR (d) (e) (L)"
+  ],
+  [
+   "3B8M",
+   "M0OXO (O), (L)"
+  ],
+  [
+   "3B9/M0CFW",
+   "M0CFW (O) (d) (L)"
+  ],
+  [
+   "3B9KW",
+   "M0CFW (O), (d), (L)"
+  ],
+  [
+   "3G1DX",
+   "CE1KR, (L)"
+  ],
+  [
+   "3V8LL",
+   "IT9TQH, (L)"
+  ],
+  [
+   "3X4U",
+   "M0URX (O)"
+  ],
+  [
+   "4A1CMX",
+   "K3UJ (d)"
+  ],
+  [
+   "4A1GDL",
+   "K3UJ (d)"
+  ],
+  [
+   "4A1MTY",
+   "K3UJ (d)"
+  ],
+  [
+   "4A2MAX",
+   "EA5GL (d) (L)"
+  ],
+  [
+   "4L7T",
+   "K6VHF (d)"
+  ],
+  [
+   "4L8A",
+   "M0OXO (O) (d) (L)"
+  ],
+  [
+   "4M5DX",
+   "YV5SSB (L)"
+  ],
+  [
+   "4O3A",
+   "DJ4MX, YU1FW,"
+  ],
+  [
+   "4O7CC",
+   "UA4CC, (L)"
+  ],
+  [
+   "4U1UN",
+   "N2OO"
+  ],
+  [
+   "4X80VF",
+   "4X1VF (USA: via K1FJ)"
+  ],
+  [
+   "4X8NER",
+   "4Z5MU"
+  ],
+  [
+   "5B/M1GRY/P",
+   "M1GRY (d)"
+  ],
+  [
+   "5H3DX",
+   "NK8O (d), (L), (e)"
+  ],
+  [
+   "5P5T",
+   "OZ1FDH"
+  ],
+  [
+   "5P5Z",
+   "OZ0KP (e)"
+  ],
+  [
+   "5Q2R",
+   "LB3RE"
+  ],
+  [
+   "5R8IC",
+   "F6ICX, (L)"
+  ],
+  [
+   "5Z4VJ",
+   "M0URX (O) (L)"
+  ],
+  [
+   "6O2M",
+   "OG2M (d) (L)"
+  ],
+  [
+   "6W/I2YSB",
+   "I2YSB (d)"
+  ],
+  [
+   "6Y5HM",
+   "EA5GL (L)"
+  ],
+  [
+   "7Q5C",
+   "ZS6RI, (L)"
+  ],
+  [
+   "7Q6UJ",
+   "7Q6UJ (O) (L)"
+  ],
+  [
+   "7Q9JT",
+   "N3JT (L)"
+  ],
+  [
+   "8A1A",
+   "N2OO (B) (d) (L)"
+  ],
+  [
+   "8J70JARE/2",
+   "JG2MLI"
+  ],
+  [
+   "8P5A",
+   "HA1AG (B) (d) (L)"
+  ],
+  [
+   "8Q7QR",
+   "JJ1DQR"
+  ],
+  [
+   "8Q7ZW",
+   "OM5ZW (O) (L)"
+  ],
+  [
+   "8R/PZ5TW",
+   "PY8WW (O) (L)"
+  ],
+  [
+   "8R1TM",
+   "PY1SAD (d) (L) (e)"
+  ],
+  [
+   "9A60CBM",
+   "9A1CBM, (L)"
+  ],
+  [
+   "9A69AA",
+   "9A2AA"
+  ],
+  [
+   "9H6BPS",
+   "9H1MRC (d)"
+  ],
+  [
+   "9H6C",
+   "IU8HEP (d) (L)"
+  ],
+  [
+   "9K2GR",
+   "M0OXO (O), (L)"
+  ],
+  [
+   "9N1CA",
+   "EA5ZD (d), (L)"
+  ],
+  [
+   "A44A",
+   "EC6DX, (L)"
+  ],
+  [
+   "A60FD/31",
+   "EA7FTR"
+  ],
+  [
+   "A61DD",
+   "EA7FTR (L)"
+  ],
+  [
+   "A61FJ/55",
+   "LZ1YE"
+  ],
+  [
+   "A61Q",
+   "EA7FTR"
+  ],
+  [
+   "A65/9K2DC",
+   "9K2DC"
+  ],
+  [
+   "A65/VA6MPM",
+   "VA6MPM"
+  ],
+  [
+   "A71AT",
+   "EA7FTR, (L)"
+  ],
+  [
+   "A91OMA",
+   "EC6DX (L)"
+  ],
+  [
+   "AM3MERCE",
+   "EA3IAO, (e)"
+  ],
+  [
+   "AO40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "AO500LJN",
+   "EA2URI"
+  ],
+  [
+   "B0E",
+   "BG0DLA"
+  ],
+  [
+   "C56XA",
+   "G3SWH (O), (d), (L)"
+  ],
+  [
+   "C5R",
+   "YU5R (d) (L)"
+  ],
+  [
+   "CN2LW",
+   "HB9EOU"
+  ],
+  [
+   "CN51MV",
+   "CN8RAH"
+  ],
+  [
+   "CR2X",
+   "OH2BH"
+  ],
+  [
+   "CR3A",
+   "OM2VL, (L)"
+  ],
+  [
+   "CR3DX",
+   "OM2VL, (L)"
+  ],
+  [
+   "CS2PCE",
+   "CT7ABF"
+  ],
+  [
+   "CT100RE",
+   "CT1REP (B)"
+  ],
+  [
+   "CT3CK",
+   "CT3KN (L)"
+  ],
+  [
+   "CT7/EA5KA",
+   "EA5KA, NA5AR (USA only)"
+  ],
+  [
+   "CT9/DF6QV",
+   "DF6QV, (L)"
+  ],
+  [
+   "CT9/DK6SP",
+   "DK6SP (O), (L)"
+  ],
+  [
+   "CT9/DK7YY",
+   "DK7YY"
+  ],
+  [
+   "CT9/DL7VXX",
+   "DL7VXX"
+  ],
+  [
+   "CT9/HA3NU",
+   "HA3NU and (L)"
+  ],
+  [
+   "CT9/HA8KW",
+   "HA8KW"
+  ],
+  [
+   "CW0AGS",
+   "CX1AA"
+  ],
+  [
+   "D2ACE",
+   "EA7FTR (O) (L)"
+  ],
+  [
+   "D44EC",
+   "EC1A"
+  ],
+  [
+   "D44JB",
+   "EI8JB (L)"
+  ],
+  [
+   "D44MM",
+   "OH1MM (L)"
+  ],
+  [
+   "D4K",
+   "IZ4DPV (d)"
+  ],
+  [
+   "D4L",
+   "IK2NCJ, (L)"
+  ],
+  [
+   "D4OL",
+   "TF1OL (d) (L)"
+  ],
+  [
+   "DA0ANT",
+   "DL1RUN (e)"
+  ],
+  [
+   "DA0BCC",
+   "DL2JRM (B) (d) (L)"
+  ],
+  [
+   "DA0CAT",
+   "DF4WX (B)"
+  ],
+  [
+   "DA0CW/p",
+   "DF6EX"
+  ],
+  [
+   "DA0DIG",
+   "DH1PAL"
+  ],
+  [
+   "DA0HQ",
+   "DL5AXX (B)"
+  ],
+  [
+   "DA0LCC",
+   "DH4HAN (B)"
+  ],
+  [
+   "DA0LE",
+   "DE2HJW"
+  ],
+  [
+   "DA0LH",
+   "DK5ON (d) (B) (O) (L)"
+  ],
+  [
+   "DA0M",
+   "DD5DD (e)"
+  ],
+  [
+   "DA0OIE",
+   "DL4NWD"
+  ],
+  [
+   "DA0RR",
+   "DJ5BWD (L)"
+  ],
+  [
+   "DA0TA",
+   "DJ3XM (B) (e)"
+  ],
+  [
+   "DA0TOR",
+   "DL9WJM, (L)"
+  ],
+  [
+   "DA0UDS",
+   "DH1OL"
+  ],
+  [
+   "DA0UT",
+   "DJ5NF"
+  ],
+  [
+   "DA0WCA",
+   "DF6EX"
+  ],
+  [
+   "DA1000ROD",
+   "DK1BU (B)"
+  ],
+  [
+   "DA100LH",
+   "DK5ON (A) (d) (B) (L)"
+  ],
+  [
+   "DA100TV",
+   "DK5ON (L) (O) DCL"
+  ],
+  [
+   "DA1250HAS",
+   "DL7PIA"
+  ],
+  [
+   "DA2026SKI",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DA25THL",
+   "DL0THL (B) (e)"
+  ],
+  [
+   "DA26IDPD",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DA26WARD",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DA2D",
+   "DK1MFI, (L)"
+  ],
+  [
+   "DA3T",
+   "DL8DXL"
+  ],
+  [
+   "DA3W",
+   "DB2HA"
+  ],
+  [
+   "DB125OEB",
+   "DL8ARJ (B) (L)/(e)"
+  ],
+  [
+   "DB60FIR",
+   "DL8DWL (L)"
+  ],
+  [
+   "DB70DLRS",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DD2D",
+   "DK8ZB, (L)"
+  ],
+  [
+   "DD4U",
+   "DK2BK (B)"
+  ],
+  [
+   "DF0AN",
+   "DJ9AT"
+  ],
+  [
+   "DF0FDN",
+   "DG6SDY"
+  ],
+  [
+   "DF0G",
+   "DL9RAR"
+  ],
+  [
+   "DF0HQ",
+   "DL5AXX, (L)"
+  ],
+  [
+   "DF0T",
+   "DF3MT"
+  ],
+  [
+   "DF100KWTJ",
+   "DJ9AO (B)"
+  ],
+  [
+   "DF26FIFA",
+   "DK5ON, (L) DCL"
+  ],
+  [
+   "DF40ABF",
+   "DG1YDX, (e)"
+  ],
+  [
+   "DF60WAT",
+   "DL4WAT (B)"
+  ],
+  [
+   "DF8V",
+   "DF8VO, (L)"
+  ],
+  [
+   "DG125WH",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DH2026EM",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DK0AJ",
+   "DH1FBP, (L)"
+  ],
+  [
+   "DK0DFF",
+   "DL7AFS"
+  ],
+  [
+   "DK0HL",
+   "DF8FL (d) (L)"
+  ],
+  [
+   "DK0HL",
+   "DF8FL (d), (L)"
+  ],
+  [
+   "DK0MM",
+   "DF5FW (B)"
+  ],
+  [
+   "DK0OG",
+   "DL8MDD, (L)"
+  ],
+  [
+   "DK0SL/P",
+   "DG1LS"
+  ],
+  [
+   "DK100LH",
+   "DK5ON (A) (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DK50K32MR",
+   "DK0MR"
+  ],
+  [
+   "DK5T/LH",
+   "DK5ON (d) (B) (L) (O) DCL"
+  ],
+  [
+   "DK80NDS",
+   "DK1VK and (e)"
+  ],
+  [
+   "DL/NT6B",
+   "NT6B"
+  ],
+  [
+   "DL/OE1YLS/P",
+   "OE1YLS"
+  ],
+  [
+   "DL0AG",
+   "DK8QY (B)"
+  ],
+  [
+   "DL0LOL",
+   "DB4SCW (B) (L)"
+  ],
+  [
+   "DL0PAF",
+   "DL4RDM (B)"
+  ],
+  [
+   "DL0PMV",
+   "DL9GMN, (L)"
+  ],
+  [
+   "DL0ROI",
+   "DC1RSS, (e)"
+  ],
+  [
+   "DL0RRC",
+   "DL6ZFG"
+  ],
+  [
+   "DL0SOP",
+   "DL4SVA (O) (L),"
+  ],
+  [
+   "DL0SX",
+   "DL5LBQ"
+  ],
+  [
+   "DL0SY/P",
+   "DK8OL"
+  ],
+  [
+   "DL0UE",
+   "DL6ON (O) (e), no RX QSL"
+  ],
+  [
+   "DL0VBK",
+   "DL1RI (B) (e)"
+  ],
+  [
+   "DL0WRTC",
+   "DK5ON und (L) DCL"
+  ],
+  [
+   "DL0YLY",
+   "DM7PCH (B)"
+  ],
+  [
+   "DL100DM",
+   "DL8FA"
+  ],
+  [
+   "DL100LH",
+   "DK5ON (d) (B) (L) DCL"
+  ],
+  [
+   "DL200KIT",
+   "DF0UK"
+  ],
+  [
+   "DL2026C",
+   "DK5ON, (d) (B) (L) DCL"
+  ],
+  [
+   "DL2026W",
+   "DK5ON, (d) (B) (L) DCL"
+  ],
+  [
+   "DL25BELT",
+   "DJ3XM, (e)"
+  ],
+  [
+   "DL25WIKI",
+   "DK5ON (d) (B) (L) (O)"
+  ],
+  [
+   "DL26WRTC",
+   "DK5ON (A) (d) (B) (L) (O)"
+  ],
+  [
+   "DL2L",
+   "DL4RCE, (L)"
+  ],
+  [
+   "DL35MDXC",
+   "RQ7L"
+  ],
+  [
+   "DL40EUDX",
+   "PA1AW"
+  ],
+  [
+   "DL40RIG",
+   "DM6BU"
+  ],
+  [
+   "DL60AZBL",
+   "DL5SFC, (L)"
+  ],
+  [
+   "DL70ESSEN",
+   "DK1DM (no QSL)"
+  ],
+  [
+   "DL70IPASD",
+   "DC2WF"
+  ],
+  [
+   "DL75WAU",
+   "DL7TNY"
+  ],
+  [
+   "DL80BOCH",
+   "DB6NL"
+  ],
+  [
+   "DL80NRW",
+   "DG7YEO, (e)"
+  ],
+  [
+   "DM0CRACY",
+   "DK5ON (A) (d) (B) (L)"
+  ],
+  [
+   "DM3A",
+   "DL1RNT (B)"
+  ],
+  [
+   "DM4RLENE",
+   "DK5ON, (L), (d)"
+  ],
+  [
+   "DM50GFS",
+   "DK5ON, (B) (L)"
+  ],
+  [
+   "DM7X",
+   "DL1PAN (d) (e)"
+  ],
+  [
+   "DM800KM",
+   "DL8DSL (B)"
+  ],
+  [
+   "DN2LSG",
+   "DL2DN"
+  ],
+  [
+   "DP1POL",
+   "DL1ZBO (L)"
+  ],
+  [
+   "DP4E",
+   "DK9KW"
+  ],
+  [
+   "DP5G",
+   "DM1CG"
+  ],
+  [
+   "DP6A",
+   "DL8OH, (L)"
+  ],
+  [
+   "DP6SEVEN",
+   "DB4SCW, (L) (e)"
+  ],
+  [
+   "DP75BAC",
+   "DL3BH"
+  ],
+  [
+   "DP7D",
+   "DF1QR (B) (d) (L) (e)"
+  ],
+  [
+   "DQ0STRATEX",
+   "DK4REX"
+  ],
+  [
+   "DQ20JUF",
+   "DM2TO, (O) (L)"
+  ],
+  [
+   "DQ2A",
+   "DL6RY"
+  ],
+  [
+   "DQ30GDXF",
+   "DK6SP (O) (B) (d)"
+  ],
+  [
+   "DQ40CNP",
+   "DL1EAL"
+  ],
+  [
+   "DQ80BYV",
+   "DF2NU"
+  ],
+  [
+   "DQ80BYV",
+   "DF2NU"
+  ],
+  [
+   "DR170TESLA",
+   "DK8ZZ (O)"
+  ],
+  [
+   "DR800WE",
+   "DF2SD (O) (L)"
+  ],
+  [
+   "DU0A",
+   "KU9C, (L)"
+  ],
+  [
+   "E7AA",
+   "9A2AA"
+  ],
+  [
+   "E7POTA",
+   "E75HZ (e)"
+  ],
+  [
+   "E7Y",
+   "E76Y (L)"
+  ],
+  [
+   "EA3/DK5AN",
+   "DK5AN"
+  ],
+  [
+   "EA6/DF9BN",
+   "DF9BN"
+  ],
+  [
+   "EA6/SP9PND",
+   "SP9PND, (L)"
+  ],
+  [
+   "EA6EUDXF",
+   "PA1AW"
+  ],
+  [
+   "EA8/DL1DVE/p",
+   "DL1DVE"
+  ],
+  [
+   "EA9KB",
+   "EA7FTR"
+  ],
+  [
+   "ED8M",
+   "EA7FTR (L)"
+  ],
+  [
+   "EG10KAU",
+   "EA7KAU"
+  ],
+  [
+   "EG1PCJ",
+   "EA1OK (d)"
+  ],
+  [
+   "EG1SANTA",
+   "EC1R"
+  ],
+  [
+   "EG2JAM",
+   "EB2FRM"
+  ],
+  [
+   "EG4DMD",
+   "EA4URA"
+  ],
+  [
+   "EH2EUS",
+   "EA2TP (O), (L)"
+  ],
+  [
+   "EH2EUS",
+   "EA2TP (O), (L)"
+  ],
+  [
+   "EI0IRTS",
+   "EI6AL"
+  ],
+  [
+   "EK/DL2JRM",
+   "DL2JRM"
+  ],
+  [
+   "FK8HA",
+   "N2OO (B) (d) (L)"
+  ],
+  [
+   "FS/DL1MGB",
+   "DL1MGB"
+  ],
+  [
+   "FW1P",
+   "SP9FIH, (L)"
+  ],
+  [
+   "FW3GT",
+   "M0OXO (O)"
+  ],
+  [
+   "G2W",
+   "G4DBW (L) (e)"
+  ],
+  [
+   "G8X",
+   "G4FJK (d) (L)"
+  ],
+  [
+   "GB1PRT",
+   "M1AQR, (e)"
+  ],
+  [
+   "GX7RAF/p",
+   "G0KUC (e)"
+  ],
+  [
+   "GX7WAB",
+   "GI0AZA"
+  ],
+  [
+   "H49A",
+   "DK8ZZ"
+  ],
+  [
+   "HB0/DL1GLO",
+   "DL1GLO, (L)"
+  ],
+  [
+   "HB0/S57WX",
+   "S57WX, (e)"
+  ],
+  [
+   "HB0DX",
+   "HB0SM (L)"
+  ],
+  [
+   "HB10GBT",
+   "HB9OCR"
+  ],
+  [
+   "HB9CR",
+   "HB9NBG"
+  ],
+  [
+   "HB9SPACE",
+   "HB9ACA"
+  ],
+  [
+   "HC1MD/2",
+   "NE8Z (d), (O), (L)"
+  ],
+  [
+   "HC1MD/2",
+   "NE8Z (d), (O), (L)"
+  ],
+  [
+   "HC5AI",
+   "M0OXO (O), (L)"
+  ],
+  [
+   "HC5ARC",
+   "HC5VF"
+  ],
+  [
+   "HD4W",
+   "PY8WW (O)"
+  ],
+  [
+   "HF0PAS",
+   "SQ4O, (L)"
+  ],
+  [
+   "HF160ID",
+   "SP4LVK"
+  ],
+  [
+   "HF37KJP",
+   "SQ2WKJ (d)"
+  ],
+  [
+   "HH2K",
+   "N3BNA (LoTW only)"
+  ],
+  [
+   "HK0/PY8WW",
+   "PY8WW"
+  ],
+  [
+   "HP/WE9G",
+   "WE9G (O) (L)"
+  ],
+  [
+   "HP3AK",
+   "K4PWS, (L)"
+  ],
+  [
+   "I8/DG5BQ",
+   "DG5BQ"
+  ],
+  [
+   "IA5/IK5AEQ",
+   "IK5AEQ (L)"
+  ],
+  [
+   "IE9/DJ4EL",
+   "DJ4EL, (L)"
+  ],
+  [
+   "IH9/K7GK",
+   "K7GK (d) and (L)"
+  ],
+  [
+   "II1FAIR",
+   "IQ1DX (L) (e) only"
+  ],
+  [
+   "II2XMAS",
+   "IW2ILQ (d), (L)"
+  ],
+  [
+   "II6BP",
+   "IK6VXO"
+  ],
+  [
+   "II6JOTA",
+   "IQ6SE"
+  ],
+  [
+   "II9BP",
+   "IT9LIZ"
+  ],
+  [
+   "IO4JOTA",
+   "IQ4AX"
+  ],
+  [
+   "IS0/ON9DJ/p",
+   "ON9DJ, (L) (e)"
+  ],
+  [
+   "IT9/HB9SSB",
+   "HB9SSB"
+  ],
+  [
+   "IT9/OK2PXJ",
+   "OK2PXJ, (e)"
+  ],
+  [
+   "J38PVM",
+   "G4PVM (L), (e)"
+  ],
+  [
+   "J48S",
+   "ON5CT (L) (e)"
+  ],
+  [
+   "J73ESL",
+   "EA5GL (L)"
+  ],
+  [
+   "J79JF",
+   "JN1NDY (d)"
+  ],
+  [
+   "JW9DL",
+   "LA9DL (L)"
+  ],
+  [
+   "K0C",
+   "WB0SFT (d) (L)"
+  ],
+  [
+   "K3S",
+   "K3LU (d)"
+  ],
+  [
+   "K4A",
+   "KP4ARA"
+  ],
+  [
+   "K4C",
+   "WB3ISP (d) (L)"
+  ],
+  [
+   "K6C",
+   "N6SAC (e)"
+  ],
+  [
+   "K7A",
+   "AE0S (d)"
+  ],
+  [
+   "KC4/KL5SE",
+   "KL5SE (d)"
+  ],
+  [
+   "KF0QGT/6Y",
+   "KF0QGT (d), (L)"
+  ],
+  [
+   "KH0W",
+   "KC0W (d)"
+  ],
+  [
+   "KH8A",
+   "DL4SVA (O) (L)"
+  ],
+  [
+   "KL5DX",
+   "N5XZ, (L)"
+  ],
+  [
+   "LA/DK8NE",
+   "DK8NE (O) (L)"
+  ],
+  [
+   "LT3E",
+   "LU8DPM (d)"
+  ],
+  [
+   "LX9POL",
+   "LX1NX (d)"
+  ],
+  [
+   "LX9S",
+   "HB9AOF, (L)"
+  ],
+  [
+   "LY26XMAS",
+   "LY2QT"
+  ],
+  [
+   "LY7R",
+   "LY2BKT (L)"
+  ],
+  [
+   "LY90KRS",
+   "LY2ON (B)"
+  ],
+  [
+   "LZ/KY6AA",
+   "KY6AA (L), (e)"
+  ],
+  [
+   "LZ80RKVT",
+   "LZ1KDP"
+  ],
+  [
+   "LZ911TD",
+   "LZ1KCP"
+  ],
+  [
+   "LZ936BA",
+   "LZ1KCP"
+  ],
+  [
+   "M/K4NAS",
+   "K4NAS (d)"
+  ],
+  [
+   "MX0SQC",
+   "M0URX (O) (e)"
+  ],
+  [
+   "N7NU/VP9",
+   "N7NU (O) (L)"
+  ],
+  [
+   "NP3XF",
+   "EA5GL (d) (L)"
+  ],
+  [
+   "OD5ZZ",
+   "N4GNR (d) (L)"
+  ],
+  [
+   "OH9SCL",
+   "OH9AB (d), (L), (e)"
+  ],
+  [
+   "OI6S",
+   "OH6FQI"
+  ],
+  [
+   "OK8CX/p",
+   "DL7CX, (L)"
+  ],
+  [
+   "OK8DCC",
+   "DL3DCC (L)"
+  ],
+  [
+   "OK8EAO",
+   "DL1CW (L)"
+  ],
+  [
+   "OK8KMR",
+   "OE7XCI"
+  ],
+  [
+   "ON4JOTA",
+   "ON4GDV"
+  ],
+  [
+   "OP7B",
+   "ON7BJ, (L)"
+  ],
+  [
+   "OT4A",
+   "ON4AEK (L) (e) only"
+  ],
+  [
+   "OT5IDPD",
+   "ON6WL (L)"
+  ],
+  [
+   "PC40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "PD5URK",
+   "PD1GS (L)"
+  ],
+  [
+   "PE40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "PE50SCOUT",
+   "PE5ENJ"
+  ],
+  [
+   "PF40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "PH40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "PI40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "PJ4/N2RC",
+   "N2RC (d), (L)"
+  ],
+  [
+   "PJ6/DL8DYL",
+   "DL8DYL"
+  ],
+  [
+   "PJ6/DL9DRA",
+   "DL9DRA"
+  ],
+  [
+   "PJ7EE",
+   "KC9EE (O), (d), (L)"
+  ],
+  [
+   "R103ME",
+   "RQ7L"
+  ],
+  [
+   "R1996A",
+   "RK9LWA"
+  ],
+  [
+   "RI0SP",
+   "RN3RQ"
+  ],
+  [
+   "SF0A",
+   "SM0LPO (L)"
+  ],
+  [
+   "SN100LKK",
+   "SP5PMD"
+  ],
+  [
+   "SN31ROT",
+   "SP9PKM, (L)"
+  ],
+  [
+   "SN40KZE",
+   "SP1KZE"
+  ],
+  [
+   "SP1234KK",
+   "SP3PDO"
+  ],
+  [
+   "SX200H",
+   "SZ8ERS (L) (e)"
+  ],
+  [
+   "TA4/DF8AN/p",
+   "DF8AN and (L)"
+  ],
+  [
+   "TA4/DL9SCO",
+   "DL9SCO, (L)"
+  ],
+  [
+   "TF/DO2BT",
+   "DO2BT"
+  ],
+  [
+   "TF/PD9DX",
+   "M0URX (O)"
+  ],
+  [
+   "TI7W",
+   "M0URX (O), (L)"
+  ],
+  [
+   "TM17FFF",
+   "F4GFE"
+  ],
+  [
+   "TM26TLT",
+   "F8GGZ (d)"
+  ],
+  [
+   "TM4POTA",
+   "F4DVX (L), (e)"
+  ],
+  [
+   "TM5YOTA",
+   "F6KGL, (L)"
+  ],
+  [
+   "TM60KEX",
+   "F6KEX (e only)"
+  ],
+  [
+   "TM8R",
+   "F5BNJ and (L)"
+  ],
+  [
+   "TM960H",
+   "F5NWL and (e)"
+  ],
+  [
+   "TO9W",
+   "W9ILY (O), (L)"
+  ],
+  [
+   "UK/SP9DLM",
+   "SP9DLM (d) (L) (e)"
+  ],
+  [
+   "UN/NT2X",
+   "NT2X"
+  ],
+  [
+   "UN/SP9DLM",
+   "SP9DLM, (L) (e)"
+  ],
+  [
+   "UN0GY",
+   "M0OXO (O) (L)"
+  ],
+  [
+   "UN3J",
+   "RW6HS (d)"
+  ],
+  [
+   "UN8PT",
+   "EA7FTR (L)"
+  ],
+  [
+   "V26JJ",
+   "JJ2RCJ, (O) (d)"
+  ],
+  [
+   "V26K",
+   "AA3B (O), (L)"
+  ],
+  [
+   "V26RA",
+   "K3RA and (L)"
+  ],
+  [
+   "V44KAI",
+   "W2ARP (d), (L)"
+  ],
+  [
+   "V47FWX",
+   "M0URX (O) (L)"
+  ],
+  [
+   "V5/HB9SHD",
+   "HB9SHD"
+  ],
+  [
+   "V51MA/ZS6",
+   "V51MA"
+  ],
+  [
+   "V6AIU",
+   "JH3AIU (O), (L), (e)"
+  ],
+  [
+   "V73KW",
+   "KW7R (L)"
+  ],
+  [
+   "V85NPV",
+   "LZ3HI (O) (L) (B) (d) (e)"
+  ],
+  [
+   "VI40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "VI40EUDXF",
+   "PA1AW"
+  ],
+  [
+   "VJ6X",
+   "VK6CQ (d)"
+  ],
+  [
+   "VJ6X",
+   "VK6CQ (d)"
+  ],
+  [
+   "VK0DS",
+   "VK2JDS (d) (L)"
+  ],
+  [
+   "VP2MAW",
+   "DL8ALU (O) (L)"
+  ],
+  [
+   "VP2MCV",
+   "KG9N (L)"
+  ],
+  [
+   "VP8TAA",
+   "MW0KZN (d) (L)"
+  ],
+  [
+   "VP8TAA",
+   "MW0KZN (d), (L)"
+  ],
+  [
+   "VP8TAB",
+   "MM7DST (d)"
+  ],
+  [
+   "VP9/K0PJH",
+   "K0PJH, (L)"
+  ],
+  [
+   "VU2ABE",
+   "AB1F, (L) (e)"
+  ],
+  [
+   "VX9M",
+   "VE9CZ (L) (e)"
+  ],
+  [
+   "W0C",
+   "WB0FFE"
+  ],
+  [
+   "W6/UT5UF",
+   "UT5UF (L)"
+  ],
+  [
+   "W7/DL3MBY",
+   "DL3MBY"
+  ],
+  [
+   "W7I",
+   "W7DK (d)"
+  ],
+  [
+   "WA2DE/VP9",
+   "WA2DE (L)"
+  ],
+  [
+   "XJ1M",
+   "VO1CH (L)"
+  ],
+  [
+   "XT2AW",
+   "M0OXO (O) (L)"
+  ],
+  [
+   "XV9R",
+   "EA5GL, (L)"
+  ],
+  [
+   "XW4KV",
+   "F4BKV (O) (d) (L)"
+  ],
+  [
+   "XX9TXN",
+   "IV3SKB and (L)"
+  ],
+  [
+   "XX9W",
+   "M0OXO, (O)"
+  ],
+  [
+   "YJ1JXZ",
+   "JK1JXZ, (L)"
+  ],
+  [
+   "YL/OE6CUD/P",
+   "OE6CUD, (L) (e)"
+  ],
+  [
+   "YL1DOG",
+   "YL3JD (L), no RX QSL"
+  ],
+  [
+   "YN9H",
+   "EA5GL"
+  ],
+  [
+   "YN9H",
+   "EA5GL"
+  ],
+  [
+   "YO/DF8AN",
+   "DF8AN (L)"
+  ],
+  [
+   "YO90YR5",
+   "YO3KAA, (L)"
+  ],
+  [
+   "YR0XMAS",
+   "YO9RIJ (d)"
+  ],
+  [
+   "YR2X",
+   "YO2LEA"
+  ],
+  [
+   "YR8D",
+   "YO8KRR, (L)"
+  ],
+  [
+   "YR8XMAS",
+   "YO8BDW (e)"
+  ],
+  [
+   "YS/WE9G",
+   "WE9G (O)"
+  ],
+  [
+   "YT2IDX",
+   "VE3DXK/VE3UE"
+  ],
+  [
+   "YU/OK1MDX/p",
+   "OK1MDX, (L)"
+  ],
+  [
+   "YU65AEC",
+   "YU7XW (d)"
+  ],
+  [
+   "Z34K",
+   "Z32ZM, (L)"
+  ],
+  [
+   "Z81Q",
+   "HB9FND (O) (L)"
+  ],
+  [
+   "ZA/OG2T",
+   "OH5LLR (L)"
+  ],
+  [
+   "ZD7WP",
+   "G4BWP (O), (L)"
+  ],
+  [
+   "ZF1EJ",
+   "K6AM and (L)"
+  ],
+  [
+   "ZF2OO",
+   "WB2REM (O) (L)"
+  ],
+  [
+   "ZF2SS",
+   "KO7SS (L)"
+  ],
+  [
+   "ZF2VE",
+   "W1VE (L)"
+  ],
+  [
+   "ZZ5UNO",
+   "PY5YM (e)"
+  ]
+ ],
+ "thanks": "I1JQJ/IK1ADH & 425 DX News, DX World, DXNews.com, VA3RJ, KB8NW & OPDX-Bulletin, DF6EX (fuer WIN-QSL), DL1SBF, DL3FF, DL7MAE, F6AJA & Les Nouvelles DX, Islands On The Air, NG3K & ADXO, OE2IKN, OM3JW & IDXP, W3UR & The Daily DX ... u. a."
 }
