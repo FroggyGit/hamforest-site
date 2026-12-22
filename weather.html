@@ -33,7 +33,7 @@
     <div class="page-title"><div class="wrap"><h1>Weather station</h1><p>Live readings and the build behind them.</p></div></div>
     <section>
       <div class="wrap">
-        <h2>Current conditions</h2>
+        <h2>Current conditions outside</h2>
         <p class="muted" id="wx-status">Loading the latest readings…</p>
         <div class="stats">
           <div class="stat"><div class="label">Temperature</div><div class="value" id="wx-t">-- °C</div></div>
@@ -72,7 +72,7 @@
       <div class="wrap">
         <h2>About the station</h2>
         <div class="grid">
-          <article class="card"><h3>Hardware</h3><p>An ESP32-C3 Super Mini with a BME280 sensor for temperature, humidity and air pressure, on the home Wi-Fi. Pressure is shown at sea level.</p></article>
+          <article class="card"><h3>Hardware</h3><p>An ESP32-C3 Super Mini with a BME280 sensor outdoors for temperature, humidity and air pressure, on the home Wi-Fi. Pressure is converted to sea level (QNH).</p></article>
           <article class="card"><h3>Software</h3><p>A Raspberry Pi reads the station every 5 minutes and publishes the readings to GitHub, where this page picks them up.</p><a class="more" href="https://github.com/FroggyGit/hamforest-weather-data" target="_blank" rel="noopener">Data on GitHub →</a></article>
           <article class="card"><h3>Build log</h3><p>Progress notes and lessons learned along the way.</p></article>
         </div>
