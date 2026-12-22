@@ -72,7 +72,7 @@ th { background: #eef3ef; font-size: .9rem; }
 tr:last-child td { border-bottom: 0; }
 
 /* Weather tiles */
-.stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); }
 .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 .stat .label { font-size: .85rem; color: var(--muted); }
 .stat .value { font-size: 1.8rem; font-weight: 700; }
@@ -109,7 +109,7 @@ tr:last-child td { border-bottom: 0; }
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--card); }
 .seg button { border: 0; background: none; padding: 6px 14px; font: inherit; font-size: .9rem; color: var(--muted); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--brand); color: var(--cream); }
-.charts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 12px; }
+.charts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 12px; }
 .chart { position: relative; margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 14px 6px; }
 .chart figcaption { font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
 .chart figcaption b { color: var(--text); font-size: 1rem; }
@@ -209,3 +209,5 @@ b.call { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .dx-teaser li:first-child { border-top: 0; }
 .dx-teaser li b { color: var(--text); }
 .dx-teaser li b.call { color: var(--brand); }
+.stat .value { white-space: nowrap; }
+.stat .value .u { font-size: 1rem; font-weight: 600; }
