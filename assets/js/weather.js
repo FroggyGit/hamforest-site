@@ -31,6 +31,10 @@ async function loadStation() {
   if (wx.now) {
     $('wx-t').textContent = `${wx.now.t.toFixed(1)} °C`;
     $('wx-h').textContent = `${Math.round(wx.now.h)} %`;
+    if (wx.now.p != null) {
+      $('wx-p').innerHTML = `${wx.now.p.toFixed(1)} <span class="u">hPa</span>`;
+      $('wx-p2').textContent = pressureTrend(wx.now.p, wx.last_seen);
+    }
   }
   $('wx-status').textContent = !wx.last_seen
     ? 'Waiting for the first reading from the station.'
@@ -39,6 +43,15 @@ async function loadStation() {
       : `Updated ${fmtTime(wx.last_seen)} (German time). New readings every 5 minutes.`;
   drawCharts();
   drawBands(wx.bands);
+}
+
+// Pressure tendency over the last 3 hours, as weather observers report it
+function pressureTrend(p, ts) {
+  const past = (wx.history || []).filter((r) => r[3] != null && r[0] <= ts - 2.5 * 3600 && r[0] >= ts - 3.5 * 3600);
+  if (!past.length) return 'trend after 3 hours of readings';
+  const d = p - past[0][3];
+  const amt = `${Math.abs(d).toFixed(1)} hPa in 3 h`;
+  return d >= 1 ? `↑ rising, ${amt}` : d <= -1 ? `↓ falling, ${amt}` : `→ steady, ${d >= 0 ? '+' : '−'}${amt}`;
 }
 
 // ---- Charts: one per measure, each with its own axis ---------------------
@@ -50,11 +63,11 @@ const el = (name, attrs, parent) => {
   return n;
 };
 
-function niceTicks(min, max, count) {
+function niceTicks(min, max, count, whole) {
   const span = max - min || 1;
   const step0 = span / count;
   const mag = 10 ** Math.floor(Math.log10(step0));
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+  const step = (whole ? [1, 2, 5, 10] : [1, 2, 2.5, 5, 10]).map((m) => m * mag).find((s) => s >= step0 && (!whole || s >= 1));
   const lo = Math.floor(min / step) * step;
   const hi = Math.ceil(max / step) * step;
   const ticks = [];
@@ -81,15 +94,20 @@ function drawChart(fig, pts) {
     cap.innerHTML = `<b>${name}</b> · not enough readings yet`;
     return;
   }
+  pts = pts.filter((p) => p[key] != null);
+  if (pts.length < 2) {
+    cap.innerHTML = `<b>${name}</b> · not enough readings yet`;
+    return;
+  }
   const vals = pts.map((p) => p[key]);
   const lo = Math.min(...vals);
   const hi = Math.max(...vals);
-  const dec = key === 1 ? 1 : 0;
-  cap.innerHTML = `<b>${name}</b> · low ${lo.toFixed(dec)} ${unit}, high ${hi.toFixed(dec)} ${unit}`;
+  const dec = key === 2 ? 0 : 1;
+  cap.innerHTML = `<b>${name}</b> · ${lo.toFixed(dec)} to ${hi.toFixed(dec)} ${unit}`;
 
   const W = Math.max(280, fig.clientWidth - 28), H = 200, L = 40, R = 10, T = 10, B = 24;
-  const pad = key === 1 ? 1 : 5;
-  const ticks = niceTicks(lo - pad, hi + pad, 4);
+  const pad = { 1: 1, 2: 5, 3: 2 }[key];
+  const ticks = niceTicks(lo - pad, hi + pad, 4, key === 2);
   const y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const x0 = pts[0][0], x1 = pts[pts.length - 1][0];
   const X = (t) => L + ((t - x0) / (x1 - x0 || 1)) * (W - L - R);
@@ -102,7 +120,7 @@ function drawChart(fig, pts) {
   ticks.forEach((v) => {
     el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v) }, grid);
     const t = el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }, axis);
-    t.textContent = v.toFixed(key === 1 && ticks.some((x) => x % 1) ? 1 : 0);
+    t.textContent = v.toFixed(ticks.some((x) => x % 1) ? 1 : 0);
   });
   // time labels: every 6 h (24 h view) or every day (7 day view)
   const stepS = rangeDays === 1 ? 6 * 3600 : 86400;

@@ -33,11 +33,12 @@
     <div class="page-title"><div class="wrap"><h1>Weather station</h1><p>Live readings and the build behind them.</p></div></div>
     <section>
       <div class="wrap">
-        <h2>Current conditions</h2>
+        <h2>Current conditions outside</h2>
         <p class="muted" id="wx-status">Loading the latest readings…</p>
         <div class="stats">
           <div class="stat"><div class="label">Temperature</div><div class="value" id="wx-t">-- °C</div></div>
           <div class="stat"><div class="label">Humidity</div><div class="value" id="wx-h">-- %</div></div>
+          <div class="stat"><div class="label">Air pressure</div><div class="value" id="wx-p">-- <span class="u">hPa</span></div><div class="sub" id="wx-p2">&nbsp;</div></div>
           <div class="stat"><div class="label">Kp index</div><div class="value" id="sw-kp">--</div><div class="sub" id="sw-kp2">&nbsp;</div></div>
           <div class="stat"><div class="label">Solar flux (SFI)</div><div class="value" id="sw-sfi">--</div><div class="sub" id="sw-sfi2">&nbsp;</div></div>
         </div>
@@ -55,6 +56,7 @@
         <div class="charts">
           <figure class="chart" id="chart-t" data-key="1" data-unit="°C" data-name="Temperature" data-color="#c0582b"></figure>
           <figure class="chart" id="chart-h" data-key="2" data-unit="%" data-name="Humidity" data-color="#2f6f9f"></figure>
+          <figure class="chart" id="chart-p" data-key="3" data-unit="hPa" data-name="Air pressure" data-color="#6a4f8c"></figure>
         </div>
         <p class="muted small">One reading every 10 minutes. Hover or tap a chart to see exact values.</p>
       </div>
@@ -70,7 +72,7 @@
       <div class="wrap">
         <h2>About the station</h2>
         <div class="grid">
-          <article class="card"><h3>Hardware</h3><p>An ESP32-C3 Super Mini with a DHT11 temperature and humidity sensor, on the home Wi-Fi.</p></article>
+          <article class="card"><h3>Hardware</h3><p>An ESP32-C3 Super Mini with a BME280 sensor outdoors for temperature, humidity and air pressure, on the home Wi-Fi. Pressure is converted to sea level (QNH).</p></article>
           <article class="card"><h3>Software</h3><p>A Raspberry Pi reads the station every 5 minutes and publishes the readings to GitHub, where this page picks them up.</p><a class="more" href="https://github.com/FroggyGit/hamforest-weather-data" target="_blank" rel="noopener">Data on GitHub →</a></article>
           <article class="card"><h3>Build log</h3><p>Progress notes and lessons learned along the way.</p></article>
         </div>
