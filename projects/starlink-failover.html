@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatic Starlink backup for a FRITZ!Box, with a failover dashboard · HamForest</title>
+  <meta name="description" content="Build guide: a Starlink Mini as automatic backup line for a FRITZ!Box on fibre, plus a home-made dashboard that shows every failover. Cabling, settings, the test and every problem I hit.">
+  <link rel="canonical" href="https://hamforest.com/projects/starlink-failover.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HamForest">
+  <meta property="og:title" content="Automatic Starlink backup for a FRITZ!Box · HamForest">
+  <meta property="og:description" content="Fibre down? The house switches to Starlink by itself, and a small dashboard shows it. The full build and lessons learned.">
+  <meta property="og:url" content="https://hamforest.com/projects/starlink-failover.html">
+  <meta property="og:image" content="https://hamforest.com/assets/img/projects/starlink-failover/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Dashboard banner: Failover ACTIVE, running on Starlink">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3b2f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script data-goatcounter="https://hamforest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/index.html"><img src="/assets/img/logo-mark.svg" alt=""><span>Ham<b>Forest</b></span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav"><a href="/index.html">Home</a><a href="/weather.html">Weather station</a><a href="/logbook.html">Logbook</a><a href="/dxnews.html">DX news</a><a href="/projects.html" aria-current="page">DIY projects</a><a href="/videos.html">Videos</a><a href="/downloads.html">Downloads</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><div class="wrap"><p class="crumb"><a href="/projects.html">DIY projects</a></p><h1>Automatic Starlink backup for my fibre line</h1><p>When the fibre drops, the house moves to Starlink by itself, and a home-made dashboard shows it.</p></div></div>
+    <article class="post"><div class="wrap">
+<p class="post-meta"><span class="tag">Starlink</span><span class="tag">FRITZ!Box</span><span class="tag">Home network</span> DO1OAH · December 2026</p>
+<figure class="photo wide"><img src="/assets/img/projects/starlink-failover/dashboard-failover-active.png" width="1760" height="750" alt="Dashboard banner reading Failover ACTIVE: running on Starlink, above a bar where the line changes from blue for fibre to orange for Starlink"><figcaption>The fibre is unplugged and the house is running on Starlink. All dashboard pictures here show the real software filled with demo addresses and device names.</figcaption></figure>
+<nav class="toc"><b>On this page</b><ol><li><a href="#goal">The goal</a></li><li><a href="#parts">Parts list</a></li><li><a href="#wiring">How it's wired</a></li><li><a href="#failover">Build the failover</a></li><li><a href="#test">Pull the plug: the test</a></li><li><a href="#dashboard">Build the dashboard</a></li><li><a href="#problems">Problems and fixes</a></li><li><a href="#learned">What I learned</a></li><li><a href="#links">Credits and links</a></li></ol></nav>
+
+<h2 id="goal">The goal</h2>
+<p>My fibre line goes down quite a lot. I wanted the house to switch to a second internet line by itself, and back again when the fibre recovers, without anyone touching a cable.</p>
+<p>My first thought was a Raspberry Pi or an Arduino to manage the switching. It turned out I didn't need one. The FRITZ!Box I already had can do it: recent FRITZ!OS versions have a feature called Failover Protection (<i>Ausfallschutz</i> in German). Give it a second internet source on a LAN port and it does the rest. I used a Starlink Mini as that source.</p>
+<p>Then I wanted to see it happen, so part two of this project is a small dashboard that shows which line is carrying the internet, keeps a history of every failover, and collects the logs of the router, the switch and the Wi-Fi on one page.</p>
+<p><b>The result:</b> when I pulled the fibre cable, Starlink took over after about three minutes, carried the house for 38 minutes, and handed back to the fibre on its own.</p>
+<p>The two parts stand alone. If you only want the backup line, stop after the test.</p>
+
+<h2 id="parts">Parts list</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Part</th><th>What I used</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Router</td><td>FRITZ!Box 7590 AX, FRITZ!OS 8.25</td><td>Failover Protection arrived with FRITZ!OS 8.20. Check that your model has the tab before you buy anything</td></tr>
+<tr><td>Backup line</td><td>Starlink Mini X kit</td><td>The original Mini dish with a built-in router, plus a separate Router Mini that I left out</td></tr>
+<tr><td>Starlink plan</td><td>Residential 100</td><td>€35 a month in Germany with no minimum term when I checked in December 2026. Prices and offers change often</td></tr>
+<tr><td>Cable, attic to basement</td><td>Cat7 duplex installation cable, S/FTP, AWG23</td><td>Two runs in one jacket, so there is a spare. Indoor use only</td></tr>
+<tr><td>Termination</td><td>Cat6a punch-down (LSA) patch panel</td><td>Cat7 cable on a Cat6a panel is fine. The link then counts as Cat6a, far more than Starlink needs</td></tr>
+<tr><td>Patch cables</td><td>Shielded Cat6a or better</td><td>Use an outdoor-rated, UV-resistant one for any part outside. The Mini is only fully weatherproof with the Starlink Plug from the kit or Starlink's own cable, not with a bare RJ45 plug</td></tr>
+</tbody></table></div>
+<h3>Only for the dashboard</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Part</th><th>What I used</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Always-on computer</td><td>Synology NAS on DSM 7.1</td><td>Mine is too old for Docker, so the dashboard needs only Python 3.8 or newer. A Raspberry Pi should do as well, but I haven't tried it</td></tr>
+<tr><td>Switch</td><td>Aruba 2930F</td><td>Read over SNMP, plus its logs</td></tr>
+<tr><td>Wi-Fi</td><td>Ruckus Unleashed</td><td>Sends its logs to the dashboard</td></tr>
+</tbody></table></div>
+
+<h2 id="wiring">How it's wired</h2>
+<figure class="photo wide"><img src="/assets/img/projects/starlink-failover/diagram.svg" width="820" height="400" alt="Wiring overview: the Starlink Mini runs over Cat7 and a patch panel to LAN 2 of the FRITZ!Box, the fibre box goes to its WAN port, and LAN 1 feeds the switch, the Wi-Fi and the NAS"><figcaption>The FRITZ!Box sits in the middle and picks the line. Everything behind it stays as it was.</figcaption></figure>
+<p>Two things make this simple:</p>
+<ul>
+<li><b>The backup goes straight into the FRITZ!Box.</b> The FRITZ!Box wants a direct connection, not one through a switch. A patch panel doesn't count as a switch, it's only cable.</li>
+<li><b>Nothing changes behind the FRITZ!Box.</b> The switch, the access points and every device keep their addresses. They don't know which line they are on.</li>
+</ul>
+<p class="notice"><b>Working on the roof.</b> A dish on a roof or a mast has to be earthed like any other outdoor antenna. In Germany that is DIN EN 60728-11 (VDE 0855-1): at least 16 mm² copper from the mast to the main earthing bar, kept away from the data cable. If the house has an external lightning protection system, the mast has to be planned into it. Let a qualified electrician make and check that connection.</p>
+
+<h2 id="failover">Build the failover</h2>
+<ol class="steps">
+<li><b>Check your FRITZ!Box first.</b> Open <code>http://fritz.box</code> and go to <b>Internet &gt; Account Information</b>. If there is a <b>Failover Protection</b> tab, you're set. If not, look for an update under <b>System &gt; Update</b>.</li>
+<li><b>Set up Starlink on its own.</b> Give the dish a clear view of the sky, power it, join its Wi-Fi with your phone and activate it in the Starlink app. The app asks which kit you have. For the Mini X, choose <b>Mini</b>, not Mini 2.</li>
+<li><b>Run the cable.</b> I went for a new cable from the attic to the patch panel in the basement. Don't bend it tighter than about 6 cm, seal the holes through floors again, and label both ends. Keep the foil on each pair until just before the contacts and clamp the outer shield in the panel.</li>
+<li><b>Test the cable with a laptop.</b> Before the FRITZ!Box gets involved, plug a laptop into the basement end and turn its Wi-Fi off. Mine got a <code>192.168.1.x</code> address from the dish and a speed test showed 104 Mbit/s down, 3.9 Mbit/s up and a 43 ms ping. Now you know the dish and the cable are good.</li>
+<li><b>Check the address ranges.</b> The dish and the FRITZ!Box must use different ones. The dish hands out <code>192.168.1.x</code> and a FRITZ!Box normally uses <code>192.168.178.x</code>, so you only need to act if you changed yours to <code>192.168.1.x</code>.</li>
+<li><b>Turn on Failover Protection.</b> In <b>Internet &gt; Account Information &gt; Failover Protection</b>, tick <b>Enable failover protection</b> and set:
+<div class="table-scroll"><table><thead><tr><th>Setting</th><th>My value</th><th>Why</th></tr></thead><tbody>
+<tr><td>Failover device connected to</td><td>LAN 2</td><td>Any free LAN port except the last one, which the FRITZ!Box reserves for guest access</td></tr>
+<tr><td>Enable failover connection</td><td>after 3 minutes</td><td>Short hiccups don't trigger a switch</td></tr>
+<tr><td>Back to regular internet connection</td><td>after 30 minutes</td><td>The fibre has to prove it's stable, so the house doesn't bounce between the two lines</td></tr>
+</tbody></table></div>
+Click <b>Apply</b>. The FRITZ!Box may drop the internet for about 20 seconds. It gives no confirmation; the greyed-out button means it's saved.
+<figure class="photo wide" style="margin-top:14px"><img src="/assets/img/projects/starlink-failover/fritzbox-failover-protection.png" width="1292" height="874" loading="lazy" alt="FRITZ!Box Failover Protection tab with LAN 2 selected, failover after 3 minutes and return after 30 minutes"><figcaption>These are all the settings it takes.</figcaption></figure></li>
+<li><b>Plug the Starlink cable into LAN 2.</b> Check that the port's light comes on, then use the network normally for ten minutes. The dish doesn't appear in the FRITZ!Box device list. That seems to be normal, because the port is now a second internet line and not part of the home network.</li>
+</ol>
+<h3>Bypass mode or not?</h3>
+<p>The Starlink app has a bypass mode that turns off the dish's own router. It saves one layer of address translation, but it also turns off the dish's Wi-Fi, and only a factory reset brings that back. I left the dish in normal mode and failover works fine.</p>
+
+<h2 id="test">Pull the plug: the test</h2>
+<p>A backup you haven't tested is a guess. Pick a moment when nobody is on a call.</p>
+<ol class="steps">
+<li>Pull the network cable between the fibre box and the FRITZ!Box, at the FRITZ!Box end. Leave the thin glass fibre itself alone.</li>
+<li>Wait about four minutes. You will be offline for most of that.</li>
+<li>Open a few websites and run a speed test. The provider should now be <b>SpaceX Starlink</b>.</li>
+<li>Plug the cable back in and leave it. After about 30 minutes the FRITZ!Box goes back to the fibre by itself.</li>
+</ol>
+<p>This is what the dashboard recorded during my test:</p>
+<div class="table-scroll"><table><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody>
+<tr><td>15:27:33</td><td>Dashboard reports no internet. It waits for two failed checks, so the cable came out a little earlier</td></tr>
+<tr><td>15:29:56</td><td>Starlink has taken over</td></tr>
+<tr><td>16:08:13</td><td>Back on fibre, after 38 minutes on Starlink</td></tr></tbody></table></div>
+<h3>What to expect while you're on Starlink</h3>
+<ul>
+<li>Browsing, streaming and video calls work. Upload is the weak spot.</li>
+<li>Port forwarding and other connections from outside stop working, because Starlink shares its public IPv4 addresses between customers. A VPN that connects outwards, such as Tailscale, doesn't have that problem.</li>
+<li>A landline number from your fibre provider may not work until the fibre is back. Try it during your test.</li>
+<li>This covers a dead line, not a power cut. The dish, the router and the switch all need mains power.</li>
+</ul>
+
+<h2 id="dashboard">Build the dashboard</h2>
+<figure class="photo wide"><img src="/assets/img/projects/starlink-failover/dashboard-normal.png" width="1760" height="1391" loading="lazy" alt="Dashboard with a green banner saying Failover not active, device status, a 24-hour bar with one orange Starlink period and one red outage, the failover history table and the response time chart"><figcaption>A normal day after an eventful one. Orange is the failover test. Red is an outage that failover couldn't fix; more on that <a href="#p-port">below</a>.</figcaption></figure>
+<p>The dashboard only reads. It never changes a setting on any device. It answers three questions: which line am I on, when did it last switch, and what was each device saying at that moment?</p>
+<h3>How it knows which line is in use</h3>
+<p>It doesn't ask the router. Every 30 seconds it asks a Google DNS server which public address the question came from, then looks up which network owns that address. Starlink is network number <code>AS14593</code>. If that's the owner, failover is active. A new address alone would prove nothing, because the fibre address can change too.</p>
+<h3>Install it</h3>
+<p class="download-note">The dashboard, with an example configuration and a readme: <a class="btn small" href="/downloads/files/network-dashboard.zip" download>Download network-dashboard.zip</a></p>
+<p>It's written for a FRITZ!Box, a Ruckus Unleashed network and an Aruba switch running ArubaOS-Switch. Without the last two, the failover banner, the history and the response times still work, but their panels stay empty. The addresses below are examples. <code>192.168.10.20</code> stands for the computer that runs the dashboard. Give it a fixed address.</p>
+<ol class="steps">
+<li><b>Make a read user on the FRITZ!Box.</b> Under <b>Home Network &gt; Network &gt; Network Settings</b>, allow access for apps and the transmission of status information over UPnP. Then under <b>System &gt; FRITZ!Box Users</b>, add a user called <code>dashboard</code> with a new password and only the <b>FRITZ!Box Settings</b> permission. Don't allow it access from the internet.</li>
+<li><b>Point the switch at the dashboard.</b> On the switch's command line, with a word of your own that is hard to guess:
+<pre>configure
+logging 192.168.10.20
+snmp-server community "YOUR-WORD" operator restricted
+write memory</pre>
+<code>operator restricted</code> means read-only. The word travels unencrypted, so don't reuse a real password. If <code>show snmp-server</code> also lists a community called <code>public</code> and nothing uses it, remove it.</li>
+<li><b>Point Unleashed at the dashboard.</b> Go to <b>Admin &amp; Services &gt; System &gt; System Info &gt; Log Settings</b>. Tick <b>Remote Syslog</b>, enter <code>192.168.10.20</code>, choose <b>All Syslog</b>, tick <b>Inherit remote syslog server for APs</b>, set the priority to <b>Info</b> and click <b>Apply</b>.</li>
+<li><b>Fill in <code>config.env</code>.</b> Unzip the download and change these lines to match your network:
+<pre>FRITZ_HOST=192.168.178.1
+FRITZ_USER=dashboard
+FRITZ_PASSWORD='the password from step 1'
+SWITCH_HOST=192.168.10.2
+SWITCH_IPS=192.168.10.2
+SNMP_COMMUNITY=YOUR-WORD
+UNLEASHED_HOST=192.168.10.1
+PORT_LABELS=1=Main AP,2=Office AP,9=FRITZ!Box</pre>
+Keep the quotes straight. TextEdit on a Mac likes to turn them into curly ones.</li>
+<li><b>Copy it to the NAS.</b> In DSM, create a shared folder called <code>network-dashboard</code> that only your own account can open, because <code>config.env</code> holds a password. Leave encryption off, or the folder may stay locked after a reboot. Upload the files so that it looks like this:
+<pre>network-dashboard
+├── start.sh
+├── stop.sh
+├── config.env
+├── README.md
+├── app
+│   ├── monitor.py
+│   └── index.html
+└── data</pre></li>
+<li><b>Start it.</b> Go to <b>Control Panel &gt; Task Scheduler &gt; Create &gt; Triggered Task &gt; User-defined script</b>. Set the user to <b>root</b> and the event to <b>Boot-up</b>, and enter this script:
+<pre>sh /volume1/network-dashboard/start.sh</pre>
+Select the task and click <b>Run</b>. It needs root to receive logs on port 514 and to send pings. From now on it starts with the NAS.</li>
+<li><b>Open the page</b> at <code>http://192.168.10.20:8088</code>. If it doesn't load, the reason is in <code>data/monitor.log</code>. If the NAS firewall is on, allow TCP 8088 and UDP 514 from the home network.</li>
+<li><b>Check the logs.</b> Turn Wi-Fi off and on again on your phone, then unplug and replug a cable that doesn't matter. Within a minute, both should show up under <b>All logs</b>.</li>
+</ol>
+<p class="notice"><b>Keep it at home.</b> The page has no login and it lists every device on your network. Never open port 8088 to the internet. To look at it from outside, use a VPN.</p>
+<h3>A tour of the rest</h3>
+<figure class="photo wide"><img src="/assets/img/projects/starlink-failover/dashboard-switch-ports.png" loading="lazy" width="1760" height="1047" alt="Table of 16 switch ports with link state, traffic and error counts, next to a list of four connected access points"><figcaption>Switch ports and access points. The error counter on port 9 turned out to be the most useful number on the page.</figcaption></figure>
+<figure class="photo wide"><img src="/assets/img/projects/starlink-failover/dashboard-devices.png" loading="lazy" width="1760" height="1014" alt="Table of connected devices with name, IP address, MAC address, network and online status"><figcaption>Connected devices. Names come from what each device tells the network. You can set your own in a small text file called <code>names.txt</code>.</figcaption></figure>
+<figure class="photo wide"><img src="/assets/img/projects/starlink-failover/dashboard-logs.png" loading="lazy" width="1760" height="1206" alt="Combined log list of the internet line, the FRITZ!Box, Unleashed and the switch, sorted by time"><figcaption>All logs in one list. Read from the bottom up, it tells the story of the test and the night after it.</figcaption></figure>
+
+<h2 id="problems">Problems I hit and how I solved them</h2>
+<h3>1. The network dropped out when I first plugged in Starlink</h3>
+<p><b>Symptom:</b> the network seemed to come and go as soon as the dish was connected. <b>Cause:</b> probably not the dish. The office access point's cable had come loose, most likely while I was working in the network cabinet, and my laptop seems to have been hopping between access points. <b>Fix:</b> click the cable back in. I nearly changed the Starlink settings over a loose plug.</p>
+<h3>2. No VLAN on the access point's ports</h3>
+<p><b>Symptom:</b> I wanted to plug Starlink into a spare port on the Ruckus H510 in my office and carry it to the basement on its own VLAN. <b>Cause:</b> my Unleashed version doesn't let you configure those ports, neither in the web page nor on the command line (<code>The model could not be configured in unleashed</code>). <b>Fix:</b> a dedicated cable. It's more work once, but it's simpler, and it doesn't depend on an access point staying up.</p>
+<h3>3. Dashboard page doesn't open</h3>
+<p><b>Symptom:</b> <code>can't open file 'app/monitor.py'</code> in the log, over and over. <b>Cause:</b> the <code>app</code> folder got lost while copying the files to the NAS. <b>Fix:</b> create it and upload the two files. The start script tries again every ten seconds.</p>
+<h3>4. "Address already in use" on port 514</h3>
+<p><b>Symptom:</b> no logs from the switch or the Wi-Fi. <b>Cause:</b> Synology's Log Center was already receiving logs on that port. <b>Fix:</b> disable its rule under <b>Log Center &gt; Log Receiving</b>.</p>
+<h3>5. Thousands of useless log lines</h3>
+<p><b>Symptom:</b> several lines a second from the access points, all internal chatter. <b>Fix:</b> the dashboard now filters those out and limits any other line that keeps repeating.</p>
+<h3 id="p-port">6. 44 minutes offline, and no failover</h3>
+<p><b>Symptom:</b> the night after my successful test, the house was offline from 03:51 to 04:34 and Starlink didn't step in. <b>Cause:</b> the fibre was fine. The link between the FRITZ!Box and the switch (port 9) kept dropping, 61 times since the afternoon before. Both internet lines reach the house through that one cable, so failover couldn't help. <b>Fix:</b> suspect the patch cable first, then the ports at either end. Mine has been quiet since that night, and I'm watching the counter.</p>
+<p>Without the logs side by side I would have blamed the fibre, or Starlink.</p>
+
+<h2 id="learned">What I learned</h2>
+<ul class="lessons">
+<li><b>Look at what you already own.</b> The hard part of this project was a tick box in a router I'd had all along.</li>
+<li><b>Test each piece alone.</b> A laptop on the end of the Starlink cable takes two minutes and rules out half the possible faults.</li>
+<li><b>Pull the plug yourself.</b> Do it once after the build and again now and then. The dashboard shows which line you're on, not whether the backup is ready.</li>
+<li><b>A backup line only protects the part it duplicates.</b> Every cable after the router is still a single point of failure.</li>
+<li><b>Check the cables first.</b> Two of my six problems were a bad connection in the cabinet.</li>
+<li><b>Collect the logs in one place.</b> Each device only knows its own half of the story.</li>
+</ul>
+
+<h2 id="links">Credits and links</h2>
+<ul>
+<li><a href="https://uk.fritz.com/service/knowledge-base/dok/FRITZ-Box-5530/3946_Configuring-failover-protection-for-the-internet-connection-in-the-FRITZ-Box/">FRITZ!: Configuring failover protection for the internet connection</a></li>
+<li><a href="https://starlink.com/public-files/specification_sheet_mini_x.pdf">Starlink Mini X specification sheet (PDF)</a></li>
+<li><a href="https://www.dehn.de/sites/default/files/media/files/2018-05/erdung-antennenanlagen_sat_pl013-d.pdf">DEHN: earthing antenna systems (PDF, German)</a></li>
+<li>The dashboard and this write-up were made with help from Claude, Anthropic's AI assistant.</li>
+</ul>
+<p><a class="btn" href="/projects.html">← All DIY projects</a></p>
+    </div></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year></span> HamForest · DO1OAH / PD1AH · Taunus, Germany</span>
+      <span><a href="https://www.youtube.com/@HamForest">YouTube</a> · <a href="https://github.com/FroggyGit">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>
