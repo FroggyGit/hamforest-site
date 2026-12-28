@@ -1,0 +1,44 @@
+# Rebuilds qrz/weather.html, the weather box shown on the DO1OAH QRZ.com page.
+# QRZ blocks JavaScript, so the readings are written into the HTML every hour.
+# Run it by hand under Actions > "Update QRZ weather box" > Run workflow.
+name: Update QRZ weather box
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour; GitHub may start it some minutes late
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/qrz/**
+      - .github/workflows/qrz-weather.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qrz-weather
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build weather.html
+        run: python3 tools/qrz/build_weather.py
+      - name: Commit if changed
+        run: |
+          git config user.name "hamforest-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qrz/weather.html
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update QRZ weather box"
+            git pull --rebase origin main
+            git push
+          fi
