@@ -1,13 +1,23 @@
 {
- "updated": "2026-12-21T06:00Z",
- "from": "2026-12-21",
- "to": "2026-12-27",
+ "updated": "2026-12-28T07:10Z",
+ "from": "2026-12-28",
+ "to": "2027-01-03",
  "source": "https://www.darc.de/der-club/referate/conteste/ct-kalender/122026/",
  "contests": [
   {
+   "name": "YOTA Contest",
+   "start": "2026-12-28T10:00Z",
+   "end": "2026-12-28T21:59Z",
+   "mode": "CW/SSB",
+   "band": "80 - 10m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://yotacontest.mrasz.org/rules-2026/english"
+  },
+  {
    "name": "OK1WC Memorial",
-   "start": "2026-12-21T16:30Z",
-   "end": "2026-12-21T17:29Z",
+   "start": "2026-12-28T16:30Z",
+   "end": "2026-12-28T17:29Z",
    "mode": "CW",
    "band": "80/40m",
    "vhf": false,
@@ -15,39 +25,9 @@
    "url": "https://memorial-ok1wc.cz/index.php?page=rules2l"
   },
   {
-   "name": "NRAU Activity",
-   "start": "2026-12-22T18:00Z",
-   "end": "2026-12-22T22:00Z",
-   "mode": "all",
-   "band": "µW",
-   "vhf": true,
-   "darc": false,
-   "url": "https://vushf.dk/contest/rules/nac-open/"
-  },
-  {
-   "name": "SP Activity",
-   "start": "2026-12-22T18:00Z",
-   "end": "2026-12-22T22:00Z",
-   "mode": "CW/SSB/FM",
-   "band": "µW",
-   "vhf": true,
-   "darc": false,
-   "url": "https://spac.pk-ukf.pl/docs/SPAC_rules_EN_2018.pdf"
-  },
-  {
-   "name": "RSGB Activity",
-   "start": "2026-12-22T19:30Z",
-   "end": "2026-12-22T22:30Z",
-   "mode": "all",
-   "band": "µW",
-   "vhf": true,
-   "darc": false,
-   "url": "https://www.rsgbcc.org/cgi-bin/contest_rules.pl?year=2026&contest=shfukac"
-  },
-  {
    "name": "TTC-SPCWC",
-   "start": "2026-12-22T19:30Z",
-   "end": "2026-12-22T20:29Z",
+   "start": "2026-12-29T19:30Z",
+   "end": "2026-12-29T20:29Z",
    "mode": "CW",
    "band": "80/40m",
    "vhf": false,
@@ -55,9 +35,19 @@
    "url": "https://spcwc.pl/ttc/rules/en"
   },
   {
+   "name": "DSW – Kurzcontest",
+   "start": "2026-12-30T13:00Z",
+   "end": "2026-12-30T18:00Z",
+   "mode": "CW/SSB/FM",
+   "band": "80/2m",
+   "vhf": true,
+   "darc": false,
+   "url": "https://dsw.dh8bm.de/"
+  },
+  {
    "name": "CWT Mini Contest",
-   "start": "2026-12-23T19:00Z",
-   "end": "2026-12-23T20:00Z",
+   "start": "2026-12-30T19:00Z",
+   "end": "2026-12-30T20:00Z",
    "mode": "CW",
    "band": "160 - 10m",
    "vhf": false,
@@ -66,8 +56,8 @@
   },
   {
    "name": "CWT Mini Contest",
-   "start": "2026-12-24T07:00Z",
-   "end": "2026-12-24T08:00Z",
+   "start": "2026-12-31T07:00Z",
+   "end": "2026-12-31T08:00Z",
    "mode": "CW",
    "band": "160 - 10m",
    "vhf": false,
@@ -75,59 +65,99 @@
    "url": "https://cwops.org/cwops-tests/"
   },
   {
-   "name": "DARC X-Mas",
-   "start": "2026-12-26T08:30Z",
-   "end": "2026-12-26T10:59Z",
-   "mode": "CW/SSB",
+   "name": "SARTG HNY RTTY",
+   "start": "2027-01-01T08:00Z",
+   "end": "2027-01-01T11:00Z",
+   "mode": "RTTY",
    "band": "80/40m",
    "vhf": false,
-   "darc": true,
-   "url": "https://www.darc.de/der-club/referate/conteste/weihnachtswettbewerb/regeln/"
+   "darc": false,
+   "url": "https://www.sartg.com/contest/nyrules.htm"
   },
   {
-   "name": "Original QRP Contest",
-   "start": "2026-12-26T15:00Z",
-   "end": "2026-12-27T15:00Z",
+   "name": "AGCW HNY Contest",
+   "start": "2027-01-01T09:00Z",
+   "end": "2027-01-01T12:00Z",
+   "mode": "CW",
+   "band": "80 -20m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://www.agcw.de/contest/hnyc/"
+  },
+  {
+   "name": "AGCW VHF/UHF",
+   "start": "2027-01-01T14:00Z",
+   "end": "2027-01-01T18:00Z",
+   "mode": "CW",
+   "band": "144/432MHz",
+   "vhf": true,
+   "darc": false,
+   "url": "https://www.agcw.de/contest/vhf-uhf/"
+  },
+  {
+   "name": "Schwaben-Contest",
+   "start": "2027-01-02T07:00Z",
+   "end": "2027-01-02T16:00Z",
    "mode": "CW/SSB",
+   "band": "KW/UKW",
+   "vhf": false,
+   "darc": false,
+   "url": "https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/2027/Schwabenkontestausschreibung_2027.pdf"
+  },
+  {
+   "name": "WW PMC Contest",
+   "start": "2027-01-02T12:00Z",
+   "end": "2027-01-03T12:00Z",
+   "mode": "CW/SSB",
+   "band": "160m -10m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://www.s59dcd.si/index.php/sl/ww-pmc/ww-pmc-contest-rules"
+  },
+  {
+   "name": "RSGB AFS",
+   "start": "2027-01-02T13:00Z",
+   "end": "2027-01-02T17:00Z",
+   "mode": "CW",
+   "band": "80/40m",
+   "vhf": false,
+   "darc": false,
+   "url": "https://www.rsgbcc.org/hf/rules/2027/rafs.shtml"
+  },
+  {
+   "name": "ARRL RTTY Roundup",
+   "start": "2027-01-02T18:00Z",
+   "end": "2027-01-03T23:59Z",
+   "mode": "RTTY",
    "band": "80 - 10m",
    "vhf": false,
    "darc": false,
-   "url": "http://www.qrpcc.de/contestrules/oqrpr-d.html"
+   "url": "https://www.arrl.org/rtty-roundup"
   },
   {
-   "name": "Stew Perry Topband",
-   "start": "2026-12-26T15:00Z",
-   "end": "2026-12-27T15:00Z",
+   "name": "EU CW 160m",
+   "start": "2027-01-02T20:00Z",
+   "end": "2027-01-02T23:00Z",
    "mode": "CW",
    "band": "160m",
    "vhf": false,
    "darc": false,
-   "url": "https://www.darc.de/der-club/referate/conteste/darc-contestkalender/regeln/stewperry/"
+   "url": "https://www.uft.net/activites-et-concours/concours-eucw-uft-on5me/"
   },
   {
-   "name": "RAEM Contest",
-   "start": "2026-12-27T00:00Z",
-   "end": "2026-12-27T11:59Z",
+   "name": "EU CW 160m",
+   "start": "2027-01-03T04:00Z",
+   "end": "2027-01-03T07:00Z",
    "mode": "CW",
-   "band": "80-10m",
+   "band": "160m",
    "vhf": false,
    "darc": false,
-   "url": "https://raem.srr.ru/rules/"
-  },
-  {
-   "name": "Kraichgauer FM Session",
-   "start": "2026-12-27T13:00Z",
-   "end": "2026-12-27T15:00Z",
-   "mode": "FM",
-   "band": "2m, 70cm",
-   "vhf": true,
-   "darc": false,
-   "url": "https://www.darc.de/fileadmin/filemounts/distrikte/a/ortsverbaende/22/FM_SESSION_WINTER_2025-12_rev1.pdf"
+   "url": "https://www.uft.net/activites-et-concours/concours-eucw-uft-on5me/"
   },
   {
    "name": "Sunday Race",
-   "start": "2026-12-27T15:00Z",
-   "end": "2026-12-27T15:30Z",
+   "start": "2027-01-03T15:00Z",
+   "end": "2027-01-03T15:30Z",
    "mode": "CW",
    "band": "80m",
    "vhf": false,
