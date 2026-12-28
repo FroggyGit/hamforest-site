@@ -21,7 +21,7 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 - **Add a project repo:** create a public repo on GitHub. It appears on the Projects page automatically.
 - **Add a new page:** copy an existing page, give it its own `<title>`, description, canonical and `og:` tags in the `<head>`, and add its URL to `sitemap.xml`.
 - **Search engines:** `sitemap.xml` and `robots.txt` tell Google and Bing what to index. The share image for links is `assets/img/social-preview.png` (1200×630).
-- **Change a QRZ page:** edit `qrz/do1oah-qrz.html` or `qrz/pd1ah-qrz.html`, check it at `hamforest.com/qrz/`, press *Copy code for QRZ* and paste it into the source view of the QRZ biography editor. QRZ has no automatic publishing.
+- **Change a QRZ page:** edit `qrz/do1oah-qrz.html` or `qrz/pd1ah-qrz.html`, check it at `hamforest.com/qrz/`, press *Copy code for QRZ* and paste it into the source view of the QRZ biography editor. QRZ has no automatic publishing. QRZ removes `<style>` blocks, so all styling must be in `style=""` attributes.
 - **QRZ weather box:** `qrz/weather.html` is rebuilt every hour by a GitHub Action, because QRZ blocks JavaScript. Don't edit it by hand; change `tools/qrz/build_weather.py`.
 - **YouTube videos:** `videos.html` shows the latest uploads of @HamForest automatically.
 

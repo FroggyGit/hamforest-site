@@ -8,7 +8,9 @@ fetch(`../${document.body.dataset.call}-qrz.html`, { cache: 'no-store' }).then((
 }).then((html) => {
   code = html;
   // Two addresses differ here: the photo is stored on QRZ, and our own pages load from this site.
+  // QRZ removes <style> blocks when saving, so remove them here too: all styling must be inline.
   const shown = html
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/\/hampages\/do1oah\/Paraglider_Platz_xOTA_Setup_2109\.jpg/, '../preview-photo.jpg')
     .replace('src="https://hamforest.com/qrz/', 'src="../');
   bio.srcdoc = '<!DOCTYPE html><html style="overflow-y:hidden"><body style="margin:0;background:#fff">' +
