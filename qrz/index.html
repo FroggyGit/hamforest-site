@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>QRZ page preview · DO1OAH</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1d2420; background: #fff; }
+    .bar { background: #172d24; color: #f4eee0; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    .bar p { margin: 0; flex: 1 1 320px; font-size: 14px; }
+    button { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 18px; background: #cca468; color: #1d2420; cursor: pointer; }
+    .scroll { overflow-x: auto; }
+    #bio { display: block; width: 844px; margin: 0 auto; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <p><b>Preview of the DO1OAH page on QRZ.com.</b> Same width and script blocking as QRZ. The code is in qrz/do1oah-qrz.html.</p>
+    <button type="button" id="copy">Copy code for QRZ</button>
+  </div>
+  <div class="scroll"><iframe id="bio" title="QRZ biography preview" sandbox="allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin"></iframe></div>
+  <script>
+    // QRZ shows the bio in a sandboxed frame without scripts; this does the same.
+    const bio = document.getElementById('bio');
+    const copy = document.getElementById('copy');
+    let code = '';
+    fetch('do1oah-qrz.html', { cache: 'no-store' }).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then((html) => {
+      code = html;
+      // Two addresses differ here: the photo is stored on QRZ, and our own pages load from this site.
+      const shown = html
+        .replace(/\/hampages\/do1oah\/Paraglider_Platz_xOTA_Setup_2109\.jpg/, 'preview-photo.jpg')
+        .replace('src="https://hamforest.com/qrz/', 'src="');
+      bio.srcdoc = '<!DOCTYPE html><html style="overflow-y:hidden"><body style="margin:0;background:#fff">' +
+        '<div style="padding:1em 1.4em;font-family:Arial,sans-serif;font-size:1.1em"><div style="padding:5px">' +
+        shown + '</div></div></body></html>';
+      setInterval(() => {
+        const d = bio.contentDocument;
+        if (d && d.body) bio.style.height = d.body.scrollHeight + 'px';
+      }, 500);
+    }).catch(() => { copy.textContent = 'Could not load the page code'; copy.disabled = true; });
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(code); copy.textContent = 'Copied'; } catch (e) { copy.textContent = 'Copy failed'; }
+      setTimeout(() => { copy.textContent = 'Copy code for QRZ'; }, 2000);
+    });
+  </script>
+</body>
+</html>
