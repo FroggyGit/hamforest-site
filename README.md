@@ -12,7 +12,7 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 | Logo | `assets/img/logo.svg` and `favicon.svg` |
 | GitHub project list | `assets/js/site.js` (lists public repos of FroggyGit automatically) |
 | Download files | `downloads/files/` (add a row to `downloads.html` for each) |
-| QRZ.com page (DO1OAH) | `qrz/do1oah-qrz.html`, previewed at `hamforest.com/qrz/` (not linked or indexed) |
+| QRZ.com pages | `qrz/do1oah-qrz.html` and `qrz/pd1ah-qrz.html`, previewed at `hamforest.com/qrz/do1oah/` and `/qrz/pd1ah/` (not linked or indexed) |
 | Custom domain | `CNAME` |
 
 ## Common tasks
@@ -21,7 +21,7 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 - **Add a project repo:** create a public repo on GitHub. It appears on the Projects page automatically.
 - **Add a new page:** copy an existing page, give it its own `<title>`, description, canonical and `og:` tags in the `<head>`, and add its URL to `sitemap.xml`.
 - **Search engines:** `sitemap.xml` and `robots.txt` tell Google and Bing what to index. The share image for links is `assets/img/social-preview.png` (1200×630).
-- **Change the QRZ page:** edit `qrz/do1oah-qrz.html`, check it at `hamforest.com/qrz/`, press *Copy code for QRZ* and paste it into the source view of the QRZ biography editor. QRZ has no automatic publishing.
+- **Change a QRZ page:** edit `qrz/do1oah-qrz.html` or `qrz/pd1ah-qrz.html`, check it at `hamforest.com/qrz/`, press *Copy code for QRZ* and paste it into the source view of the QRZ biography editor. QRZ has no automatic publishing.
 - **QRZ weather box:** `qrz/weather.html` is rebuilt every hour by a GitHub Action, because QRZ blocks JavaScript. Don't edit it by hand; change `tools/qrz/build_weather.py`.
 - **YouTube videos:** `videos.html` shows the latest uploads of @HamForest automatically.
 
