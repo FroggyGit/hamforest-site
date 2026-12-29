@@ -31,3 +31,23 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step: edit a file, com
 python3 -m http.server 8000
 ```
 Then open http://localhost:8000, or just double-click `index.html` (all links are relative, so it works as a local file too).
+
+## Hourly QRZ weather from the Raspberry Pi
+
+GitHub starts scheduled jobs hours late, so the Pi can start the weather update itself. The schedule in `qrz-weather.yml` stays as a fallback.
+
+1. On GitHub, create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only the `hamforest-site` repository, with the permission *Actions: Read and write*. Note when it expires.
+2. On the Pi, save the token and the script:
+
+   ```
+   mkdir -p ~/.config/hamforest
+   nano ~/.config/hamforest/github-token
+   chmod 600 ~/.config/hamforest/github-token
+   curl -fsSL -o ~/trigger_weather.sh https://raw.githubusercontent.com/FroggyGit/hamforest-site/main/tools/qrz/trigger_weather.sh
+   ```
+3. Run `sh ~/trigger_weather.sh`. No output means it worked, and a new run shows under Actions > "Update QRZ weather box".
+4. Run `crontab -e` and add this line:
+
+   ```
+   7 * * * * sh $HOME/trigger_weather.sh
+   ```
