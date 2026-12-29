@@ -34,20 +34,7 @@ Then open http://localhost:8000, or just double-click `index.html` (all links ar
 
 ## Hourly QRZ weather from the Raspberry Pi
 
-GitHub starts scheduled jobs hours late, so the Pi can start the weather update itself. The schedule in `qrz-weather.yml` stays as a fallback.
+GitHub starts scheduled jobs hours late, so the Pi updates the QRZ weather box itself, at 7 minutes past every hour. The schedule in `qrz-weather.yml` stays as a fallback.
 
-1. On GitHub, create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only the `hamforest-site` repository, with the permission *Actions: Read and write*. Note when it expires.
-2. On the Pi, save the token and the script:
-
-   ```
-   mkdir -p ~/.config/hamforest
-   nano ~/.config/hamforest/github-token
-   chmod 600 ~/.config/hamforest/github-token
-   curl -fsSL -o ~/trigger_weather.sh https://raw.githubusercontent.com/FroggyGit/hamforest-site/main/tools/qrz/trigger_weather.sh
-   ```
-3. Run `sh ~/trigger_weather.sh`. No output means it worked, and a new run shows under Actions > "Update QRZ weather box".
-4. Run `crontab -e` and add this line:
-
-   ```
-   7 * * * * sh $HOME/trigger_weather.sh
-   ```
+- Script: `tools/qrz/pi_update.sh`, started from the crontab of user `pi`. It works in `~/hamforest-weather/site` and logs to `~/hamforest-weather/qrz.log`.
+- Sign-in: the deploy key `~/.ssh/hamforest_site_deploy` on the Pi, which can write to this repo only. To stop the updates, delete the key under Settings > Deploy keys.

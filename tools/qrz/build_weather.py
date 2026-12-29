@@ -4,7 +4,9 @@
 QRZ blocks JavaScript, also inside embedded pages, so the readings have to be
 written into the HTML. Source: weather.json in FroggyGit/hamforest-weather-data.
 
-Run hourly by .github/workflows/qrz-weather.yml. Standard library only.
+Run hourly by tools/qrz/pi_update.sh on the Raspberry Pi, with
+.github/workflows/qrz-weather.yml as a fallback. Standard library only.
+The Pi has Python 3.5, so no f-strings here.
 
 Usage:
   build_weather.py                     # fetch the readings, write the page
@@ -71,10 +73,10 @@ def bands_table(wx):
     if not rows:
         return ""
     def cells(i):
-        return "".join(f'<td class="{escape(r[i])}">{escape(r[i])}</td>' for r in rows)
-    head = "".join(f"<th>{escape(r[0])}</th>" for r in rows)
-    return (f'<table class="bands"><tr><th>HF bands</th>{head}</tr>'
-            f"<tr><th>Day</th>{cells(1)}</tr><tr><th>Night</th>{cells(2)}</tr></table>")
+        return "".join('<td class="{0}">{0}</td>'.format(escape(r[i])) for r in rows)
+    head = "".join("<th>{}</th>".format(escape(r[0])) for r in rows)
+    return ('<table class="bands"><tr><th>HF bands</th>{}</tr>'
+            "<tr><th>Day</th>{}</tr><tr><th>Night</th>{}</tr></table>").format(head, cells(1), cells(2))
 
 
 def build(wx, now):
@@ -82,10 +84,10 @@ def build(wx, now):
     when = dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%d %b %Y, %H:%M UTC")
     offline = now - ts > STALE_S
     return PAGE.format(
-        temp=f"{n['t']:.1f} °C", hum=f"{n['h']:.0f} %",
-        pres=f"{n['p']:.0f} hPa" if n.get("p") is not None else "--",
+        temp="{:.1f} °C".format(n["t"]), hum="{:.0f} %".format(n["h"]),
+        pres="{:.0f} hPa".format(n["p"]) if n.get("p") is not None else "--",
         trend=trend(wx), bands=bands_table(wx),
-        status=f"Station offline, last reading {when}." if offline else f"Measured {when}.")
+        status=("Station offline, last reading {}." if offline else "Measured {}.").format(when))
 
 
 def main():
@@ -93,10 +95,10 @@ def main():
     ap.add_argument("--json")
     a = ap.parse_args()
     if a.json:
-        raw = Path(a.json).read_text()
+        raw = Path(a.json).read_text(encoding="utf-8")
     else:
-        with urllib.request.urlopen(f"{URL}?m={int(time.time() // 60)}", timeout=30) as r:
-            raw = r.read().decode()
+        with urllib.request.urlopen("{}?m={}".format(URL, int(time.time() // 60)), timeout=30) as r:
+            raw = r.read().decode("utf-8")
     OUT.write_text(build(json.loads(raw), time.time()), encoding="utf-8")
 
 
