@@ -1,67 +1,127 @@
 {
- "issue": 2542,
- "date": "December 23, 2026",
- "date_iso": "2026-12-23",
+ "issue": 2543,
+ "date": "December 30, 2026",
+ "date_iso": "2026-12-30",
  "editor": "Andreas Salder, DK5ON",
- "url": "https://www.darc.de/fileadmin/filemounts/referate/dx/Bulletins/DXNL/dxnl2542.txt",
+ "url": "https://www.darc.de/fileadmin/filemounts/referate/dx/Bulletins/DXNL/dxnl2543.txt",
  "archive": "https://www.darc.de/der-club/referate/dx/en/dxnl/",
- "fetched": "2026-12-23T12:14Z",
+ "fetched": "2026-12-30T12:46Z",
  "activities": [
   {
-   "head": "4Z, Israel",
-   "text": "A team of 8 operators gets on the air from the ancient site Tel Arad (Holyland Square J23BS, WFF 4Xff-0060, POTA IL-0094) on Dec. 25 and 26 with the callsign 4Z8T. QRV on 40-10m (CW, SSB) and via QO-100. QSL via 4X1VF.",
-   "prefix": "4X"
+   "head": "Portugal",
+   "text": "Look out for the special event station CS27Y between the 1st and 7th of January.",
+   "prefix": "CT"
   },
   {
-   "head": "Uganda",
-   "text": "Anders, SM0HPL, remains active until the 29th from Bwerenga as 5X1Q (QRO) or 5X7W (QRP). QSL via M0OXO.",
-   "prefix": "5X"
+   "head": "Portugal",
+   "text": "Luis, CT4NH, celebrates his 50 years on the air with the callsign CR50NH during January.",
+   "prefix": "CT"
   },
   {
-   "head": "Gambia",
-   "text": "Billy F4GJE (also 6W1RD), will be active between Dec. 27 and Jan. 3 as C5H on 40-6m (SSB, FT4/8). QSL via ClubLog, LoTW.",
-   "prefix": "C5"
+   "head": "Germany",
+   "text": "During 2027, the special event DK25EUR celebrates the introduction of the European common currency 25 years ago. QRV on HF, VHF, and via QO-100. QSL via DK5On (d/B), LoTW, OQRS with DCL.",
+   "prefix": "DL"
   },
   {
-   "head": "Malawi",
-   "text": "Op Vasco Erse Alves signs 7Q7CT/p from Domwe Island (POTA MW-0025) on Lake Malawi on the 29th and 30th.",
-   "prefix": "7Q"
+   "head": "France",
+   "text": "Michel, F8GGZ, celebrates the new year from the 1st to 7th as TM27HNY.",
+   "prefix": "F"
   },
   {
-   "head": "Romania",
-   "text": "The special event callsign YR20EU celebrates Romania's accedence to the European Union 20 years ago. QRV from Dec. 28 until Jan. 4. For more information see: https://hamradio.ro/diplome/start.php",
-   "prefix": "YO"
+   "head": "France",
+   "text": "The Bunkers on the Air manager Patrick, F1LPT, uses the callsign TM1BOTA for the BunkerFest International from Jan. 1 to 3.",
+   "prefix": "F"
+  },
+  {
+   "head": "England",
+   "text": "Col, MM0NDX, celebrates the 20th anniversary of his dx-world.net website during 2027 with the callsign GS5DXW. QRV during the CQ WPX SSB Contest (March 27/28) as GS4WPX.",
+   "prefix": "G"
+  },
+  {
+   "head": "Nederlands",
+   "text": "The following special event callsigns remain active until Jan. 5: PA26XMAS, PB26XMAS, PD26ELF, PD26HOHOHO, PD26SANTA, PD26XMAS, PD27HNY, PE26XMAS, PI26FROST, PI26SANTA, PI26SNOW, and PI27HNY.",
+   "prefix": "PA"
+  },
+  {
+   "head": "Russia",
+   "text": "The Miller DX Club draws attention to the Russian New Year 2027 until Jan. 10 with the callsigns: R2027NY, R027NY, UE27A, UE27C, UE27HNY, UE27L, UE27N, UE27NY, UE27O, UE27S, UE27X, and UE27Z. QSL via RQ7L (d/B).",
+   "prefix": "UA"
+  },
+  {
+   "head": "Latvia",
+   "text": "Throughout 2027 YL27CC marks the city Liepaja, one of Europe's Capitals of Culture during next year.",
+   "prefix": "YL"
+  },
+  {
+   "head": "Serbia",
+   "text": "The radio club Blokovi uses the callsign YT5WWA during 2027.",
+   "prefix": "YU"
+  },
+  {
+   "head": "Serbia",
+   "text": "The radio club Neutrino marks 66 years of amateur radio in the country during 2027 with the callsign YU66AEC.",
+   "prefix": "YU"
   }
  ],
  "iota": [
   {
-   "head": "Inner Islands",
-   "text": "OK1GK, OK2ZA, and OK6DJ are active together as S79/OL1T between Dec. 28 and Jan. 8 on HF. QSL via OK6DJ (d/B), ClubLog OQRS, LoTW.",
-   "iota": "AF-024",
-   "prefix": "S7"
+   "head": "Antarctica",
+   "text": "Alexey, UG1A, remains active until Jan. 5 as RI1ANI from the Vostok station.",
+   "iota": "AN-016",
+   "prefix": "Various"
   },
   {
-   "head": "Zanzibar Island",
-   "text": "Rafal, SP3RK, operates from Paje on Zanzibar with the callsign 5H1RK between Dec. 23 and Jan. 6. QRV with a QRP rig on CW, and FT8/4/2. For more information see also qrz.com.",
-   "iota": "AF-032",
-   "prefix": "5H"
+   "head": "Various, ADELIE LAND group",
+   "text": "David, F4FKT, stays at various Antarctiv locations until the end of January: North Patch station (VK0/FT4YM/p), Robert Guillard/Cap Prud'homme station (FT4YM), and the Dumont d'Urville station and Lion Island Depot. QRV also from aboard the icebreaker Astrolabe as FT4YM/mm. QSL via F5PFP.",
+   "iota": "AN-017"
   },
   {
-   "head": "Prince Edward Island",
-   "text": "Stuart, VE9CF, signs VY2STG until the 25th on SSB and FT8/4. QSL via homecall, OQRS, LoTW. OC-086; KH0, NORTHERN MARIANA ISLANDS: Ken, JO1VRK, will be active as KH0/AJ6VJ from Saipan from Dec.29 until Jan. 3. on 40-10m, maybe also 80m, on CW and FT8. QSL via LoTW, ClubLog OQRS, eQSL.",
-   "iota": "NA-029",
-   "prefix": "VY2"
+   "head": "Fw, Wallis Islands",
+   "text": "Gerhard, OE3GEA, puts Wallis Isl. on the air from Jan .2 to 6 as FW/OE3GEA.",
+   "prefix": "OC-054"
+  },
+  {
+   "head": "Canary Islands",
+   "text": "Steve, EA8/M9WHU, remains active from Fuerteventura until the 3rd of January.",
+   "iota": "AF-004",
+   "prefix": "EA8"
+  },
+  {
+   "head": "Mayotte Island",
+   "text": "Marek, F4VVJ, (ex FH4VVK, FT4GL, TO4VV, J28WR, SQ4WR) will be spending the years 2027 to 2029 on Mayotte on a work assignment. Callsign and activitry windows are not known so far.",
+   "iota": "AF-027",
+   "prefix": "FH"
+  },
+  {
+   "head": "Ralik Chain",
+   "text": "Randall, KX4QD, will spend 2027 working on Kwajalein, operating as V73WH. John, WA4IYB, stays until June 2027 and signs V73RH. QSL for both callsigns via KX4QD, ClubLog, LoTW.",
+   "iota": "OC-028",
+   "prefix": "V7"
+  },
+  {
+   "head": "W5, TEXAS STATE WEST (CAMERON TO CALHOUN COUNTY) group",
+   "text": "Rich, WA5LFD/p, remains active from Padre Island until Jan. 20.",
+   "iota": "NA-092"
+  },
+  {
+   "head": "Tongatapu Group",
+   "text": "A33AA, The Rebel DX Group, continues to operate until Jan. 5.",
+   "iota": "OC-049",
+   "prefix": "A3"
   }
  ],
  "news": [
   {
-   "head": "Zimbabwe",
-   "text": "John, A2NEW, plans to get on the air with his new callsign Z21MZ at the end of December and beginning of January from several locations. QSL direct to A2NEW.",
-   "prefix": "Z2"
+   "head": "South Shetland Islands",
+   "text": "SA-050; CE9, ANTARTICA CHILENA PROVINCE group: Antarctic Cruise Mehdi, F5PFP, starts his one-month sailing voyage early in 2027, starting on the Chilean island Navarino (IOTA SA-050). His first stop are the South Shetlands (AN-010), followed by Graham Land and then onwards to the following stations and shelters: Machu Picchu (Peru), Commandante Ferraz (Brazil), the ruins of G-Admiralty Bay (UK) and Giacomo Bove (Italy), the refuge Brazil (Brazil), Pieter Lenie Field-Copacabana (USA), the refuge Republica del Ecuador (Ecuador), and Arctowski (Poland). During the return voyage he plans to cross the Drake Passage and Bransfield Strait. QRV daily between 22z and 03z on 40, 30, and 20m (CW, SSB).",
+   "iota": "AN-010",
+   "prefix": "Various"
   },
   {
-   "head": "December, YOTA Activity Month",
-   "text": " The Youngsters on the Air activity still runs until the end of 2026 with participants from many countries across the world using callsigns with a -YOTA suffix."
+   "head": "Tokelau Islands",
+   "text": "The DXpedition to Fakaofo, scheduled for November 17 to 31, had to be postponed into November 2027.",
+   "iota": "OC-048",
+   "prefix": "ZK3"
   }
  ],
  "iota_qrgs": [
@@ -77,38 +137,17 @@
    "new": false
   },
   {
-   "start": "25.12.",
-   "end": "26.12.",
-   "call": "4Z8T",
-   "dxnl": 2542,
-   "new": true
-  },
-  {
    "start": "23.12.",
    "end": "06.01.27",
    "call": "5H1RK",
    "dxnl": 2542,
-   "new": true
+   "new": false
   },
   {
    "start": "",
    "end": "15.01.27",
    "call": "5R8IC",
    "dxnl": 2541,
-   "new": false
-  },
-  {
-   "start": "08.11.",
-   "end": "29.12.",
-   "call": "5X1Q",
-   "dxnl": 2535,
-   "new": false
-  },
-  {
-   "start": "08.11.",
-   "end": "29.12.",
-   "call": "5X7W",
-   "dxnl": 2542,
    "new": false
   },
   {
@@ -130,7 +169,7 @@
    "end": "30.12.",
    "call": "7Q7CT/p",
    "dxnl": 2542,
-   "new": true
+   "new": false
   },
   {
    "start": "22.05.",
@@ -143,8 +182,8 @@
    "start": "12.12.",
    "end": "05.01.27",
    "call": "A33AA",
-   "dxnl": 2541,
-   "new": false
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "01.01.",
@@ -158,7 +197,7 @@
    "end": "03.01.27",
    "call": "C5H",
    "dxnl": 2542,
-   "new": true
+   "new": false
   },
   {
    "start": "28.11.",
@@ -166,6 +205,20 @@
    "call": "C93PA",
    "dxnl": 2540,
    "new": false
+  },
+  {
+   "start": "01.01.",
+   "end": "07.01.",
+   "call": "CS27Y",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "CR50NH",
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "11/26",
@@ -219,6 +272,13 @@
   {
    "start": "01.01.",
    "end": "31.12.",
+   "call": "DK25EUR",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
    "call": "DL100DM",
    "dxnl": 2442,
    "new": false
@@ -257,6 +317,13 @@
    "call": "DP1POL",
    "dxnl": 2534,
    "new": false
+  },
+  {
+   "start": "",
+   "end": "03.01.",
+   "call": "EA8/M9WHU",
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "",
@@ -339,8 +406,22 @@
    "start": "25.10.",
    "end": "31.01.",
    "call": "FT4YM/p",
-   "dxnl": 2535,
-   "new": false
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "02.01.",
+   "end": "06.01.",
+   "call": "FW/OE3GEA",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "01.01.",
+   "end": "31.12.",
+   "call": "GS5DXW",
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "",
@@ -396,7 +477,7 @@
    "end": "03.01.27",
    "call": "KH0/AJ6VJ",
    "dxnl": 2542,
-   "new": true
+   "new": false
   },
   {
    "start": "",
@@ -437,15 +518,22 @@
    "start": "15.12.",
    "end": "05.01.",
    "call": "PA26XMAS..",
-   "dxnl": 2541,
-   "new": false
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "03.12.",
+   "end": "10.01.27",
+   "call": "R2027NY..",
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "10.12.",
    "end": "05.01.27",
    "call": "RI1ANI",
-   "dxnl": 2540,
-   "new": false
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "",
@@ -466,7 +554,7 @@
    "end": "08.01.",
    "call": "S79/OL1T",
    "dxnl": 2542,
-   "new": true
+   "new": false
   },
   {
    "start": "",
@@ -532,11 +620,39 @@
    "new": false
   },
   {
+   "start": "01.01.",
+   "end": "03.01.",
+   "call": "TM1BOTA",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "01.01.",
+   "end": "07.01.",
+   "call": "TM27HNY",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "01.01.27",
+   "end": "31.12.27",
+   "call": "V73HW",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
    "start": "10/23",
    "end": "10/27",
    "call": "V73ML",
    "dxnl": 2374,
    "new": false
+  },
+  {
+   "start": "",
+   "end": "01.06.27",
+   "call": "V73RJ",
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "",
@@ -571,6 +687,13 @@
    "end": "25.12.",
    "call": "VY2STG",
    "dxnl": 2542,
+   "new": false
+  },
+  {
+   "start": "",
+   "end": "20.01.",
+   "call": "WA5LFD/p",
+   "dxnl": 2543,
    "new": true
   },
   {
@@ -602,11 +725,18 @@
    "new": false
   },
   {
+   "start": "01.01.27",
+   "end": "31.12.27",
+   "call": "YL27CC",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
    "start": "28.12.",
    "end": "04.01.27",
    "call": "YR20EU",
    "dxnl": 2542,
-   "new": true
+   "new": false
   },
   {
    "start": "",
@@ -614,6 +744,20 @@
    "call": "YT170TESLA",
    "dxnl": 2499,
    "new": false
+  },
+  {
+   "start": "01.01.27",
+   "end": "31.12.27",
+   "call": "YT5WWA",
+   "dxnl": 2543,
+   "new": true
+  },
+  {
+   "start": "01.01.27",
+   "end": "31.12.27",
+   "call": "YU66AEC",
+   "dxnl": 2543,
+   "new": true
   },
   {
    "start": "01.12.",
@@ -1459,94 +1603,6 @@
    "DF2SD (O) (L)"
   ],
   [
-   "DU0A",
-   "KU9C, (L)"
-  ],
-  [
-   "E7AA",
-   "9A2AA"
-  ],
-  [
-   "E7POTA",
-   "E75HZ (e)"
-  ],
-  [
-   "E7Y",
-   "E76Y (L)"
-  ],
-  [
-   "EA3/DK5AN",
-   "DK5AN"
-  ],
-  [
-   "EA6/DF9BN",
-   "DF9BN"
-  ],
-  [
-   "EA6/SP9PND",
-   "SP9PND, (L)"
-  ],
-  [
-   "EA6EUDXF",
-   "PA1AW"
-  ],
-  [
-   "EA8/DL1DVE/p",
-   "DL1DVE"
-  ],
-  [
-   "EA9KB",
-   "EA7FTR"
-  ],
-  [
-   "ED1R",
-   "EC1KR, (L)"
-  ],
-  [
-   "ED7W",
-   "EA7W, (L)"
-  ],
-  [
-   "ED8M",
-   "EA7FTR (L)"
-  ],
-  [
-   "EG10KAU",
-   "EA7KAU"
-  ],
-  [
-   "EG1PCJ",
-   "EA1OK (d)"
-  ],
-  [
-   "EG1SANTA",
-   "EC1R"
-  ],
-  [
-   "EG2JAM",
-   "EB2FRM"
-  ],
-  [
-   "EG4DMD",
-   "EA4URA"
-  ],
-  [
-   "EH2EUS",
-   "EA2TP (O), (L)"
-  ],
-  [
-   "EH2EUS",
-   "EA2TP (O), (L)"
-  ],
-  [
-   "EI0IRTS",
-   "EI6AL"
-  ],
-  [
-   "EK/DL2JRM",
-   "DL2JRM"
-  ],
-  [
    "FK8HA",
    "N2OO (B) (d) (L)"
   ],
@@ -1641,14 +1697,6 @@
   [
    "HF160ID",
    "SP4LVK"
-  ],
-  [
-   "HF37KJP",
-   "SQ2WKJ (d)"
-  ],
-  [
-   "HF81SW",
-   "SQ2WKJ"
   ],
   [
    "HH2K",
@@ -1751,50 +1799,6 @@
    "LA9DL (L)"
   ],
   [
-   "K0C",
-   "WB0SFT (d) (L)"
-  ],
-  [
-   "K3S",
-   "K3LU (d)"
-  ],
-  [
-   "K4A",
-   "KP4ARA"
-  ],
-  [
-   "K4C",
-   "WB3ISP (d) (L)"
-  ],
-  [
-   "K6C",
-   "N6SAC (e)"
-  ],
-  [
-   "K7A",
-   "AE0S (d)"
-  ],
-  [
-   "KC4/KL5SE",
-   "KL5SE (d)"
-  ],
-  [
-   "KF0QGT/6Y",
-   "KF0QGT (d), (L)"
-  ],
-  [
-   "KH0W",
-   "KC0W (d)"
-  ],
-  [
-   "KH8A",
-   "DL4SVA (O) (L)"
-  ],
-  [
-   "KL5DX",
-   "N5XZ, (L)"
-  ],
-  [
    "LA/DK8NE",
    "DK8NE (O) (L)"
   ],
@@ -1847,30 +1851,6 @@
    "LZ1KCP"
   ],
   [
-   "M/K4NAS",
-   "K4NAS (d)"
-  ],
-  [
-   "M5A",
-   "G3TXF, (L)"
-  ],
-  [
-   "M6T",
-   "G4BWP (O), (L)"
-  ],
-  [
-   "MX0SQC",
-   "M0URX (O) (e)"
-  ],
-  [
-   "N7NU/VP9",
-   "N7NU (O) (L) No QSL RX!"
-  ],
-  [
-   "NP3XF",
-   "EA5GL (d) (L)"
-  ],
-  [
    "OD5ZZ",
    "N4GNR (d) (L)"
   ],
@@ -1909,26 +1889,6 @@
   [
    "OS4K",
    "ON6BW, (L)"
-  ],
-  [
-   "OT4A",
-   "ON4AEK (L) (e) only"
-  ],
-  [
-   "OT5IDPD",
-   "ON6WL (L)"
-  ],
-  [
-   "OV5O",
-   "OZ9XU, (L)"
-  ],
-  [
-   "PC40EUDXF",
-   "PA1AW"
-  ],
-  [
-   "PD5URK",
-   "PD1GS (L)"
   ],
   [
    "PE40EUDXF",
@@ -2021,30 +1981,6 @@
   [
    "SP1234KK",
    "SP3PDO"
-  ],
-  [
-   "SP1835JK",
-   "SP3PDO"
-  ],
-  [
-   "SX200H",
-   "SZ8ERS (L) (e)"
-  ],
-  [
-   "TA4/DF8AN/p",
-   "DF8AN and (L)"
-  ],
-  [
-   "TA4/DL9SCO",
-   "DL9SCO, (L)"
-  ],
-  [
-   "TF/DO2BT",
-   "DO2BT"
-  ],
-  [
-   "TF/PD9DX",
-   "M0URX (O)"
   ],
   [
    "TI7W",
@@ -2161,10 +2097,6 @@
   [
    "VE9AA",
    "VE3IKV (d), (L)"
-  ],
-  [
-   "VI40EUDXF",
-   "PA1AW"
   ],
   [
    "VI40EUDXF",
