@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build an ESP32 weather station with an outdoor sensor · HamForest</title>
+  <meta name="description" content="Step-by-step build guide: an ESP32-C3 and a BME280 sensor in a 3D-printed shield, with a web page for temperature, humidity, air pressure, space weather and ISS passes.">
+  <link rel="canonical" href="https://hamforest.com/projects/weather-station.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HamForest">
+  <meta property="og:title" content="Build an ESP32 weather station with an outdoor sensor · HamForest">
+  <meta property="og:description" content="A small ESP32 board, one sensor and a 3D-printed shield. Wiring, software, printing and mounting, step by step.">
+  <meta property="og:url" content="https://hamforest.com/projects/weather-station.html">
+  <meta property="og:image" content="https://hamforest.com/assets/img/projects/weather-station/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="White 3D-printed sensor shield on a mast">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f3b2f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script data-goatcounter="https://hamforest.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/index.html"><img src="/assets/img/logo-mark.svg" alt=""><span>Ham<b>Forest</b></span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav"><a href="/index.html">Home</a><a href="/weather.html">Weather station</a><a href="/logbook.html">Logbook</a><a href="/dxnews.html">DX news</a><a href="/projects.html" aria-current="page">DIY projects</a><a href="/videos.html">Videos</a><a href="/downloads.html">Downloads</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-title"><div class="wrap"><p class="crumb"><a href="/projects.html">DIY projects</a></p><h1>Build an ESP32 weather station</h1><p>One small board, one sensor outside, and a web page in your own home network.</p></div></div>
+    <article class="post"><div class="wrap">
+<p class="post-meta"><span class="tag">ESP32</span><span class="tag">BME280</span><span class="tag">3D printing</span> DO1OAH · December 2026</p>
+<figure class="photo wide"><img src="/assets/img/projects/weather-station/sensor-outside.jpg" width="1382" height="1037" alt="White 3D-printed shield with five louvred plates, fixed to an aluminium mast with cable ties"><figcaption>The finished sensor on the mast. The sensor hangs inside the white plates, out of the sun and the rain.</figcaption></figure>
+<nav class="toc"><b>On this page</b><ol><li><a href="#goal">What you will build</a></li><li><a href="#parts">Parts and tools</a></li><li><a href="#wiring">Wiring</a></li><li><a href="#ide">Set up the Arduino IDE</a></li><li><a href="#board">Test the board</a></li><li><a href="#sketch">Load the weather station</a></li><li><a href="#shield">Print the shield</a></li><li><a href="#outside">Move the sensor outside</a></li><li><a href="#problems">Problems and fixes</a></li><li><a href="#learned">What I learned</a></li><li><a href="#links">Credits and links</a></li></ol></nav>
+
+<h2 id="goal">What you will build</h2>
+<p>A sensor in the garden or on a mast measures temperature, humidity and air pressure. A thin cable connects it to a tiny ESP32 board indoors, which shows the readings on its own web page. Any phone or computer on your Wi-Fi can open that page at <code>http://home.local</code>.</p>
+<p>The page also shows a few things that are useful for radio amateurs:</p>
+<ul>
+<li>24-hour graphs, and whether the air pressure is rising, steady or falling</li>
+<li>the Kp index, solar wind, solar flux and the chance of aurora</li>
+<li>HF band conditions for day and night</li>
+<li>the next ISS passes for your locator</li>
+</ul>
+<p>You don't need to know how to program. You do need to do a little soldering and have access to a 3D printer. My live readings are on the <a href="/weather.html">weather station page</a>.</p>
+
+<h2 id="parts">Parts and tools</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Part</th><th>What to get</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Board</td><td>ESP32-C3 Super Mini</td><td>Has Wi-Fi (2.4 GHz only) and USB-C on board</td></tr>
+<tr><td>Sensor</td><td>BME280 module with 4 pins</td><td>Not a BMP280: that one looks the same but can't measure humidity. The first upload tells you which one you have</td></tr>
+<tr><td>Sensor cable</td><td>Lapp LiYY 4 × 0.14 mm², black (part no. 1030202)</td><td>I bought 10 m and cut it to about 5 m, which works without changes. Keep it as short as you can: this kind of sensor isn't made for long cables</td></tr>
+<tr><td>USB-C cable and charger</td><td>A cable that carries data</td><td>Many cheap cables only charge. Then the computer never sees the board</td></tr>
+<tr><td>Breadboard and jumper wires</td><td>Any</td><td>For the test on the table</td></tr>
+<tr><td>Shield</td><td>White PETG or ASA filament, 3 threaded rods with washers and nuts</td><td>See <a href="#shield">Print the shield</a></td></tr>
+<tr><td>Small parts</td><td>Heat-shrink tubing, cable ties</td><td>UV-resistant ties for outside</td></tr>
+<tr><td>Tools</td><td>Soldering iron, wire stripper, 3D printer, computer</td><td>I used a Mac. Windows and Linux work the same way in the Arduino IDE</td></tr>
+</tbody></table></div>
+
+<h2 id="wiring">Wiring</h2>
+<p>Four wires, and that's all. Unplug the USB cable before you connect anything.</p>
+<div class="table-scroll"><table><thead><tr><th>Sensor pin</th><th>Board pin</th><th>Where, with the USB socket at the top</th></tr></thead><tbody>
+<tr><td>VIN</td><td><b>3V</b></td><td>Right side, third from the top</td></tr>
+<tr><td>GND</td><td><b>G</b></td><td>Right side, second from the top</td></tr>
+<tr><td>SCL</td><td><b>7</b></td><td>Left side, third from the top</td></tr>
+<tr><td>SDA</td><td><b>6</b></td><td>Left side, second from the top</td></tr>
+</tbody></table></div>
+<figure class="photo wide"><img src="/assets/img/projects/weather-station/wiring.svg" width="820" height="400" loading="lazy" alt="Wiring diagram: VIN to 3V, GND to G, SCL to pin 7, SDA to pin 6"><figcaption>Seen from above, with the USB socket at the top. The colours only tell the lines apart.</figcaption></figure>
+<p class="notice"><b>Use 3V, not 5V.</b> The 5V pin sits right next to G. 5 volts can damage some sensor modules, and so can swapping VIN and GND. Follow both wires with your finger before you plug in.</p>
+<ol class="steps">
+<li><b>Solder the pin strip to the sensor.</b> The module often comes with the pins loose in the bag. Pushing them through the holes isn't enough. Heat each pin and its ring for 2 to 3 seconds and let a small, shiny cone of solder form. Keep the iron away from the little silver box, which is the sensor itself.</li>
+<li><b>Do the same for the board</b> if its pins are loose too.</li>
+<li><b>Put both on the breadboard</b> and add the four wires from the table.</li>
+</ol>
+<div class="gallery two">
+<figure class="photo"><img src="/assets/img/projects/weather-station/breadboard.jpg" width="1000" height="1140" loading="lazy" alt="ESP32-C3 Super Mini and BME280 on a breadboard, joined by four wires"><figcaption>The test on the table. Orange is SCL to 7, the grey wire on the left is SDA to 6</figcaption></figure>
+<figure class="photo"><img src="/assets/img/projects/weather-station/first-test.jpg" width="1600" height="1387" loading="lazy" alt="Close-up of the board with its red power light on, connected to the sensor"><figcaption>Powered up. The red light only means that the board has power</figcaption></figure>
+</div>
+<figure class="photo wide"><img src="/assets/img/projects/weather-station/wiring-sketch.jpg" width="1460" height="710" loading="lazy" alt="Hand-drawn wiring diagram of the board and the sensor"><figcaption>My own drawing, made before soldering. It is worth doing: checking a drawing is easier than checking a solder joint.</figcaption></figure>
+
+<h2 id="ide">Set up the Arduino IDE</h2>
+<ol class="steps">
+<li><b>Install the Arduino IDE</b> from <a href="https://www.arduino.cc/en/software">arduino.cc</a>.</li>
+<li><b>Add the ESP32 boards.</b> Open the settings (<b>Preferences</b>) and paste this into <b>Additional boards manager URLs</b>:
+<pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre>
+Then open <b>Tools &gt; Board &gt; Boards Manager</b>, search for <b>esp32</b> and install the one by Espressif Systems.</li>
+<li><b>Add the sensor library.</b> Open <b>Tools &gt; Manage Libraries</b>, search for <b>Adafruit BME280 Library</b> and click <b>Install</b>. If it asks about extra libraries, choose <b>Install all</b>.</li>
+<li><b>Plug in the board and select it.</b> Choose <b>Tools &gt; Board &gt; esp32 &gt; ESP32C3 Dev Module</b>. Under <b>Tools &gt; Port</b>, pick the port that appears when you plug in the board. On a Mac it looks like <code>/dev/cu.usbmodem1101</code>.</li>
+<li><b>Change two settings</b> in the <b>Tools</b> menu. They only appear after you have chosen the board.
+<div class="table-scroll"><table><thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead><tbody>
+<tr><td>USB CDC On Boot</td><td>Enabled</td><td>Otherwise the Serial Monitor stays empty</td></tr>
+<tr><td>Flash Mode</td><td>DIO</td><td>Many Super Mini boards don't start with the other setting</td></tr></tbody></table></div></li>
+</ol>
+
+<h2 id="board">Test the board</h2>
+<p>A new board can keep connecting and disconnecting. That's normal: its memory is empty, so it restarts over and over. A small test program fixes it.</p>
+<ol class="steps">
+<li><b>Paste this into a new sketch.</b> It blinks the blue light and sends a message.
+<pre>void setup() {
+  Serial.begin(115200);
+  pinMode(8, OUTPUT);     // blue light on the board
+}
+
+void loop() {
+  digitalWrite(8, LOW);   // on
+  Serial.println("Hello from ESP32-C3");
+  delay(500);
+  digitalWrite(8, HIGH);  // off
+  delay(500);
+}</pre></li>
+<li><b id="buttons">Put the board in upload mode.</b> It has two tiny buttons, BOOT and RST. Hold <b>BOOT</b>, press and release <b>RST</b>, then let go of <b>BOOT</b>. The reconnecting stops. You usually need this only for the first upload.</li>
+<li><b>Click Upload</b> (the arrow at the top left). The first time takes a minute or two.</li>
+<li><b>Press RST once</b> when it says <code>Hard resetting</code>.</li>
+<li><b>Open the Serial Monitor</b> and set it to <b>115200 baud</b>. The blue light blinks and "Hello from ESP32-C3" scrolls by. Your board works.</li>
+</ol>
+
+<h2 id="sketch">Load the weather station</h2>
+<p class="download-note">The program for the board: <a class="btn small" href="/downloads/files/home-weather-station.zip" download>Download home-weather-station.zip</a></p>
+<ol class="steps">
+<li><b>Unzip the download</b> and open <code>HomeWeatherStation.ino</code> in the Arduino IDE.</li>
+<li><b>Enter your Wi-Fi.</b> Click the <code>secrets.h</code> tab and type your Wi-Fi name and password between the quotes. Capital letters matter, and it has to be a 2.4 GHz network. Never share this file.</li>
+<li><b>Enter your own location.</b> Change these two lines near the top. The values here are examples:
+<pre>#define HOME_LOCATOR  "JO40"   // your Maidenhead locator, 4 or 6 characters
+#define HOME_ALTITUDE_M  100  // height of the sensor in metres above sea level</pre>
+The locator is for the ISS passes. The height converts the air pressure to sea level, so you can compare it with the weather report. Being 8 metres off changes the pressure by about 1 hPa.</li>
+<li><b>Click Upload</b>, then press <b>RST</b> once.</li>
+<li><b>Read the Serial Monitor</b> at 115200 baud. You want to see these lines:
+<pre>Sensor found at 0x76, chip ID 0x60
+BME280 ready
+Wi-Fi connected!
+Open in your browser: http://192.168.x.x
+               or: http://home.local</pre>
+<code>0x77</code> instead of <code>0x76</code> is fine too. If the chip ID is <code>0x58</code>, you have a BMP280 without a humidity sensor.</li>
+<li><b>Open <code>http://home.local</code></b> on a phone or computer in the same Wi-Fi. If that name doesn't work, use the number address from the Serial Monitor. Your router can reserve that address for the board, so that it never changes.</li>
+</ol>
+<p>The graphs start empty and gain a point every 10 minutes. They are kept in the board's memory, so they survive a restart. The graphs use the clock of the device you look at. The ISS table shows German time and UTC.</p>
+<p class="notice"><b>Keep it at home.</b> The page has no password. Don't open it to the internet through your router.</p>
+
+<h2 id="shield">Print the shield</h2>
+<p>In the sun, a bare sensor measures how hot it gets itself, not the air. A radiation shield solves that: a stack of white plates that lets the wind through and keeps sun and rain out.</p>
+<p>I printed these two models, which are made to go together:</p>
+<ul>
+<li><b>The shield:</b> <a href="https://www.thingiverse.com/thing:1067700">Radiation Shield for Weather Station by micromet</a></li>
+<li><b>The sensor holder:</b> <a href="https://www.printables.com/model/203466-bme280-mount-for-radiation-shield">BME280 mount for Radiation Shield by Roman S.</a></li>
+</ul>
+<p><b>Use white PETG or ASA, not PLA.</b> PLA goes soft at around 60 °C and gets brittle outdoors. These are starting values for PETG. Adjust them to your printer:</p>
+<div class="table-scroll"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Layers, walls, infill</td><td>0.2 mm, 3 walls, 20%</td></tr>
+<tr><td>Supports</td><td>None</td></tr>
+<tr><td>Nozzle</td><td>235 °C, first layer 240 °C</td></tr>
+<tr><td>Bed</td><td>75 °C, first layer 80 °C</td></tr>
+<tr><td>Cooling fan</td><td>30 to 50%, off for the first layers</td></tr>
+<tr><td>Outer walls</td><td>60 mm/s</td></tr></tbody></table></div>
+<p>On a smooth print bed, put down a thin layer of glue stick first. PETG can stick so well that it damages the surface.</p>
+
+<h2 id="outside">Move the sensor outside</h2>
+<p>Only the sensor goes out. The ESP32 stays indoors (mine is in the attic), where it's dry and has power and Wi-Fi. It also gets warm, and next to the sensor it would spoil the temperature reading.</p>
+<ol class="steps">
+<li><b>Pull the cable first</b> if it has to go through a wall or a narrow gap. It's easier without a sensor on the end.</li>
+<li><b>Strip the cable.</b> Remove a few centimetres of the black jacket and about 3 mm from each of the four cores. Cut off the white thread, it's only there for strength.
+<figure class="photo wide" style="margin-top:14px;max-width:520px"><img src="/assets/img/projects/weather-station/cable-cores.jpg" width="900" height="675" loading="lazy" alt="Opened black cable with a white, a brown, a green and a yellow core"><figcaption>Four cores: white, brown, green and yellow, plus the thread.</figcaption></figure></li>
+<li><b>Decide which colour does what and write it down.</b> You need the same list at both ends. For example:
+<div class="table-scroll"><table><thead><tr><th>Core</th><th>Sensor</th><th>Board</th></tr></thead><tbody>
+<tr><td>Brown</td><td>VIN</td><td>3V</td></tr>
+<tr><td>Green</td><td>GND</td><td>G</td></tr>
+<tr><td>Yellow</td><td>SCL</td><td>7</td></tr>
+<tr><td>White</td><td>SDA</td><td>6</td></tr></tbody></table></div></li>
+<li><b>Solder the cores to the sensor.</b> Solder one core to each pin. Slide a piece of heat-shrink tubing onto each core before you solder. Afterwards, push it over the joint and shrink it. Plug connectors corrode outside, so solder here.</li>
+<li><b>Solder the other end to the board,</b> using the same four pins as before.</li>
+<li><b>Test it before you mount it.</b> Plug in the USB cable and wait for <code>BME280 ready</code>. Move the cable a little and check that the readings stay. Fixing a joint is much easier now than on a ladder.</li>
+<li><b>Build the shield around the sensor.</b> Put the sensor in its holder in the middle of the stack, where it touches no plate. Stack the plates on the three threaded rods, and tighten the nuts with washers. Hand-tight is enough. Don't seal the sensor in, it needs the outside air.</li>
+<li><b>Mount it.</b> I fixed the shield to my mast with cable ties. The ideal spot is in the shade, 1.5 to 2 metres above the ground and at least a metre from a wall, because walls give off heat.</li>
+<li><b>Bring the cable in from below.</b> Tie it to the shield so that the solder joints carry no weight, and let it hang in a small loop. Rainwater then drips off instead of running along the cable.</li>
+<li><b>Compare for a day.</b> Check temperature and pressure against a nearby weather station.</li>
+</ol>
+<p class="notice"><b>Mounting on an antenna mast?</b> The mast has to be earthed, and a sensor cable that runs from it into the house can carry a surge from a nearby lightning strike. Ask a qualified electrician if you aren't sure about your installation, and stay off the roof in bad weather.</p>
+
+<h3>Readings on a public website</h3>
+<p>The board itself is never reachable from the internet. For the <a href="/weather.html">live page on this site</a>, a Raspberry Pi in my home network reads the board every 5 minutes and sends only the readings to <a href="https://github.com/FroggyGit/hamforest-weather-data">GitHub</a>. You don't need this for your own station.</p>
+
+<h2 id="problems">Problems I hit and how I solved them</h2>
+<h3>1. The board kept connecting and disconnecting</h3>
+<p><b>Symptom:</b> the USB port came and went, and the Serial Monitor filled up with <code>invalid header: 0xffffffff</code>. <b>Cause:</b> a brand-new board with nothing in its memory. <b>Fix:</b> the <a href="#buttons">button sequence</a>, then the first upload.</p>
+<figure class="photo wide"><img src="/assets/img/projects/weather-station/empty-board.png" width="1537" height="957" loading="lazy" alt="Arduino IDE with the message invalid header 0xffffffff repeated in the Serial Monitor"><figcaption>An empty board. At the top it still says ESP32 Family Device, which leads to the next problem.</figcaption></figure>
+<h3>2. No "USB CDC On Boot" in the menu</h3>
+<p><b>Symptom:</b> the setting wasn't there. <b>Cause:</b> the IDE had chosen "ESP32 Family Device", a general placeholder. <b>Fix:</b> select <b>ESP32C3 Dev Module</b> by hand.</p>
+<h3>3. The sensor was found, then lost again</h3>
+<p><b>Symptom:</b> <code>No BME280 found</code> again and again, once <code>BME280 ready</code>, and then <code>Failed to read from BME280 sensor</code>. <b>Cause:</b> I hadn't soldered the pins to the sensor yet, so the contact came and went. <b>Fix:</b> solder them. To test for it, press the sensor gently sideways: if it suddenly works, it's the pins. You don't have to upload again, because the board keeps looking for the sensor.</p>
+
+<h3>4. Weak Wi-Fi in the attic</h3>
+<p><b>Symptom:</b> up in the attic, the board had trouble joining my Wi-Fi and staying connected. <b>Cause:</b> the Super Mini has a tiny antenna, and the program starts with low transmit power, because many of these boards don't connect at full power. <b>Fix:</b> I raised the power from 8.5 to 15 dBm. It isn't perfectly stable, but it works. In <code>HomeWeatherStation.ino</code>, look for <code>WIFI_POWER_8_5dBm</code> and change it to <code>WIFI_POWER_11dBm</code>, or to <code>WIFI_POWER_15dBm</code> if that isn't enough. If the board stops connecting, go one step back.</p>
+
+<h3>If something else goes wrong</h3>
+<div class="table-scroll"><table><thead><tr><th>What you see</th><th>What to try</th></tr></thead><tbody>
+<tr><td>No port in the IDE</td><td>Another USB cable, one that carries data. Plug it straight into the computer, not into a hub</td></tr>
+<tr><td>Only dots after "Connecting to Wi-Fi"</td><td>Check the name and password in <code>secrets.h</code> and make sure the network is 2.4 GHz. Move the board closer to the router</td></tr>
+<tr><td>Never finds the sensor</td><td>SDA and SCL are probably swapped. SDA goes to 6, SCL to 7</td></tr>
+<tr><td><code>home.local</code> doesn't open, or only sometimes</td><td>Use the number address and let your router reserve it for the board</td></tr>
+<tr><td>Pressure is off by a fixed amount</td><td>Correct <code>HOME_ALTITUDE_M</code> and upload again</td></tr>
+</tbody></table></div>
+
+<h2 id="learned">What I learned</h2>
+<ul class="lessons">
+<li><b>Solder before you search.</b> A pin that is only pushed through looks connected and isn't.</li>
+<li><b>Test each piece alone.</b> First the board, then the sensor on the breadboard, then the long cable. When something fails, you know where.</li>
+<li><b>The board is too warm to be a thermometer.</b> Keep the sensor away from it.</li>
+<li><b>Start simple.</b> My first version was a cheap DHT11 sensor on the desk. The air pressure, the space weather and the ISS passes came later, one at a time.</li>
+</ul>
+
+<h2 id="links">Credits and links</h2>
+<ul>
+<li>The project I started from: <a href="https://github.com/sidharthmohannair/Tutorial-ESP32-C3-Super-Mini">ESP32-C3 Super Mini tutorial by Sidharth Mohan</a></li>
+<li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">Espressif: installing the ESP32 boards in the Arduino IDE</a></li>
+<li><a href="https://github.com/adafruit/Adafruit_BME280_Library">Adafruit BME280 Library</a></li>
+<li>Space weather: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Band conditions: N0NBH, <a href="https://www.hamqsl.com/solar.html">hamqsl.com</a>. ISS orbit data: <a href="https://celestrak.org/">CelesTrak</a></li>
+<li>The software and this write-up were made with help from Claude, Anthropic's AI assistant.</li>
+</ul>
+<p><a class="btn" href="/projects.html">← All DIY projects</a></p>
+    </div></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year></span> HamForest · DO1OAH / PD1AH · Taunus, Germany</span>
+      <span><a href="https://www.youtube.com/@HamForest">YouTube</a> · <a href="https://github.com/FroggyGit">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

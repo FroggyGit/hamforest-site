@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img" aria-label="Wiring: BME280 VIN to 3V, GND to G, SCL to pin 7 and SDA to pin 6 of the ESP32-C3 Super Mini">
+<rect width="820" height="400" rx="12" fill="#fff"/>
+<rect x="190" y="60" width="180" height="310" rx="10" fill="#1f3b2f"/><rect x="245" y="35" width="70" height="55" rx="8" fill="#c9cdca" stroke="#8b948e"/><text x="280" y="67" font-size="13" font-weight="700" text-anchor="middle" fill="#1d2420">USB-C</text>
+<rect x="585" y="110" width="180" height="180" rx="10" fill="#4a3569"/>
+<g font-size="15" font-weight="700" fill="#f4eee0" text-anchor="middle"><text x="280" y="212">ESP32-C3</text><text x="280" y="232">Super Mini</text><text x="705" y="196">BME280</text></g>
+<text x="705" y="218" font-size="13" fill="#ded3ee" text-anchor="middle">4 pins</text>
+<g fill="none" stroke-width="4.5" stroke-linejoin="round">
+<path d="M358 174H470V135H600" stroke="#d0342c"/><path d="M358 141H440V180H600" stroke="#1d2420"/>
+<path d="M202 174H130V388H530V225H600" stroke="#d99a00"/><path d="M202 141H100V20H550V270H600" stroke="#257de0"/></g>
+<circle cx="202" cy="108" r="6" fill="#6f8579"/><text x="216" y="113" font-size="15" font-weight="400" text-anchor="start" fill="#a9bdb1">5</text>
+<circle cx="202" cy="141" r="6" fill="#cca468"/><text x="216" y="146" font-size="15" font-weight="700" text-anchor="start" fill="#fff">6</text>
+<circle cx="202" cy="174" r="6" fill="#cca468"/><text x="216" y="179" font-size="15" font-weight="700" text-anchor="start" fill="#fff">7</text>
+<circle cx="202" cy="207" r="6" fill="#6f8579"/><text x="216" y="212" font-size="15" font-weight="400" text-anchor="start" fill="#a9bdb1">8</text>
+<circle cx="202" cy="240" r="6" fill="#6f8579"/><text x="216" y="245" font-size="15" font-weight="400" text-anchor="start" fill="#a9bdb1">9</text>
+<circle cx="202" cy="273" r="6" fill="#6f8579"/><text x="216" y="278" font-size="15" font-weight="400" text-anchor="start" fill="#a9bdb1">10</text>
+<circle cx="202" cy="306" r="6" fill="#6f8579"/><text x="216" y="311" font-size="15" font-weight="400" text-anchor="start" fill="#a9bdb1">20</text>
+<circle cx="202" cy="339" r="6" fill="#6f8579"/><text x="216" y="344" font-size="15" font-weight="400" text-anchor="start" fill="#a9bdb1">21</text>
+<circle cx="358" cy="108" r="6" fill="#6f8579"/><text x="344" y="113" font-size="15" font-weight="400" text-anchor="end" fill="#a9bdb1">5V</text>
+<circle cx="358" cy="141" r="6" fill="#cca468"/><text x="344" y="146" font-size="15" font-weight="700" text-anchor="end" fill="#fff">G</text>
+<circle cx="358" cy="174" r="6" fill="#cca468"/><text x="344" y="179" font-size="15" font-weight="700" text-anchor="end" fill="#fff">3V</text>
+<circle cx="358" cy="207" r="6" fill="#6f8579"/><text x="344" y="212" font-size="15" font-weight="400" text-anchor="end" fill="#a9bdb1">4</text>
+<circle cx="358" cy="240" r="6" fill="#6f8579"/><text x="344" y="245" font-size="15" font-weight="400" text-anchor="end" fill="#a9bdb1">3</text>
+<circle cx="358" cy="273" r="6" fill="#6f8579"/><text x="344" y="278" font-size="15" font-weight="400" text-anchor="end" fill="#a9bdb1">2</text>
+<circle cx="358" cy="306" r="6" fill="#6f8579"/><text x="344" y="311" font-size="15" font-weight="400" text-anchor="end" fill="#a9bdb1">1</text>
+<circle cx="358" cy="339" r="6" fill="#6f8579"/><text x="344" y="344" font-size="15" font-weight="400" text-anchor="end" fill="#a9bdb1">0</text>
+<circle cx="600" cy="135" r="6" fill="#cca468"/><text x="614" y="140" font-size="15" font-weight="700" fill="#fff">VIN</text>
+<circle cx="600" cy="180" r="6" fill="#cca468"/><text x="614" y="185" font-size="15" font-weight="700" fill="#fff">GND</text>
+<circle cx="600" cy="225" r="6" fill="#cca468"/><text x="614" y="230" font-size="15" font-weight="700" fill="#fff">SCL</text>
+<circle cx="600" cy="270" r="6" fill="#cca468"/><text x="614" y="275" font-size="15" font-weight="700" fill="#fff">SDA</text>
+</svg>
